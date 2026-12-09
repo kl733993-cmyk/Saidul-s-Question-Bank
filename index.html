@@ -2,730 +2,559 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="theme-color" content="#080c16">
-<title>Class X • Solved PYQ Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f19">
+<title>Class X App • Solved PYQs</title>
 <style>
-/* ==========================================================================
-   DESIGN TOKENS (Mobile-First Dark Glass)
-   ========================================================================== */
 :root {
-  --bg: #080c16;
-  --panel: #101827;
-  --panel-2: #152136;
-  --line: rgba(255, 255, 255, .09);
-  --line-hi: rgba(139, 156, 255, .52);
-  --text: #f3f6fc;
-  --muted: #98a6bc;
-  --accent: #8b9cff;
-  --accent-2: #64d8c4;
-  --radius-lg: 22px;
-  --radius-md: 16px;
-  --radius-sm: 11px;
-  --shadow: 0 20px 55px rgba(0, 0, 0, .42);
-  --ease: cubic-bezier(.22, 1, .36, 1);
+  --bg: #0b0f19;
+  --surface: #131a2a;
+  --surface-hi: #1b253b;
+  --line: rgba(255, 255, 255, .08);
+  --line-active: rgba(129, 140, 248, .55);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #818cf8;
+  --teal: #2dd4bf;
+  --nav-h: 64px;
+  --top-h: 58px;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
   margin: 0;
-  min-height: 100dvh;
-  background:
-    radial-gradient(ellipse at 15% -10%, rgba(139, 156, 255, .20), transparent 40%),
-    radial-gradient(ellipse at 95% 20%, rgba(100, 216, 196, .11), transparent 36%),
-    var(--bg);
+  padding: 0;
+  background: var(--bg);
   color: var(--text);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.5;
-  -webkit-tap-highlight-color: transparent;
+  font-family: Roboto, Inter, system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
 }
-button { font: inherit; color: inherit; cursor: pointer; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
 
-.app {
-  width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 16px 56px;
-}
-
-/* ==========================================================================
-   TOP BAR & PROFILE PILL
-   ========================================================================== */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  height: 68px;
+/* Android App Bar */
+.appbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--top-h);
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  background: rgba(8, 12, 22, .84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  padding: 0 14px;
+  background: rgba(11, 15, 25, .92);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
-  margin: 0 -16px;
-  padding: 0 16px;
+}
+.appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: none; place-items: center; font-size: 18px;
+  background: rgba(255,255,255,.06);
+}
+.back-icon.show { display: grid; }
+.appbar-title { font-size: 17px; font-weight: 700; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.appbar-right { display: flex; align-items: center; gap: 8px; }
+.mini-btn {
+  padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 600;
+  background: rgba(255,255,255,.06); border: 1px solid var(--line);
+}
+.avatar-pill {
+  position: relative; width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
+  background: linear-gradient(135deg, var(--primary), var(--teal));
+  color: #071018; font-weight: 800; font-size: 12px; display: grid; place-items: center;
+}
+.avatar-pill img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* App Screen Container */
+.screen-wrap {
+  padding-top: calc(var(--top-h) + 12px);
+  padding-bottom: calc(var(--nav-h) + 24px);
+  max-width: 780px;
+  margin: 0 auto;
+  padding-left: 14px;
+  padding-right: 14px;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  background: none;
-  border: 0;
-  padding: 0;
-  text-align: left;
-}
-
-.logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #071018;
-  font-weight: 900;
-  font-size: 17px;
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-
-.brand strong { display: block; font-size: 15px; letter-spacing: -.3px; }
-.brand small {
+.screen { display: none; }
+.screen.active {
   display: block;
-  font-size: 10px;
-  font-weight: 650;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--muted);
+  animation: slidePage .28s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes slidePage {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-.top-actions { display: flex; align-items: center; gap: 8px; }
-
-.icon-btn {
+/* Home Exam Tiles */
+.banner {
+  background: linear-gradient(135deg, #172238, #101827);
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, .04);
-  border-radius: var(--radius-sm);
-  padding: 8px 11px;
-  font-size: 12px;
-  font-weight: 650;
-  transition: transform .2s var(--ease), border-color .2s, background .2s;
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 14px;
 }
-.icon-btn:hover { border-color: var(--line-hi); background: rgba(139, 156, 255, .12); }
-.icon-btn:active { transform: scale(.96); }
+.banner small { color: var(--teal); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.banner h2 { margin: 6px 0 4px; font-size: 22px; }
+.banner p { margin: 0; color: var(--muted); font-size: 13px; }
 
-.profile-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid rgba(139, 156, 255, .3);
-  background: var(--panel);
-  border-radius: 999px;
-  padding: 3px 11px 3px 3px;
-  transition: transform .2s var(--ease), border-color .2s;
+.exam-stack { display: grid; gap: 12px; }
+.exam-tile {
+  width: 100%; text-align: left;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 18px; padding: 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transition: transform .15s, border-color .15s, background .15s;
 }
-.profile-btn:hover { border-color: var(--accent-2); }
-.profile-btn:active { transform: scale(.96); }
-
-.avatar {
-  position: relative;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #071018;
-  font-size: 12px;
-  font-weight: 850;
-  display: grid;
-  place-items: center;
-  flex: none;
+.exam-tile:active { transform: scale(.98); background: var(--surface-hi); border-color: var(--line-active); }
+.tile-left { display: flex; align-items: center; gap: 14px; }
+.tile-ico {
+  width: 46px; height: 46px; border-radius: 14px;
+  background: rgba(129, 140, 248, .15); color: #a5b4fc;
+  display: grid; place-items: center; font-size: 20px; font-weight: 800; flex: none;
 }
-.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.profile-name { font-size: 12.5px; font-weight: 650; }
-
-/* ==========================================================================
-   ANIMATED VIEWS
-   ========================================================================== */
-.view { display: none; padding-top: 22px; }
-.view.active {
-  display: block;
-  animation: viewIn .38s var(--ease) both;
+.exam-tile.pre .tile-ico { background: rgba(45, 212, 191, .14); color: var(--teal); }
+.tile-left strong { display: block; font-size: 17px; }
+.tile-left small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.chip {
+  font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 99px;
+  background: rgba(255,255,255,.06); color: #cbd5e1; white-space: nowrap;
 }
 
-@keyframes viewIn {
-  from { opacity: 0; transform: translateY(14px) scale(.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+/* Subject List */
+.sub-stack { display: grid; gap: 10px; }
+.sub-tile {
+  width: 100%; text-align: left;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; padding: 15px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transition: transform .14s, border-color .14s, background .14s;
 }
-
-@keyframes cardIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Step 1: Final vs Pre-Final */
-.hero {
-  background: linear-gradient(150deg, rgba(22, 34, 55, .96), rgba(12, 19, 32, .98));
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 24px 20px;
-  margin-bottom: 18px;
-}
-.pill-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-  color: #b9c4ff;
-  background: rgba(139, 156, 255, .12);
-  border: 1px solid rgba(139, 156, 255, .24);
-  padding: 5px 11px;
-  border-radius: 99px;
-}
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
-.hero h1 {
-  margin: 14px 0 8px;
-  font-size: clamp(26px, 6vw, 44px);
-  letter-spacing: -1.4px;
-  line-height: 1.08;
-}
-.grad { background: linear-gradient(95deg, #aab5ff, #72e3d0); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.hero p { margin: 0; color: var(--muted); font-size: 14px; }
-
-.exam-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-.exam-card {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  text-align: left;
-  padding: 22px 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, rgba(21, 32, 52, .96), rgba(12, 19, 31, .98));
-  transition: transform .28s var(--ease), border-color .28s, box-shadow .28s;
-  animation: cardIn .45s var(--ease) both;
-}
-.exam-card:nth-child(2) { animation-delay: .08s; }
-.exam-card:hover { transform: translateY(-4px); border-color: var(--line-hi); box-shadow: var(--shadow); }
-.exam-card:active { transform: scale(.985); }
-
-.exam-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.exam-ico {
-  width: 44px; height: 44px; border-radius: 14px;
-  background: rgba(139, 156, 255, .14); color: #c3ccff;
-  font-size: 20px; display: grid; place-items: center;
-}
-.exam-card.prefinal .exam-ico { background: rgba(100, 216, 196, .14); color: #8ce8d8; }
-.exam-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
-  background: rgba(255, 255, 255, .06); color: #cbd5e1; border: 1px solid var(--line);
-}
-.exam-card h2 { margin: 0 0 5px; font-size: 21px; letter-spacing: -.4px; }
-.exam-card p { margin: 0; color: var(--muted); font-size: 13px; }
-.exam-cta {
-  margin-top: 18px;
-  display: flex; align-items: center; justify-content: space-between;
-  font-size: 12.5px; font-weight: 750; color: #bac5ff;
-}
-.exam-card.prefinal .exam-cta { color: #8ce8d8; }
-.arr { font-size: 18px; transition: transform .22s var(--ease); }
-.exam-card:hover .arr { transform: translateX(5px); }
-
-/* Step 2: Subject List */
-.back-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  margin-bottom: 16px;
-}
-.back-btn {
-  border: 1px solid var(--line); background: rgba(255, 255, 255, .04);
-  border-radius: var(--radius-sm); padding: 9px 13px; font-size: 12.5px; font-weight: 650;
-  transition: transform .2s var(--ease), background .2s;
-}
-.back-btn:hover { background: rgba(255, 255, 255, .09); }
-.back-btn:active { transform: scale(.96); }
-.crumb { font-size: 12px; color: var(--muted); }
-.crumb span { color: #c7d2fe; font-weight: 650; }
-
-.page-h1 { margin: 0 0 4px; font-size: clamp(24px, 5vw, 34px); letter-spacing: -1px; }
-.page-sub { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
-
-.subject-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
-
-.sub-row {
-  width: 100%;
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 15px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: linear-gradient(145deg, rgba(20, 31, 49, .95), rgba(12, 19, 31, .97));
-  text-align: left;
-  transition: transform .22s var(--ease), border-color .22s, background .22s;
-  animation: cardIn .36s var(--ease) both;
-}
-.sub-row:hover { transform: translateX(4px); border-color: var(--line-hi); background: var(--panel-2); }
-.sub-row:active { transform: scale(.985); }
-
-.sub-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.sub-tile:active { transform: scale(.98); background: var(--surface-hi); border-color: var(--line-active); }
 .sub-sym {
-  width: 40px; height: 40px; border-radius: 12px;
-  background: rgba(139, 156, 255, .13); color: #c7d2fe;
-  font-size: 17px; font-weight: 850; display: grid; place-items: center; flex: none;
+  width: 38px; height: 38px; border-radius: 11px;
+  background: rgba(129,140,248,.14); color: #c7d2fe;
+  display: grid; place-items: center; font-weight: 800; font-size: 16px; flex: none;
 }
-.sub-left strong { display: block; font-size: 15px; }
-.sub-left small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.sub-tile strong { display: block; font-size: 15px; }
+.sub-tile small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 
-/* Step 3: Question Paper Reader */
-.reader-box {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: #090e1a;
-  min-height: 74dvh;
+/* Paper Viewer */
+.viewer-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 18px; overflow: hidden;
 }
-.reader-box.fs { position: fixed; inset: 0; z-index: 900; border-radius: 0; border: 0; }
-.reader-box.fs .paper-frame { height: calc(100dvh - 52px); }
+.viewer-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; background: var(--surface-hi); border-bottom: 1px solid var(--line);
+}
+.viewer-toolbar span { font-size: 12.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewer-actions { display: flex; gap: 6px; flex: none; }
+.act-btn {
+  padding: 6px 10px; border-radius: 9px; font-size: 11.5px; font-weight: 700;
+  background: rgba(255,255,255,.08); text-decoration: none; display: inline-flex; align-items: center;
+}
+.paper-frame { width: 100%; height: 72dvh; border: 0; display: block; background: #080c16; }
+.status-box { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+.status-box code { display: inline-block; margin-top: 8px; padding: 5px 10px; border-radius: 8px; background: rgba(0,0,0,.35); color: var(--teal); }
 
-.reader-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  padding: 11px 14px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
+/* Android Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: rgba(13, 18, 30, .95);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
 }
-.reader-head strong { font-size: 13px; overflow-wrap: anywhere; }
-.reader-actions { display: flex; align-items: center; gap: 7px; }
-.open-link {
-  text-decoration: none;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, .04);
-  border-radius: var(--radius-sm);
-  padding: 7px 11px;
-  font-size: 12px;
-  font-weight: 650;
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: 11px; font-weight: 600; color: var(--muted); transition: color .15s;
 }
-.open-link:hover { border-color: var(--line-hi); background: rgba(139, 156, 255, .12); }
+.nav-item.active { color: var(--primary); font-weight: 750; }
+.nav-item span:first-child { font-size: 17px; line-height: 1; }
 
-.paper-frame { width: 100%; height: 78dvh; border: 0; display: block; background: #080c16; }
-.loading { padding: 34px 18px; text-align: center; color: var(--muted); font-size: 13.5px; }
-
-.empty {
-  border: 1px dashed rgba(255, 255, 255, .18);
-  border-radius: var(--radius-md);
-  padding: 26px 18px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
+/* Profile Sheet */
+.sheet-bg {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,.65); display: none; align-items: flex-end; justify-content: center;
 }
-.empty b { display: block; color: var(--text); font-size: 15px; margin-bottom: 5px; }
-.empty code {
-  display: inline-block; margin-top: 8px; padding: 5px 10px;
-  border-radius: 8px; background: rgba(0, 0, 0, .35); color: var(--accent-2); font-size: 11.5px;
+.sheet-bg.open { display: flex; }
+.sheet {
+  width: 100%; max-width: 540px;
+  background: var(--surface-hi); border-top: 1px solid var(--line-active);
+  border-radius: 24px 24px 0 0; padding: 20px 18px 28px;
+  animation: sheetUp .25s ease-out both;
 }
-
-/* Profile Modal */
-.modal-bg {
-  position: fixed; inset: 0; z-index: 1000;
-  background: rgba(4, 7, 14, .75); backdrop-filter: blur(8px);
-  display: none; align-items: center; justify-content: center; padding: 16px;
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.sheet-user { display: flex; align-items: center; gap: 12px; }
+.sheet-user .avatar-pill { width: 48px; height: 48px; font-size: 16px; }
+.sheet-user h3 { margin: 0; font-size: 17px; }
+.sheet-user p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.sheet-row {
+  display: flex; justify-content: space-between; padding: 10px 12px;
+  background: var(--bg); border-radius: 12px; margin-bottom: 8px; font-size: 13px;
 }
-.modal-bg.open { display: flex; }
-.modal {
-  width: 100%; max-width: 400px;
-  background: linear-gradient(155deg, var(--panel-2), var(--panel));
-  border: 1px solid rgba(139, 156, 255, .32);
-  border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow);
-  animation: viewIn .25s var(--ease) both;
-}
-.modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.modal-user { display: flex; align-items: center; gap: 12px; }
-.modal-user .avatar { width: 52px; height: 52px; font-size: 17px; }
-.modal-user h3 { margin: 0; font-size: 17px; }
-.modal-user p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-.modal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 16px 0; }
-.m-box { background: rgba(255, 255, 255, .035); border: 1px solid var(--line); border-radius: 12px; padding: 11px; }
-.m-box small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .9px; color: var(--muted); }
-.m-box strong { display: block; font-size: 13px; margin-top: 2px; }
-.primary-btn {
-  width: 100%; border: 0; border-radius: var(--radius-sm); padding: 10px 14px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #071018; font-size: 13px; font-weight: 800;
-}
+.sheet-row span { color: var(--muted); }
 
 .toast {
-  position: fixed; bottom: 18px; left: 50%; transform: translate(-50%, 16px); opacity: 0;
-  background: var(--panel-2); border: 1px solid var(--line-hi);
-  padding: 10px 15px; border-radius: 12px; font-size: 12.5px;
-  transition: transform .25s var(--ease), opacity .25s; z-index: 1100; pointer-events: none;
+  position: fixed; bottom: calc(var(--nav-h) + 12px); left: 50%; transform: translateX(-50%);
+  background: var(--surface-hi); border: 1px solid var(--line-active);
+  padding: 9px 15px; border-radius: 12px; font-size: 12px;
+  display: none; z-index: 120;
 }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-/* PC / Tablet Enhancement */
-@media (min-width: 720px) {
-  .app { padding: 0 24px 64px; }
-  .topbar { margin: 0 -24px; padding: 0 24px; height: 74px; }
-  .hero { padding: 28px; }
-  .exam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .subject-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-}
+.toast.show { display: block; }
 </style>
 </head>
 <body>
-<div class="app">
 
-  <!-- Sticky Header with Profile -->
-  <header class="topbar">
-    <button class="brand" onclick="goView('viewExam')">
-      <div class="logo">X</div>
-      <div>
-        <strong>Class X PYQs</strong>
-        <small>SEBA Solved</small>
-      </div>
-    </button>
-
-    <div class="top-actions">
-      <button class="icon-btn" onclick="fetchRepo(true)" title="Sync with GitHub">↻ Sync</button>
-      <button class="profile-btn" onclick="toggleModal(true)" title="Student Profile">
-        <span class="avatar">
-          SL
-          <img src="./profile.jpg" alt="Saidul Laskar" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
-        </span>
-        <span class="profile-name">Saidul Laskar</span>
+  <!-- Top App Bar -->
+  <header class="appbar">
+    <div class="appbar-left">
+      <button class="back-icon" id="backBtn" onclick="goBack()" aria-label="Back">←</button>
+      <div class="appbar-title" id="topTitle">Class X PYQs</div>
+    </div>
+    <div class="appbar-right">
+      <button class="mini-btn" onclick="loadPapers(true)">↻ Sync</button>
+      <button class="avatar-pill" onclick="toggleSheet(true)" title="Profile">
+        SL
+        <img src="./profile.jpg" alt="Saidul Laskar" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
       </button>
     </div>
   </header>
 
-  <!-- STEP 1: Choose Final or Pre-Final -->
-  <section id="viewExam" class="view active">
-    <div class="hero">
-      <div class="pill-status"><span class="dot"></span> <span id="syncLabel">Connecting…</span></div>
-      <h1>Choose exam.<br><span class="grad">Open solved paper.</span></h1>
-      <p>Tap <strong>Final</strong> or <strong>Pre-Final</strong>, then tap any <strong>Subject</strong> to open its solved question paper directly.</p>
-    </div>
+  <div class="screen-wrap">
 
-    <div class="exam-grid">
-      <button class="exam-card" onclick="selectExam('Final')">
-        <div class="exam-top">
-          <div class="exam-ico">✦</div>
-          <span class="exam-badge" id="finalCount">…</span>
-        </div>
-        <h2>Final</h2>
-        <p>HSLC Final examination solved question papers</p>
-        <div class="exam-cta"><span>See Subjects</span><span class="arr">→</span></div>
-      </button>
-
-      <button class="exam-card prefinal" onclick="selectExam('Pre-Final')">
-        <div class="exam-top">
-          <div class="exam-ico">◈</div>
-          <span class="exam-badge" id="preCount">…</span>
-        </div>
-        <h2>Pre-Final</h2>
-        <p>Pre-Final examination solved question papers</p>
-        <div class="exam-cta"><span>See Subjects</span><span class="arr">→</span></div>
-      </button>
-    </div>
-  </section>
-
-  <!-- STEP 2: Subject List -->
-  <section id="viewSubjects" class="view">
-    <div class="back-bar">
-      <button class="back-btn" onclick="goView('viewExam')">← Final / Pre-Final</button>
-      <div class="crumb">Exam / <span id="examCrumb">Final</span></div>
-    </div>
-    <h1 class="page-h1" id="examHeading">Final Subjects</h1>
-    <p class="page-sub">Tap a subject to open its solved question paper.</p>
-    <div class="subject-list" id="subjectList"><div class="loading">Loading subjects…</div></div>
-  </section>
-
-  <!-- STEP 3: Question Paper Reader (or Multi-Paper Picker if >1 file) -->
-  <section id="viewPaper" class="view">
-    <div class="back-bar">
-      <button class="back-btn" onclick="goView('viewSubjects')">← Subjects</button>
-      <div class="crumb" id="paperCrumb"></div>
-    </div>
-
-    <div id="multiPicker" style="display:none;margin-bottom:14px">
-      <div class="subject-list" id="multiList"></div>
-    </div>
-
-    <div class="reader-box" id="readerBox">
-      <div class="reader-head">
-        <strong id="paperTitle">Question Paper</strong>
-        <div class="reader-actions">
-          <button class="icon-btn" onclick="toggleFull()">⛶ Fullscreen</button>
-          <a id="ghUrl" class="open-link" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
+    <!-- Screen 1: Final / Pre-Final -->
+    <section id="scrExam" class="screen active">
+      <div class="banner">
+        <small id="connStatus">Checking GitHub…</small>
+        <h2>Select Examination</h2>
+        <p>Tap Final or Pre-Final to view subjects, then tap a subject to open the question paper.</p>
       </div>
-      <div class="loading" id="paperStatus">Opening question paper…</div>
-      <iframe id="paperFrame" class="paper-frame" title="Solved Question Paper" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
-    </div>
-  </section>
+      <div class="exam-stack">
+        <button class="exam-tile" onclick="openExam('Final')">
+          <div class="tile-left">
+            <div class="tile-ico">F</div>
+            <div>
+              <strong>Final</strong>
+              <small>Final examination solved papers</small>
+            </div>
+          </div>
+          <span class="chip" id="finalBadge">…</span>
+        </button>
 
-</div>
+        <button class="exam-tile pre" onclick="openExam('Pre-Final')">
+          <div class="tile-left">
+            <div class="tile-ico">P</div>
+            <div>
+              <strong>Pre-Final</strong>
+              <small>Pre-Final examination solved papers</small>
+            </div>
+          </div>
+          <span class="chip" id="preBadge">…</span>
+        </button>
+      </div>
+    </section>
 
-<!-- Student Profile Modal -->
-<div class="modal-bg" id="profileModal" onclick="if(event.target===this)toggleModal(false)">
-  <div class="modal">
-    <div class="modal-top">
-      <span class="pill-status"><span class="dot"></span> Profile</span>
-      <button class="icon-btn" onclick="toggleModal(false)">✕</button>
-    </div>
-    <div class="modal-user">
-      <div class="avatar">
-        SL
-        <img src="./profile.jpg" alt="Saidul Laskar" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
+    <!-- Screen 2: Subject List -->
+    <section id="scrSubjects" class="screen">
+      <div class="banner">
+        <small id="subExamTag">FINAL</small>
+        <h2 id="subHeading">Subjects</h2>
+        <p>Tap any subject to open its question paper.</p>
       </div>
-      <div>
-        <h3>Saidul Laskar</h3>
-        <p>Class X • SEBA Board</p>
+      <div class="sub-stack" id="subList"></div>
+    </section>
+
+    <!-- Screen 3: Question Paper -->
+    <section id="scrPaper" class="screen">
+      <div id="multiBox" class="sub-stack" style="margin-bottom:12px;display:none"></div>
+      <div class="viewer-card">
+        <div class="viewer-toolbar">
+          <span id="paperName">Question Paper</span>
+          <div class="viewer-actions">
+            <button class="act-btn" onclick="openExternal()">New Tab ↗</button>
+          </div>
+        </div>
+        <div class="status-box" id="paperStatus">Opening question paper…</div>
+        <iframe id="paperFrame" class="paper-frame" title="Solved Question Paper" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
       </div>
-    </div>
-    <div class="modal-grid">
-      <div class="m-box"><small>Name</small><strong>Saidul Laskar</strong></div>
-      <div class="m-box"><small>Board</small><strong>SEBA Assam</strong></div>
-      <div class="m-box"><small>Repo</small><strong>Saidul-s-Question-Bank</strong></div>
-      <div class="m-box"><small>Branch</small><strong id="mBranch">main</strong></div>
-    </div>
-    <button class="primary-btn" onclick="toggleModal(false);goView('viewExam')">Choose Exam</button>
+    </section>
+
   </div>
-</div>
 
-<div class="toast" id="toast"></div>
+  <!-- Android Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="navExam" onclick="openScreen('scrExam', 'Class X PYQs', false)">
+      <span>⌂</span>
+      <span>Exams</span>
+    </button>
+    <button class="nav-item" id="navSub" onclick="openExam(currentExam)">
+      <span>☰</span>
+      <span>Subjects</span>
+    </button>
+    <button class="nav-item" id="navProfile" onclick="toggleSheet(true)">
+      <span>◉</span>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- Android Bottom Profile Sheet -->
+  <div class="sheet-bg" id="profileSheet" onclick="if(event.target===this)toggleSheet(false)">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-user">
+          <div class="avatar-pill">
+            SL
+            <img src="./profile.jpg" alt="Saidul Laskar" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
+          </div>
+          <div>
+            <h3>Saidul Laskar</h3>
+            <p>Class X • SEBA Assam</p>
+          </div>
+        </div>
+        <button class="mini-btn" onclick="toggleSheet(false)">Close</button>
+      </div>
+      <div class="sheet-row"><span>Student</span><strong>Saidul Laskar</strong></div>
+      <div class="sheet-row"><span>Board</span><strong>SEBA (Assam)</strong></div>
+      <div class="sheet-row"><span>Repository</span><strong>Saidul-s-Question-Bank</strong></div>
+      <div class="sheet-row"><span>Branch</span><strong id="sheetBranch">main</strong></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
 <script>
-// ============================================================================
-// CONFIG & SUBJECT MAPPING (Edit here if folder names change)
-// ============================================================================
 const OWNER = "kl733993-cmyk";
 const REPO  = "Saidul-s-Question-Bank";
-const CACHE = `pyq_v4_${OWNER}_${REPO}`;
+const CACHE = `app_pyq_${OWNER}_${REPO}_v1`;
 
-const SUBJECT_DEFS = [
-  { name: "English", sym: "A", keys: ["english", "eng"] },
-  { name: "General Mathematics", sym: "∑", keys: ["generalmathematics", "mathematics", "maths", "math", "gmaths"] },
-  { name: "Bengali", sym: "অ", keys: ["bengali", "bangla", "milbengali"] },
-  { name: "Assamese", sym: "অ", keys: ["assamese", "asomiya", "milassamese"] },
-  { name: "General Science", sym: "⚛", keys: ["generalscience", "science", "gscience"] },
-  { name: "Social Science", sym: "◎", keys: ["socialscience", "socialstudies", "sst", "ss"] },
-  { name: "Computer Science", sym: "⌘", keys: ["computerscience", "computer", "cs", "it"] }
+const SUBJECTS = [
+  { name: "English", sym: "E", keys: ["english", "eng"] },
+  { name: "General Mathematics", sym: "M", keys: ["generalmathematics", "mathematics", "maths", "math", "gmaths"] },
+  { name: "Bengali", sym: "B", keys: ["bengali", "bangla", "milbengali"] },
+  { name: "Assamese", sym: "A", keys: ["assamese", "asomiya", "milassamese"] },
+  { name: "General Science", sym: "S", keys: ["generalscience", "science", "gscience"] },
+  { name: "Social Science", sym: "SS", keys: ["socialscience", "socialstudies", "sst", "ss"] },
+  { name: "Computer Science", sym: "CS", keys: ["computerscience", "computer", "cs", "it"] }
 ];
 
 let branch = "main";
-let files = [];
+let allFiles = [];
 let currentExam = "Final";
-let currentSubject = "";
-let repoErr = "";
+let currentScreen = "scrExam";
+let activePaperUrl = "";
+let errText = "";
 
 const $ = id => document.getElementById(id);
-const cleanKey = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const keyOf = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
-function showToast(msg) {
+function toast(msg) {
   const t = $("toast");
   t.textContent = msg;
   t.classList.add("show");
-  clearTimeout(window._t);
-  window._t = setTimeout(() => t.classList.remove("show"), 2400);
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove("show"), 2200);
 }
 
-function goView(id) {
-  $("readerBox").classList.remove("fs");
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+function toggleSheet(open) {
+  $("profileSheet").classList.toggle("open", !!open);
+}
+
+function openScreen(id, title, showBack) {
+  currentScreen = id;
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   $(id).classList.add("active");
+  $("topTitle").textContent = title;
+  $("backBtn").classList.toggle("show", !!showBack);
+  $("navExam").classList.toggle("active", id === "scrExam");
+  $("navSub").classList.toggle("active", id === "scrSubjects");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function toggleModal(open) {
-  $("profileModal").classList.toggle("open", !!open);
+function goBack() {
+  if (currentScreen === "scrPaper") openExam(currentExam);
+  else openScreen("scrExam", "Class X PYQs", false);
 }
 
-function toggleFull() {
-  $("readerBox").classList.toggle("fs");
-}
-
-function parseFile(path) {
+function parsePath(path) {
   const parts = path.split("/");
   const fileName = parts.pop();
-  let exam = "";
-  let examIdx = -1;
-
+  let exam = "", idx = -1;
   for (let i = 0; i < parts.length; i++) {
-    const k = cleanKey(parts[i]);
+    const k = keyOf(parts[i]);
     if (k === "final" || k === "finalexam" || k === "finalexamination" || k === "hslc") {
-      exam = "Final"; examIdx = i; break;
+      exam = "Final"; idx = i; break;
     }
     if (k === "prefinal" || k === "prefinalexam" || k === "prefinalexamination" || k === "preboard") {
-      exam = "Pre-Final"; examIdx = i; break;
+      exam = "Pre-Final"; idx = i; break;
     }
   }
   if (!exam) return null;
-
-  const rawSub = parts[examIdx + 1] || "General";
-  const subKey = cleanKey(rawSub);
-  const match = SUBJECT_DEFS.find(d => cleanKey(d.name) === subKey || d.keys.includes(subKey));
-  const subject = match ? match.name : rawSub.trim();
-  const sym = match ? match.sym : "◈";
-
-  return { path, fileName, title: fileName.replace(/\.html$/i, ""), exam, subject, sym };
+  const rawSub = parts[idx + 1] || "General";
+  const found = SUBJECTS.find(s => keyOf(s.name) === keyOf(rawSub) || s.keys.includes(keyOf(rawSub)));
+  return {
+    path,
+    fileName,
+    title: fileName.replace(/\.html$/i, ""),
+    exam,
+    subject: found ? found.name : rawSub.trim(),
+    sym: found ? found.sym : "?"
+  };
 }
 
-async function fetchRepo(force = false) {
-  repoErr = "";
+async function loadPapers(force = false) {
+  errText = "";
   if (!force) {
     try {
       const c = JSON.parse(sessionStorage.getItem(CACHE) || "null");
       if (c && Date.now() - c.ts < 5 * 60 * 1000) {
         branch = c.branch;
-        files = c.files;
-        paintCounts();
+        allFiles = c.files;
+        renderCounts();
         return;
       }
     } catch (_) {}
   }
 
-  $("syncLabel").textContent = "Syncing…";
+  $("connStatus").textContent = "Syncing with GitHub…";
   try {
-    const r1 = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`, { headers: { Accept: "application/vnd.github+json" } });
-    if (!r1.ok) throw new Error(r1.status === 404 ? "Repo not found / Private" : `Error ${r1.status}`);
+    const r1 = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`);
+    if (!r1.ok) throw new Error(r1.status === 404 ? "Repo not found or Private" : `HTTP ${r1.status}`);
     const info = await r1.json();
     branch = info.default_branch || "main";
 
-    const r2 = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${branch}?recursive=1`, { headers: { Accept: "application/vnd.github+json" } });
+    const r2 = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${branch}?recursive=1`);
     if (!r2.ok) throw new Error(`Branch ${branch} failed`);
     const tree = await r2.json();
 
-    files = (tree.tree || [])
+    allFiles = (tree.tree || [])
       .filter(n => n.type === "blob" && n.path.toLowerCase().endsWith(".html") && n.path.toLowerCase() !== "index.html")
-      .map(n => parseFile(n.path))
+      .map(n => parsePath(n.path))
       .filter(Boolean);
 
-    sessionStorage.setItem(CACHE, JSON.stringify({ ts: Date.now(), branch, files }));
-    if (force) showToast(`Synced ${files.length} paper(s)`);
+    sessionStorage.setItem(CACHE, JSON.stringify({ ts: Date.now(), branch, files: allFiles }));
+    if (force) toast(`Synced ${allFiles.length} file(s)`);
   } catch (e) {
-    repoErr = e.message || "Offline";
-    files = [];
-    if (force) showToast(repoErr);
+    errText = e.message || "Network error";
+    allFiles = [];
+    if (force) toast(errText);
   }
-  paintCounts();
+  renderCounts();
 }
 
-function paintCounts() {
-  $("mBranch").textContent = branch;
-  if (repoErr) {
-    $("syncLabel").textContent = repoErr;
-    $("finalCount").textContent = "Offline";
-    $("preCount").textContent = "Offline";
+function renderCounts() {
+  $("sheetBranch").textContent = branch;
+  if (errText) {
+    $("connStatus").textContent = errText;
+    $("finalBadge").textContent = "Offline";
+    $("preBadge").textContent = "Offline";
     return;
   }
-  const fN = files.filter(x => x.exam === "Final").length;
-  const pN = files.filter(x => x.exam === "Pre-Final").length;
-  $("syncLabel").textContent = `${files.length} Paper${files.length === 1 ? "" : "s"} Ready`;
-  $("finalCount").textContent = `${fN} Paper${fN === 1 ? "" : "s"}`;
-  $("preCount").textContent = `${pN} Paper${pN === 1 ? "" : "s"}`;
+  const f = allFiles.filter(x => x.exam === "Final").length;
+  const p = allFiles.filter(x => x.exam === "Pre-Final").length;
+  $("connStatus").textContent = `Connected • ${allFiles.length} paper(s)`;
+  $("finalBadge").textContent = `${f} paper${f === 1 ? "" : "s"}`;
+  $("preBadge").textContent = `${p} paper${p === 1 ? "" : "s"}`;
 }
 
-async function selectExam(exam) {
+async function openExam(exam) {
   currentExam = exam;
-  $("examHeading").textContent = `${exam} Subjects`;
-  $("examCrumb").textContent = exam;
-  $("subjectList").innerHTML = `<div class="loading">Loading ${esc(exam)} subjects…</div>`;
-  goView("viewSubjects");
+  $("subExamTag").textContent = exam.toUpperCase();
+  $("subHeading").textContent = `${exam} Subjects`;
+  $("subList").innerHTML = `<div class="status-box">Loading subjects…</div>`;
+  openScreen("scrSubjects", `${exam} Subjects`, true);
 
-  await fetchRepo();
-  if (repoErr) {
-    $("subjectList").innerHTML = `<div class="empty"><b>Could not load repository</b>${esc(repoErr)}<code>github.com/${OWNER}/${REPO}</code></div>`;
+  await loadPapers();
+  if (errText) {
+    $("subList").innerHTML = `<div class="status-box"><strong>Could not load</strong><br>${esc(errText)}<code>github.com/${OWNER}/${REPO}</code></div>`;
     return;
   }
 
-  const examFiles = files.filter(f => f.exam === currentExam);
+  const list = allFiles.filter(x => x.exam === exam);
   const map = new Map();
-  examFiles.forEach(f => {
-    if (!map.has(f.subject)) map.set(f.subject, { name: f.subject, sym: f.sym, papers: [] });
-    map.get(f.subject).papers.push(f);
+  list.forEach(x => {
+    if (!map.has(x.subject)) map.set(x.subject, { name: x.subject, sym: x.sym, count: 0 });
+    map.get(x.subject).count++;
   });
 
-  const list = [];
-  SUBJECT_DEFS.forEach(d => { if (map.has(d.name)) { list.push(map.get(d.name)); map.delete(d.name); } });
-  map.forEach(v => list.push(v));
-
-  if (!list.length) {
-    $("subjectList").innerHTML = `<div class="empty"><b>No ${esc(exam)} papers found</b>Upload .html files inside:<code>Question Paper/${esc(exam)}/Social Science/2020/file.html</code></div>`;
+  if (!map.size) {
+    $("subList").innerHTML = `<div class="status-box"><strong>No ${esc(exam)} papers found</strong><code>Question Paper/${esc(exam)}/Social Science/2020/file.html</code></div>`;
     return;
   }
 
-  $("subjectList").innerHTML = list.map((s, i) => `
-    <button class="sub-row" style="animation-delay:${i * 0.04}s" onclick="openSubjectPapers('${esc(s.name).replace(/'/g, "\\'")}')">
-      <div class="sub-left">
+  $("subList").innerHTML = [...map.values()].map(s => `
+    <button class="sub-tile" onclick="openSubject('${esc(s.name).replace(/'/g, "\\'")}')">
+      <div class="tile-left">
         <div class="sub-sym">${esc(s.sym)}</div>
         <div>
           <strong>${esc(s.name)}</strong>
-          <small>${s.papers.length === 1 ? esc(s.papers[0].title) : `${s.papers.length} question papers`}</small>
+          <small>${s.count} solved paper${s.count === 1 ? "" : "s"}</small>
         </div>
       </div>
-      <span class="arr">→</span>
+      <span class="chip">Open →</span>
     </button>
   `).join("");
 }
 
-function openSubjectPapers(subject) {
-  currentSubject = subject;
-  const matched = files.filter(f => f.exam === currentExam && f.subject === currentSubject);
-  $("paperCrumb").innerHTML = `${esc(currentExam)} / <span>${esc(subject)}</span>`;
-  goView("viewPaper");
+function openSubject(subject) {
+  const matched = allFiles.filter(x => x.exam === currentExam && x.subject === subject);
+  openScreen("scrPaper", subject, true);
 
   if (!matched.length) {
-    $("multiPicker").style.display = "none";
-    $("paperStatus").innerHTML = `<div class="empty"><b>No paper in ${esc(subject)}</b></div>`;
+    $("multiBox").style.display = "none";
+    $("paperStatus").innerHTML = `No paper found for ${esc(subject)}.`;
     return;
   }
 
   if (matched.length > 1) {
-    $("multiPicker").style.display = "block";
-    $("multiList").innerHTML = matched.map((p, idx) => `
-      <button class="sub-row" onclick="loadPaperFrame(window._subPapers[${idx}])">
-        <div class="sub-left">
-          <div class="sub-sym">Q</div>
-          <div><strong>${esc(p.title)}</strong><small>${esc(p.path)}</small></div>
-        </div>
-        <span class="arr">→</span>
+    $("multiBox").style.display = "grid";
+    $("multiBox").innerHTML = matched.map((m, idx) => `
+      <button class="sub-tile" onclick="loadPaper(window._list[${idx}])">
+        <div><strong>${esc(m.title)}</strong><small>${esc(m.path)}</small></div>
+        <span class="chip">View</span>
       </button>
     `).join("");
-    window._subPapers = matched;
+    window._list = matched;
   } else {
-    $("multiPicker").style.display = "none";
+    $("multiBox").style.display = "none";
   }
 
-  loadPaperFrame(matched[0]);
+  loadPaper(matched[0]);
 }
 
-async function loadPaperFrame(p) {
-  if (!p) return;
-  $("paperTitle").textContent = `${p.title} • ${p.subject}`;
-  $("ghUrl").href = `https://github.com/${OWNER}/${REPO}/blob/${branch}/${p.path.split("/").map(encodeURIComponent).join("/")}`;
+async function loadPaper(item) {
+  if (!item) return;
+  $("paperName").textContent = item.title;
+  activePaperUrl = `https://github.com/${OWNER}/${REPO}/blob/${branch}/${item.path.split("/").map(encodeURIComponent).join("/")}`;
   $("paperStatus").style.display = "block";
   $("paperStatus").textContent = "Opening question paper…";
   $("paperFrame").srcdoc = "";
 
   try {
-    const raw = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${branch}/${p.path.split("/").map(encodeURIComponent).join("/")}`;
+    const raw = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${branch}/${item.path.split("/").map(encodeURIComponent).join("/")}`;
     const res = await fetch(raw);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     $("paperFrame").srcdoc = await res.text();
     $("paperStatus").style.display = "none";
   } catch (e) {
-    $("paperStatus").innerHTML = `<div class="empty"><b>Could not open paper</b>${esc(e.message)}<br><a class="open-link" style="display:inline-block;margin-top:10px" target="_blank" rel="noopener" href="${$("ghUrl").href}">Open on GitHub ↗</a></div>`;
+    $("paperStatus").innerHTML = `Preview error (${esc(e.message)}).<br><button class="mini-btn" style="margin-top:8px" onclick="openExternal()">Open on GitHub ↗</button>`;
   }
 }
 
-fetchRepo();
+function openExternal() {
+  if (activePaperUrl) window.open(activePaperUrl, "_blank", "noopener");
+}
+
+loadPapers();
 </script>
 </body>
 </html>
