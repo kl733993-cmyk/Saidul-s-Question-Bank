@@ -87,7 +87,7 @@ const SUBJECTS = [
   {name:"Social Science",icon:"◎"},
   {name:"Computer Science",icon:"⌘"}
 ];
-let treeFiles=[],currentCategory="Final",currentSubject="",currentYear="",visibleFiles=[],previousView="home";
+let treeFiles=[],currentCategory="Final",currentSubject="",currentYear="",visibleFiles=[],displayedFiles=[],previousView="home";
 const $=id=>document.getElementById(id);
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
 function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
@@ -105,8 +105,11 @@ async function loadRepo(){
     return true;
   }catch(e){console.error(e);treeFiles=[];toast("Could not load GitHub files. Check repository, branch and internet.");return false}
 }
-function categoryFor(path){const parts=path.split("/");const rootIndex=parts.indexOf(ROOT_FOLDER);if(rootIndex<0)return "";const next=(parts[rootIndex+1]||"").toLowerCase().replace(/[\s_-]/g,"");if(next==="final")return "Final";if(next==="prefinal")return "Pre-Final";return ""}
-function subjectFor(path){const parts=path.split("/");const i=parts.indexOf(ROOT_FOLDER);return parts[i+2]||""}
+function cleanFolderName(value){return String(value||"").replace(/\\s+/g," ").trim()}
+function folderKey(value){return cleanFolderName(value).toLowerCase().replace(/[\\s_-]/g,"")}
+function rootIndexFor(parts){return parts.findIndex(part=>cleanFolderName(part).toLowerCase()===ROOT_FOLDER.toLowerCase())}
+function categoryFor(path){const parts=path.split("/");const rootIndex=rootIndexFor(parts);if(rootIndex<0)return "";const next=folderKey(parts[rootIndex+1]);if(next==="final")return "Final";if(next==="prefinal")return "Pre-Final";return ""}
+function subjectFor(path){const parts=path.split("/");const i=rootIndexFor(parts);return i<0?"":cleanFolderName(parts[i+2]||"")}
 function filesForSubject(){return treeFiles.filter(f=>categoryFor(f.path)===currentCategory&&subjectFor(f.path).toLowerCase()===currentSubject.toLowerCase())}
 function inferredYear(path){const name=path.split("/").pop();const dirs=path.split("/").slice(0,-1);const all=[...dirs,name];for(const s of all){const m=s.match(/\b(20\d{2})\b/);if(m)return m[1]}return "Other"}
 async function openCategory(cat){
@@ -129,11 +132,11 @@ function openYear(year){
  visibleFiles=filesForSubject().filter(f=>inferredYear(f.path)===year);renderFiles(visibleFiles);
 }
 function renderFiles(files){
- $("fileList").innerHTML=files.length?files.map((f,i)=>{const name=f.path.split("/").pop();return `<button class="file-row" onclick="openPaper(${i})"><div class="file-left"><div class="file-icon">HTML</div><div><strong>${esc(name)}</strong><small>HTML solved paper</small></div></div><span class="row-arrow">↗</span></button>`}).join(""):'<div class="empty"><b>No matching file</b>Try another filename.</div>';
+ displayedFiles=files; $("fileList").innerHTML=files.length?files.map((f,i)=>{const name=f.path.split("/").pop();return `<button class="file-row" onclick="openPaper(${i})"><div class="file-left"><div class="file-icon">HTML</div><div><strong>${esc(name)}</strong><small>HTML solved paper</small></div></div><span class="row-arrow">↗</span></button>`}).join(""):'<div class="empty"><b>No matching file</b>Try another filename.</div>';
 }
 function filterFiles(){const q=$("fileSearch").value.toLowerCase();renderFiles(visibleFiles.filter(f=>f.path.split("/").pop().toLowerCase().includes(q)))}
 async function openPaper(index){
- const f=visibleFiles[index];if(!f)return;
+ const f=displayedFiles[index];if(!f)return;
  const name=f.path.split("/").pop();$("readerName").textContent=name;$("readerCrumb").innerHTML=`Home / ${esc(currentCategory)} / ${esc(currentSubject)} / ${esc(currentYear)} / <span>${esc(name)}</span>`;
  $("openRaw").href=webUrl(f.path);$("frameLoading").style.display="block";$("paperFrame").src="about:blank";go("reader");
  try{
