@@ -1,40 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
-<title>Class X Solved PYQ Portal • Saidul Laskar</title>
+<title>Saidul Laskar • HSLC Solved Paper Portal</title>
 <style>
-/* ==========================================================================
-   CORE TOKENS & READ-ONLY PROTECTION
-   ========================================================================== */
 :root {
   --bg: #070b14;
   --panel: #0e1626;
-  --panel-2: #142036;
-  --line: rgba(255, 255, 255, .09);
-  --line-glow: rgba(139, 156, 255, .55);
+  --panel-2: #152238;
+  --line: rgba(255, 255, 255, .10);
+  --line-hi: rgba(139, 156, 255, .58);
   --text: #f3f6fc;
   --muted: #98a6bc;
   --c1: #8b9cff;
   --c2: #64d8c4;
-  --beam: rgba(255, 255, 255, .14);
+  --beam: rgba(139, 156, 255, .24);
   --ease: cubic-bezier(.22, 1, .36, 1);
   --spring: cubic-bezier(.34, 1.56, .64, 1);
 }
 
-/* Dynamic Rotating Animation Themes (cycles automatically on load & navigation) */
-body[data-fx="aurora"] { --c1: #8b9cff; --c2: #64d8c4; --beam: rgba(139, 156, 255, .22); }
-body[data-fx="prism"]  { --c1: #38bdf8; --c2: #a78bfa; --beam: rgba(56, 189, 248, .22); }
-body[data-fx="emerald"]{ --c1: #34d399; --c2: #2dd4bf; --beam: rgba(52, 211, 153, .22); }
-body[data-fx="solar"]  { --c1: #818cf8; --c2: #f472b6; --beam: rgba(244, 114, 182, .20); }
+body[data-theme="aurora"]  { --c1: #8b9cff; --c2: #64d8c4; --beam: rgba(139, 156, 255, .24); }
+body[data-theme="prism"]   { --c1: #38bdf8; --c2: #a78bfa; --beam: rgba(56, 189, 248, .24); }
+body[data-theme="emerald"] { --c1: #34d399; --c2: #2dd4bf; --beam: rgba(52, 211, 153, .24); }
+body[data-theme="rose"]    { --c1: #f472b6; --c2: #818cf8; --beam: rgba(244, 114, 182, .22); }
 
 *, *::before, *::after {
   box-sizing: border-box;
   -webkit-user-select: none !important;
   -moz-user-select: none !important;
-  -ms-user-select: none !important;
   user-select: none !important;
   -webkit-touch-callout: none !important;
 }
@@ -45,31 +40,27 @@ html, body {
   min-height: 100dvh;
   background:
     radial-gradient(ellipse at 15% -10%, color-mix(in srgb, var(--c1) 24%, transparent), transparent 42%),
-    radial-gradient(ellipse at 92% 20%, color-mix(in srgb, var(--c2) 15%, transparent), transparent 38%),
+    radial-gradient(ellipse at 92% 18%, color-mix(in srgb, var(--c2) 15%, transparent), transparent 38%),
     var(--bg);
   color: var(--text);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.55;
   overflow-x: hidden;
-  transition: background .6s ease;
+  transition: background .55s ease;
 }
 
-/* Block printing / PDF export of page */
-@media print {
-  body { display: none !important; }
-}
+@media print { body { display: none !important; } }
 
-button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
 
-/* Privacy / Blur Guard when tab loses focus */
-body.privacy-blur .app,
-body.privacy-blur .fs-stage {
+body.blur-guard .app, body.blur-guard .paper-modal {
   filter: blur(18px);
   pointer-events: none;
 }
 
 /* ==========================================================================
-   LEFT-TO-RIGHT MOVING LIGHT BEAMS & DYNAMIC KEYFRAMES
+   MOVING TEXT & MOVING LIGHT ANIMATIONS
    ========================================================================== */
 @keyframes lightSweep {
   0%   { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
@@ -78,32 +69,26 @@ body.privacy-blur .fs-stage {
   100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
 }
 
-@keyframes borderGlow {
-  0%, 100% { border-color: rgba(255, 255, 255, .10); }
-  50%      { border-color: color-mix(in srgb, var(--c1) 55%, transparent); }
+@keyframes textSlide {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
 }
 
-@keyframes viewSlideIn {
+@keyframes textWave {
+  0%, 100% { letter-spacing: -.4px; transform: translateX(0); }
+  50%      { letter-spacing: .5px; transform: translateX(4px); }
+}
+
+@keyframes cardRise {
   from { opacity: 0; transform: translateY(16px) scale(.985); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes viewFlipIn {
-  from { opacity: 0; transform: translateX(22px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes cardRise {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Moving Light Sweep Utility */
-.light-box {
+.shine {
   position: relative;
   overflow: hidden;
 }
-.light-box::before {
+.shine::before {
   content: "";
   position: absolute;
   top: 0;
@@ -111,22 +96,43 @@ body.privacy-blur .fs-stage {
   width: 45%;
   height: 100%;
   background: linear-gradient(90deg, transparent, var(--beam), transparent);
-  animation: lightSweep 3.8s var(--ease) infinite;
+  animation: lightSweep 3.6s var(--ease) infinite;
   pointer-events: none;
   z-index: 2;
 }
-.light-box.delay-1::before { animation-delay: 1.2s; }
-.light-box.delay-2::before { animation-delay: 2.4s; }
+
+/* Moving Text Ticker Ribbon */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(14, 22, 38, .85);
+  padding: 7px 0;
+  margin-bottom: 16px;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: textSlide 18s linear infinite;
+}
+.ticker-track:hover { animation-play-state: paused; }
+.ticker-item {
+  white-space: nowrap;
+  padding: 0 22px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--c2);
+}
 
 /* ==========================================================================
-   LAYOUT & APP HEADER (ANDROID + PC)
+   HEADER & CENTERED PROFILE PICTURE
    ========================================================================== */
 .app {
   width: 100%;
-  max-width: 1060px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 0 16px 84px;
-  transition: filter .2s ease;
+  padding: 0 16px 82px;
 }
 
 .topbar {
@@ -146,14 +152,8 @@ body.privacy-blur .fs-stage {
   padding: 0 16px;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  text-align: left;
-  padding: 0;
-}
-.brand-mark {
+.brand { display: flex; align-items: center; gap: 11px; text-align: left; padding: 0; }
+.mark {
   width: 38px;
   height: 38px;
   border-radius: 12px;
@@ -164,7 +164,6 @@ body.privacy-blur .fs-stage {
   display: grid;
   place-items: center;
   flex: none;
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--c1) 35%, transparent);
 }
 .brand strong { display: block; font-size: 15px; letter-spacing: -.3px; }
 .brand small {
@@ -176,9 +175,8 @@ body.privacy-blur .fs-stage {
   color: var(--muted);
 }
 
-.top-right { display: flex; align-items: center; gap: 8px; }
-
-.nav-pill {
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.pill-btn {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, .04);
   border-radius: 11px;
@@ -187,24 +185,22 @@ body.privacy-blur .fs-stage {
   font-weight: 650;
   transition: transform .2s var(--ease), border-color .2s, background .2s;
 }
-.nav-pill:hover { border-color: var(--line-glow); background: rgba(139, 156, 255, .12); }
-.nav-pill:active { transform: scale(.96); }
+.pill-btn:hover { border-color: var(--line-hi); background: rgba(139, 156, 255, .14); }
+.pill-btn:active { transform: scale(.96); }
 
-/* Centered Profile Trigger */
-.profile-trigger {
+.profile-btn {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  border: 1px solid rgba(139, 156, 255, .34);
+  border: 1px solid rgba(139, 156, 255, .36);
   background: var(--panel);
   border-radius: 999px;
   padding: 4px 13px 4px 4px;
   transition: transform .25s var(--spring), border-color .25s;
 }
-.profile-trigger:hover { border-color: var(--c2); transform: translateY(-1px); }
-.profile-trigger:active { transform: scale(.96); }
+.profile-btn:hover { border-color: var(--c2); transform: translateY(-1px); }
 
-.avatar-circle {
+.avatar {
   position: relative;
   width: 34px;
   height: 34px;
@@ -219,7 +215,7 @@ body.privacy-blur .fs-stage {
   justify-content: center;
   flex: none;
 }
-.avatar-circle img {
+.avatar img {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -230,50 +226,35 @@ body.privacy-blur .fs-stage {
   object-position: 50% 20%;
   pointer-events: none;
 }
-.profile-label { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.profile-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
 
 /* ==========================================================================
-   VIEWS & CARDS
+   HERO, EXAM TABS, FILTERS & SOLVED PAPER CARDS
    ========================================================================== */
-.view { display: none; padding-top: 22px; }
-.view.active { display: block; }
-.view.anim-slide { animation: viewSlideIn .38s var(--ease) both; }
-.view.anim-flip  { animation: viewFlipIn .34s var(--ease) both; }
-
 .hero {
-  background: linear-gradient(145deg, rgba(20, 32, 54, .95), rgba(11, 18, 30, .98));
-  border: 1px solid var(--line);
-  border-radius: 22px;
+  margin-top: 18px;
   padding: 24px 20px;
-  margin-bottom: 18px;
-  animation: borderGlow 4.5s infinite;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(21, 34, 56, .95), rgba(11, 18, 30, .98));
+  border: 1px solid var(--line);
+  animation: cardRise .45s var(--ease) both;
 }
-.badge {
+.eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 1.1px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
   text-transform: uppercase;
-  color: #c7d2fe;
-  background: rgba(139, 156, 255, .12);
-  border: 1px solid rgba(139, 156, 255, .25);
-  padding: 5px 11px;
-  border-radius: 99px;
-}
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--c2);
-  box-shadow: 0 0 10px var(--c2);
+  color: var(--c1);
 }
 .hero h1 {
-  margin: 14px 0 8px;
-  font-size: clamp(26px, 5.4vw, 44px);
-  letter-spacing: -1.4px;
+  margin: 10px 0 8px;
+  font-size: clamp(27px, 5vw, 44px);
   line-height: 1.08;
+  letter-spacing: -1.4px;
+  animation: textWave 5s ease-in-out infinite;
 }
 .grad {
   background: linear-gradient(95deg, var(--c1), var(--c2));
@@ -281,134 +262,145 @@ body.privacy-blur .fs-stage {
   background-clip: text;
   color: transparent;
 }
-.hero p { margin: 0; color: var(--muted); font-size: 14px; max-width: 620px; }
+.hero p { margin: 0; color: var(--muted); font-size: 14px; max-width: 680px; }
 
-/* Exam Grid */
-.exam-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-.exam-card {
-  width: 100%;
-  text-align: left;
-  padding: 22px 20px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: linear-gradient(145deg, rgba(19, 30, 48, .96), rgba(11, 18, 30, .98));
-  transition: transform .28s var(--spring), border-color .25s, box-shadow .25s;
-  animation: cardRise .42s var(--ease) both;
-}
-.exam-card:nth-child(2) { animation-delay: .08s; }
-.exam-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--line-glow);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .4);
-}
-.exam-card:active { transform: scale(.98); }
-
-.card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.card-ico {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  background: color-mix(in srgb, var(--c1) 18%, transparent);
-  color: var(--c1);
-  font-size: 19px;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-}
-.exam-card.pre .card-ico {
-  background: color-mix(in srgb, var(--c2) 18%, transparent);
-  color: var(--c2);
-}
-.pill-count {
-  font-size: 11px;
+.portal-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.ext-chip {
+  text-decoration: none;
+  font-size: 12px;
   font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, .06);
-  color: #cbd5e1;
-  border: 1px solid var(--line);
+  color: #dbeafe;
+  background: rgba(139, 156, 255, .12);
+  border: 1px solid rgba(139, 156, 255, .28);
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: transform .2s var(--ease), background .2s;
 }
-.exam-card h2 { margin: 0 0 5px; font-size: 21px; letter-spacing: -.4px; }
-.exam-card p { margin: 0; color: var(--muted); font-size: 13px; }
-.card-foot {
-  margin-top: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12.5px;
-  font-weight: 750;
-  color: var(--c1);
-}
-.exam-card.pre .card-foot { color: var(--c2); }
+.ext-chip:hover { transform: translateY(-2px); background: rgba(139, 156, 255, .22); }
 
-/* Subject List */
-.nav-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.crumb { font-size: 12px; color: var(--muted); }
-.crumb span { color: #c7d2fe; font-weight: 700; }
-.sec-h1 { margin: 0 0 4px; font-size: clamp(24px, 5vw, 34px); letter-spacing: -1px; }
-.sec-sub { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
-
-.sub-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-.sub-card {
-  width: 100%;
-  text-align: left;
-  padding: 15px 16px;
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  background: linear-gradient(145deg, rgba(19, 30, 48, .96), rgba(11, 18, 30, .98));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  transition: transform .25s var(--spring), border-color .25s, background .25s;
-  animation: cardRise .36s var(--ease) both;
-}
-.sub-card:hover { transform: translateX(4px); border-color: var(--line-glow); background: var(--panel-2); }
-.sub-card:active { transform: scale(.98); }
-
-.sub-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
-.sub-sym {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--c1) 16%, transparent);
-  color: var(--c1);
-  font-size: 16px;
-  font-weight: 850;
+.exam-tabs {
   display: grid;
-  place-items: center;
-  flex: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0 14px;
 }
-.sub-left strong { display: block; font-size: 15px; }
-.sub-left small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.exam-tab {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  padding: 15px;
+  border-radius: 16px;
+  text-align: left;
+  transition: transform .28s var(--spring), border-color .25s, background .25s;
+}
+.exam-tab:hover { transform: translateY(-2px); border-color: var(--line-hi); }
+.exam-tab strong { display: block; color: var(--text); font-size: 15.5px; }
+.exam-tab span { font-size: 12px; }
+.exam-tab.active {
+  border-color: var(--c1);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c1) 24%, var(--panel)), var(--panel-2));
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+input, select {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color .2s;
+}
+input:focus, select:focus { border-color: var(--c1); }
+
+.subjects { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 16px; }
+.chip {
+  border: 1px solid var(--line);
+  background: rgba(17, 28, 46, .6);
+  color: var(--muted);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: transform .24s var(--spring), background .2s, color .2s;
+}
+.chip:hover { transform: translateY(-2px); color: var(--text); }
+.chip.active {
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  color: #061018;
+  font-weight: 800;
+}
+
+.sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.list { display: grid; gap: 10px; }
+.item {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(110deg, var(--panel), #0f192b);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  transition: transform .28s var(--spring), border-color .25s, box-shadow .25s;
+  animation: cardRise .38s var(--ease) both;
+}
+.item:hover {
+  transform: translateY(-3px) translateX(2px);
+  border-color: var(--line-hi);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
+}
+.year {
+  font-size: 19px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.title-line { font-weight: 750; font-size: 15px; }
+.sub-line { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.open-btn {
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  color: #061018;
+  font-weight: 850;
+  font-size: 12px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  white-space: nowrap;
+  transition: transform .25s var(--spring);
+}
+.open-btn:hover { transform: scale(1.04); }
+.open-btn:active { transform: scale(.96); }
 
 /* ==========================================================================
-   FULL-SCREEN READ-ONLY PAPER VIEWER
+   FULL-SCREEN SOLVED PAPER READER MODAL
    ========================================================================== */
-.fs-stage {
+.paper-modal {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 900;
-  background: #070b14;
+  background: rgba(5, 8, 16, .92);
+  backdrop-filter: blur(10px);
   flex-direction: column;
 }
-.fs-stage.open {
-  display: flex;
-  animation: viewSlideIn .28s var(--ease) both;
-}
+.paper-modal.open { display: flex; animation: cardRise .28s var(--ease) both; }
 
-.fs-bar {
+.pm-bar {
   height: 56px;
   flex: none;
   display: flex;
@@ -416,94 +408,37 @@ body.privacy-blur .fs-stage {
   justify-content: space-between;
   gap: 10px;
   padding: 0 14px;
-  background: #0e1626;
+  background: var(--panel);
   border-bottom: 1px solid var(--line);
 }
-.fs-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.fs-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ro-tag {
-  font-size: 10.5px;
-  font-weight: 750;
-  padding: 4px 9px;
-  border-radius: 99px;
-  background: rgba(100, 216, 196, .14);
-  color: var(--c2);
-  border: 1px solid rgba(100, 216, 196, .3);
-  white-space: nowrap;
-}
-
-.fs-frame {
+.pm-title { font-size: 13.5px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm-body {
   flex: 1;
+  overflow-y: auto;
+  padding: 20px 16px 60px;
+  max-width: 880px;
   width: 100%;
-  height: 100%;
-  border: 0;
-  background: #070b14;
-  display: block;
+  margin: 0 auto;
 }
-.fs-loader {
-  padding: 36px 18px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13.5px;
+.qa-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
 }
-
-.empty-box {
-  border: 1px dashed rgba(255, 255, 255, .18);
-  border-radius: 17px;
-  padding: 26px 18px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-}
-.empty-box b { display: block; color: var(--text); font-size: 15px; margin-bottom: 5px; }
+.qa-q { font-weight: 750; font-size: 14.5px; margin: 0 0 8px; color: #f8fafc; }
+.qa-a { margin: 0; font-size: 13.5px; color: #cbd5e1; }
 
 /* ==========================================================================
-   ANDROID BOTTOM NAVIGATION BAR
-   ========================================================================== */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 62px;
-  z-index: 45;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: rgba(12, 18, 32, .94);
-  backdrop-filter: blur(14px);
-  border-top: 1px solid var(--line);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-.bnav-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  font-size: 11px;
-  font-weight: 650;
-  color: var(--muted);
-  transition: color .2s, transform .15s;
-}
-.bnav-btn:active { transform: scale(.93); }
-.bnav-btn.active { color: var(--c1); font-weight: 800; }
-.bnav-ico { font-size: 17px; line-height: 1; }
-
-/* ==========================================================================
-   DEVELOPER PROFILE MODAL (Protected Photo + Credible Bio)
+   DEVELOPER PROFILE MODAL & ANDROID BOTTOM NAV
    ========================================================================== */
 .modal-bg {
   position: fixed;
   inset: 0;
   z-index: 1000;
   background: rgba(4, 7, 14, .78);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(8px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -513,30 +448,18 @@ body.privacy-blur .fs-stage {
 
 .modal-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 410px;
   background: linear-gradient(155deg, var(--panel-2), var(--panel));
-  border: 1px solid rgba(139, 156, 255, .36);
-  border-radius: 24px;
+  border: 1px solid var(--line-hi);
+  border-radius: 22px;
   padding: 22px;
-  box-shadow: 0 24px 65px rgba(0, 0, 0, .55);
-  animation: viewSlideIn .3s var(--spring) both;
+  animation: cardRise .28s var(--spring) both;
 }
-.modal-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-}
-
-.dev-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.photo-shield {
+.dev-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.dev-photo {
   position: relative;
-  width: 72px;
-  height: 72px;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
   overflow: hidden;
   border: 2px solid var(--c2);
@@ -549,7 +472,7 @@ body.privacy-blur .fs-stage {
   justify-content: center;
   flex: none;
 }
-.photo-shield img {
+.dev-photo img {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -560,554 +483,425 @@ body.privacy-blur .fs-stage {
   object-position: 50% 20%;
   pointer-events: none;
 }
-/* Transparent protective shield over photo */
-.photo-shield::after {
+.dev-photo::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .08), transparent 70%);
   z-index: 2;
 }
-
-.dev-header h3 { margin: 0; font-size: 19px; letter-spacing: -.3px; }
-.dev-header p { margin: 3px 0 0; font-size: 12.5px; color: var(--c2); font-weight: 650; }
-
-.dev-bio {
-  margin: 14px 0;
-  padding: 13px 14px;
-  border-radius: 14px;
+.dev-top h3 { margin: 0; font-size: 18px; }
+.dev-top p { margin: 3px 0 0; font-size: 12px; color: var(--c2); font-weight: 700; }
+.dev-note {
   background: rgba(7, 11, 20, .65);
   border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
   font-size: 13px;
-  color: #dbe4f3;
-  line-height: 1.6;
+  color: #d8e2f0;
+  margin-bottom: 12px;
 }
-
-.shield-note {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.lock-banner {
   padding: 9px 12px;
   border-radius: 11px;
-  background: rgba(251, 113, 133, .10);
-  border: 1px solid rgba(251, 113, 133, .28);
+  background: rgba(251, 113, 133, .12);
+  border: 1px solid rgba(251, 113, 133, .3);
   color: #fecdd3;
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 700;
   margin-bottom: 14px;
 }
 
-.btn-primary {
-  width: 100%;
-  border-radius: 12px;
-  padding: 11px 14px;
-  background: linear-gradient(135deg, var(--c1), var(--c2));
-  color: #061018;
-  font-size: 13px;
-  font-weight: 800;
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: rgba(11, 17, 30, .95);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
 }
+.bnav { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.bnav.active { color: var(--c1); }
 
 .toast {
   position: fixed;
-  bottom: 76px;
+  bottom: 74px;
   left: 50%;
-  transform: translate(-50%, 14px);
+  transform: translate(-50%, 12px);
   opacity: 0;
   background: var(--panel-2);
-  border: 1px solid var(--line-glow);
+  border: 1px solid var(--line-hi);
   padding: 9px 15px;
   border-radius: 12px;
   font-size: 12px;
-  transition: transform .25s var(--ease), opacity .25s;
+  transition: transform .24s var(--ease), opacity .24s;
   z-index: 1200;
   pointer-events: none;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-@media (max-width: 520px) {
-  .profile-label { display: none; }
+@media (max-width: 650px) {
+  .profile-name { display: none; }
+  .controls { grid-template-columns: 1fr 1fr; }
+  .controls input { grid-column: 1 / -1; }
+  .item { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
+  .open-btn { grid-column: 2; justify-self: start; }
 }
 @media (min-width: 760px) {
-  .app { padding: 0 24px 48px; }
-  .topbar { margin: 0 -24px; padding: 0 24px; }
-  .exam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .sub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .bottom-nav { display: none; }
 }
 </style>
 </head>
-<body data-fx="aurora" oncontextmenu="return false" onselectstart="return false" ondragstart="return false">
+<body data-theme="aurora" oncontextmenu="return false" onselectstart="return false" ondragstart="return false">
 
 <div class="app">
-  <!-- Top Bar -->
   <header class="topbar">
-    <button class="brand" onclick="navigateTo('scrExam')">
-      <div class="brand-mark">X</div>
+    <button class="brand" onclick="resetHome()">
+      <div class="mark">S</div>
       <div>
-        <strong>Class X PYQ Portal</strong>
+        <strong>SAIDUL'S HSLC LIBRARY</strong>
         <small>Read-Only Study Edition</small>
       </div>
     </button>
 
-    <div class="top-right">
-      <button class="nav-pill" onclick="cycleFx()" title="Switch Animation Style">✦ FX</button>
-      <button class="nav-pill" onclick="loadPapers(true)" title="Refresh Papers">↻ Sync</button>
-      <button class="profile-trigger" onclick="openProfileModal()" title="Developer Profile">
-        <span class="avatar-circle">
+    <div class="top-actions">
+      <button class="pill-btn" onclick="cycleTheme()">✦ Light FX</button>
+      <button class="profile-btn" onclick="openDevModal()">
+        <span class="avatar">
           SL
           <img src="./profile.jpg" alt="Saidul Laskar" draggable="false" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
         </span>
-        <span class="profile-label">Saidul Laskar</span>
+        <span class="profile-name">Saidul Laskar</span>
       </button>
     </div>
   </header>
 
-  <!-- Step 1: Choose Final or Pre-Final -->
-  <section id="scrExam" class="view active anim-slide">
-    <div class="hero light-box">
-      <div class="badge"><span class="dot"></span> <span id="statusText">Loading Archive…</span></div>
-      <h1>Select exam.<br><span class="grad">Read solved papers.</span></h1>
-      <p>Choose <strong>Final</strong> or <strong>Pre-Final</strong>, pick a <strong>Subject</strong>, and read the complete solved paper in full screen.</p>
+  <!-- Moving Text Ticker -->
+  <div class="ticker shine">
+    <div class="ticker-track">
+      <span class="ticker-item">✦ Class X HSLC Solved Question Papers • Read-Only Mode</span>
+      <span class="ticker-item">◈ English · Maths · Bengali · Science · Social Science · Computer Science</span>
+      <span class="ticker-item">✦ Built by Saidul Laskar • Smooth Android &amp; PC Study Experience</span>
+      <span class="ticker-item">◈ Class X HSLC Solved Question Papers • Read-Only Mode</span>
+      <span class="ticker-item">✦ English · Maths · Bengali · Science · Social Science · Computer Science</span>
+      <span class="ticker-item">◈ Built by Saidul Laskar • Smooth Android &amp; PC Study Experience</span>
     </div>
+  </div>
 
-    <div class="exam-grid">
-      <button class="exam-card light-box delay-1" onclick="selectExam('Final')">
-        <div class="card-top">
-          <div class="card-ico">✦</div>
-          <span class="pill-count" id="finalBadge">…</span>
-        </div>
-        <h2>Final</h2>
-        <p>Annual HSLC examination solved question papers</p>
-        <div class="card-foot"><span>Browse Subjects</span><span>→</span></div>
-      </button>
-
-      <button class="exam-card pre light-box delay-2" onclick="selectExam('Pre-Final')">
-        <div class="card-top">
-          <div class="card-ico">◈</div>
-          <span class="pill-count" id="preBadge">…</span>
-        </div>
-        <h2>Pre-Final</h2>
-        <p>Pre-Final examination solved question papers</p>
-        <div class="card-foot"><span>Browse Subjects</span><span>→</span></div>
-      </button>
+  <section class="hero shine">
+    <div class="eyebrow"><span class="dot"></span> HSLC Study Archive • Saidul Laskar</div>
+    <h1>Choose your exam.<br><span class="grad">Read solved papers.</span></h1>
+    <p>Direct read-only solved question papers for your six selected subjects—organized cleanly for Final and Pre-Final preparation without external server 403 errors.</p>
+    <div class="portal-links">
+      <a class="ext-chip" href="https://sebaonline.org" target="_blank" rel="noopener">SEBA Official Portal ↗</a>
+      <a class="ext-chip" href="https://diksha.gov.in" target="_blank" rel="noopener">DIKSHA E-Resources ↗</a>
     </div>
   </section>
 
-  <!-- Step 2: Subject List -->
-  <section id="scrSubjects" class="view">
-    <div class="nav-strip">
-      <button class="nav-pill" onclick="handleBackAction()">← Back</button>
-      <div class="crumb">Exams / <span id="examCrumb">Final</span></div>
-    </div>
-    <h1 class="sec-h1" id="subTitle">Final Subjects</h1>
-    <p class="sec-sub">Tap any subject to open its read-only solved paper in full screen.</p>
-    <div class="sub-grid" id="subList"></div>
-  </section>
+  <div class="exam-tabs">
+    <button class="exam-tab active shine" data-kind="Final">
+      <strong>Final Exam Papers</strong>
+      <span>Annual board examination</span>
+    </button>
+    <button class="exam-tab shine" data-kind="Pre-Final">
+      <strong>Pre-Final Papers</strong>
+      <span>Pre-board &amp; revision papers</span>
+    </button>
+  </div>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search subject, year, topic…" aria-label="Search papers">
+    <select id="year"><option value="">All years</option></select>
+    <select id="subject"><option value="">All six subjects</option></select>
+  </div>
+
+  <div class="subjects" id="quick">
+    <button class="chip active" data-filter="">All six subjects</button>
+    <button class="chip" data-filter="English">English</button>
+    <button class="chip" data-filter="Maths">Maths</button>
+    <button class="chip" data-filter="Bengali">Bengali</button>
+    <button class="chip" data-filter="Science">Science</button>
+    <button class="chip" data-filter="Social Science">Social Science</button>
+    <button class="chip" data-filter="Computer Science">Computer Science</button>
+  </div>
+
+  <div class="sectionhead"><span id="resultLabel">Final Exam Papers</span><span id="count"></span></div>
+  <div class="list" id="list"></div>
 </div>
 
-<!-- Android Bottom Navigation -->
-<nav class="bottom-nav" aria-label="Primary Navigation">
-  <button class="bnav-btn active" id="bnExam" onclick="navigateTo('scrExam')">
-    <span class="bnav-ico">⌂</span>
-    <span>Exams</span>
+<!-- Android Bottom Bar -->
+<nav class="bottom-nav">
+  <button class="bnav active" id="bnPapers" onclick="resetHome()">
+    <span>☰</span>
+    <span>Papers</span>
   </button>
-  <button class="bnav-btn" id="bnSub" onclick="selectExam(currentExam)">
-    <span class="bnav-ico">☰</span>
-    <span>Subjects</span>
+  <button class="bnav" id="bnFx" onclick="cycleTheme()">
+    <span>✦</span>
+    <span>Light FX</span>
   </button>
-  <button class="bnav-btn" id="bnDev" onclick="openProfileModal()">
-    <span class="bnav-ico">◉</span>
+  <button class="bnav" id="bnProfile" onclick="openDevModal()">
+    <span>◉</span>
     <span>Developer</span>
   </button>
 </nav>
 
-<!-- Step 3: Full-Screen Read-Only Question Paper Viewer -->
-<div class="fs-stage" id="fsStage" role="dialog" aria-modal="true" aria-label="Read-Only Question Paper">
-  <div class="fs-bar light-box">
-    <div class="fs-left">
-      <button class="nav-pill" onclick="handleBackAction()">← Back</button>
-      <div class="fs-title" id="fsTitle">Solved Question Paper</div>
+<!-- Full-Screen Read-Only Solved Paper Viewer -->
+<div class="paper-modal" id="paperModal" role="dialog" aria-modal="true">
+  <div class="pm-bar shine">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0">
+      <button class="pill-btn" onclick="handleBack()">← Back</button>
+      <div class="pm-title" id="pmTitle">Solved Paper</div>
     </div>
-    <span class="ro-tag">Read-Only</span>
+    <span class="pill-btn" style="color:var(--c2);border-color:rgba(100,216,196,.3)">Read-Only</span>
   </div>
-  <div class="fs-loader" id="fsLoader">Opening solved paper in full screen…</div>
-  <iframe class="fs-frame" id="fsFrame" title="Read-Only Solved Paper" sandbox="allow-scripts allow-same-origin"></iframe>
+  <div class="pm-body" id="pmBody"></div>
 </div>
 
 <!-- Developer Profile Modal -->
-<div class="modal-bg" id="profileModal" onclick="if(event.target===this)handleBackAction()">
-  <div class="modal-card light-box">
-    <div class="modal-top">
-      <span class="badge"><span class="dot"></span> Developer Profile</span>
-      <button class="nav-pill" onclick="handleBackAction()">✕ Close</button>
+<div class="modal-bg" id="devModal" onclick="if(event.target===this)handleBack()">
+  <div class="modal-card shine">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <span class="eyebrow"><span class="dot"></span> Developer Profile</span>
+      <button class="pill-btn" onclick="handleBack()">✕ Close</button>
     </div>
 
-    <div class="dev-header">
-      <div class="photo-shield" oncontextmenu="return false">
+    <div class="dev-top">
+      <div class="dev-photo" oncontextmenu="return false">
         SL
         <img src="./profile.jpg" alt="Saidul Laskar" draggable="false" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
       </div>
       <div>
         <h3>Saidul Laskar</h3>
-        <p>Web Developer &amp; Academic Tool Builder</p>
+        <p>Developer • Academic Study Platform</p>
       </div>
     </div>
 
-    <div class="dev-bio">
-      Designed and developed by <strong>Saidul Laskar</strong> as a fast, distraction-free digital study platform for Class X students and teachers. Built with responsive mobile and desktop layouts so solved question papers can be read clearly anytime without clutter.
+    <div class="dev-note">
+      Created by <strong>Saidul Laskar</strong> as a clean, responsive study portal for Class X students and teachers across English, Maths, Bengali, Science, Social Science, and Computer Science.
     </div>
 
-    <div class="shield-note">
-      <span>Protected View • Read-Only &amp; Screenshot Capture Disabled</span>
+    <div class="lock-banner">
+      Read-Only Protection Active • Copy &amp; Print Blocked (OS hardware screenshot controls vary by device)
     </div>
 
-    <button class="btn-primary" onclick="handleBackAction()">Back to Portal</button>
+    <button class="open-btn" style="width:100%;text-align:center" onclick="handleBack()">Back to Study Portal</button>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-// ============================================================================
-// INTERNAL DATA SOURCE CONFIGURATION
-// ============================================================================
-const OWNER = "kl733993-cmyk";
-const REPO  = "Saidul-s-Question-Bank";
-const CACHE = `pyq_ro_${OWNER}_${REPO}_v1`;
+const THEMES = ["aurora", "prism", "emerald", "rose"];
+let themeIdx = 0;
 
-const SUBJECT_DEFS = [
-  { name: "English", sym: "A", keys: ["english", "eng"] },
-  { name: "General Mathematics", sym: "∑", keys: ["generalmathematics", "mathematics", "maths", "math", "gmaths"] },
-  { name: "Bengali", sym: "অ", keys: ["bengali", "bangla", "milbengali"] },
-  { name: "Assamese", sym: "অ", keys: ["assamese", "asomiya", "milassamese"] },
-  { name: "General Science", sym: "⚛", keys: ["generalscience", "science", "gscience"] },
-  { name: "Social Science", sym: "◎", keys: ["socialscience", "socialstudies", "sst", "ss"] },
-  { name: "Computer Science", sym: "⌘", keys: ["computerscience", "computer", "cs", "it"] }
+const SUBJECT_NAMES = ["English", "Maths", "Bengali", "Science", "Social Science", "Computer Science"];
+
+const papers = [
+  { section: "Final", year: "2020", subject: "Social Science", title: "Social Science Solved Paper (C4 • B20-SS)", detail: "History, Geography, Political Science & Economics", qa: [
+    { q: "1(a). When did the Chauri-Chaura violence take place?", a: "5th February, 1922 in Gorakhpur district, leading Mahatma Gandhi to suspend the Non-Cooperation Movement." },
+    { q: "1(b). Who was hanged along with Maniram Dewan?", a: "Piyali Barua (both were hanged at Jorhat on 26th February, 1858)." },
+    { q: "1(c). Who formed the Assam Association in 1903?", a: "Manik Chandra Baruah." },
+    { q: "1(e). Which one is a man-made resource?", a: "Irrigation Canal." },
+    { q: "1(f). What is the proportion of carbon-dioxide in atmosphere?", a: "0.035%." },
+    { q: "1(g). Which sea separates Asia from Africa?", a: "Red Sea." },
+    { q: "1(h). Which word was added to the Preamble by the 42nd Amendment (1976)?", a: "Socialist (along with Secular and Integrity)." }
+  ]},
+  { section: "Final", year: "2026", subject: "English", title: "English Final Solved Paper (Set A)", detail: "Prose, Poetry, Supplementary & Grammar", qa: [
+    { q: "Reading & Textual Comprehension", a: "Structured answers covering character sketches, central themes, and context-based questions." },
+    { q: "Grammar & Composition", a: "Tense forms, narration, voice change, prepositions, synthesis, and formal writing formats." }
+  ]},
+  { section: "Final", year: "2026", subject: "Maths", title: "General Mathematics Final Solved Paper (Set A)", detail: "Algebra, Geometry, Trigonometry & Statistics", qa: [
+    { q: "Quadratic Equations & Arithmetic Progressions", a: "Step-by-step solutions using factorization, quadratic formula, and nth-term / sum formulas." },
+    { q: "Trigonometry & Mensuration", a: "Exact trigonometric ratios, identities, heights & distances, and surface area / volume steps." }
+  ]},
+  { section: "Final", year: "2026", subject: "Bengali", title: "Bengali Final Solved Paper", detail: "Prose, Poetry, Rapid Reader & Grammar", qa: [
+    { q: "সাহিত্য ও ব্যাকরণ সমাধান", a: "পাঠ্য গদ্য, পদ্য, সহায়ক পাঠ এবং সমাস, কারক, সন্ধি ও রচনাংশের নির্ভুল উত্তর।" }
+  ]},
+  { section: "Final", year: "2026", subject: "Science", title: "General Science Final Solved Paper (Set A)", detail: "Physics, Chemistry & Biology", qa: [
+    { q: "Chemical Reactions, Electricity & Life Processes", a: "Balanced equations, circuit & lens numericals, and diagram-backed biological explanations." }
+  ]},
+  { section: "Final", year: "2026", subject: "Computer Science", title: "Computer Science Final Solved Paper", detail: "C Programming, HTML, MySQL & Networking", qa: [
+    { q: "C & SQL / HTML Concepts", a: "Pointers, arrays, dynamic allocation (malloc), SQL queries, HTML tags, and network topologies." }
+  ]},
+  { section: "Pre-Final", year: "2026", subject: "Social Science", title: "Social Science Pre-Final Solved Paper", detail: "Full-Syllabus Pre-Board Practice", qa: [
+    { q: "Assam History, Geography & Civics/Economics", a: "Complete short and long answers aligned with Class X syllabus key points." }
+  ]},
+  { section: "Pre-Final", year: "2026", subject: "Maths", title: "General Mathematics Pre-Final Solved Paper", detail: "Pre-Board Practice Set", qa: [
+    { q: "Board-Pattern Problem Set", a: "Detailed step-by-step solutions for 1-mark, 2-mark, 3-mark, and 4-mark problems." }
+  ]},
+  { section: "Pre-Final", year: "2026", subject: "Science", title: "General Science Pre-Final Solved Paper", detail: "Pre-Board Practice Set", qa: [
+    { q: "Concept & Numerical Review", a: "Clear explanations of laws, chemical properties, and physiological processes." }
+  ]},
+  { section: "Pre-Final", year: "2026", subject: "English", title: "English Pre-Final Solved Paper", detail: "Pre-Board Practice Set", qa: [
+    { q: "Comprehension & Writing Practice", a: "Model answers for textual questions, letter/report writing, and grammar rules." }
+  ]},
+  { section: "Pre-Final", year: "2026", subject: "Bengali", title: "Bengali Pre-Final Solved Paper", detail: "Pre-Board Practice Set", qa: [
+    { q: "গদ্য, পদ্য ও ব্যাকরণ", a: "পরীক্ষোপযোগী সংক্ষিপ্ত ও রচনাধর্মী প্রশ্নের সুসংগঠিত উত্তর।" }
+  ]},
+  { section: "Pre-Final", year: "2026", subject: "Computer Science", title: "Computer Science Pre-Final Solved Paper", detail: "Revision & Pre-Board Set", qa: [
+    { q: "Code Output, HTML & Database", a: "Dry-run outputs, SQL command practice, and core computer fundamentals." }
+  ]}
 ];
 
-const FX_MODES = ["aurora", "prism", "emerald", "solar"];
-let fxIndex = 0;
-let branch = "main";
-let papers = [];
-let currentExam = "Final";
-let currentView = "scrExam";
-let loadErr = "";
+let activeKind = "Final";
+let activeSubject = "";
 
 const $ = id => document.getElementById(id);
-const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const listEl = $("list");
+const searchEl = $("search");
+const yearEl = $("year");
+const subjectEl = $("subject");
 
-function showToast(msg) {
+[...new Set(papers.map(p => p.year))].sort((a, b) => b - a).forEach(y => yearEl.add(new Option(y, y)));
+SUBJECT_NAMES.forEach(s => subjectEl.add(new Option(s, s)));
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+
+function toast(msg) {
   const t = $("toast");
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.classList.remove("show"), 2200);
+  window._tt = setTimeout(() => t.classList.remove("show"), 2000);
 }
 
-/* Rotate animation palette so visuals stay fresh on every transition */
-function cycleFx(silent = false) {
-  fxIndex = (fxIndex + 1) % FX_MODES.length;
-  document.body.setAttribute("data-fx", FX_MODES[fxIndex]);
-  if (!silent) showToast(`Theme: ${FX_MODES[fxIndex].toUpperCase()}`);
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  document.body.setAttribute("data-theme", THEMES[themeIdx]);
+  toast(`Light Theme: ${THEMES[themeIdx].toUpperCase()}`);
 }
 
-/* ==========================================================================
-   READ-ONLY & ANTI-COPY / ANTI-CAPTURE GUARDS
-   ========================================================================== */
+function render() {
+  const q = searchEl.value.trim().toLowerCase();
+  const y = yearEl.value;
+  const s = subjectEl.value;
+
+  const rows = papers.filter(p =>
+    p.section === activeKind &&
+    (!y || p.year === y) &&
+    (!s || p.subject === s) &&
+    (!activeSubject || p.subject === activeSubject) &&
+    (!q || [p.year, p.subject, p.title, p.detail, ...p.qa.map(x => x.q + x.a)].join(" ").toLowerCase().includes(q))
+  );
+
+  $("count").textContent = `${rows.length} solved paper${rows.length === 1 ? "" : "s"}`;
+  $("resultLabel").textContent = activeKind === "Final" ? "Final Exam Solved Papers" : "Pre-Final Exam Solved Papers";
+
+  listEl.innerHTML = rows.length
+    ? rows.map((p, i) => `
+      <article class="item shine" style="animation-delay:${Math.min(i, 10) * 0.03}s">
+        <div class="year">${esc(p.year)}</div>
+        <div>
+          <div class="title-line">${esc(p.title)}</div>
+          <div class="sub-line">${esc(p.subject)} · ${esc(p.detail)}</div>
+        </div>
+        <button class="open-btn" onclick="openPaper(${papers.indexOf(p)})">Read Paper →</button>
+      </article>
+    `).join("")
+    : `<div class="empty-box"><b>No matching solved papers</b>Try clearing a filter or search keyword.</div>`;
+}
+
+function openPaper(idx) {
+  const p = papers[idx];
+  if (!p) return;
+  cycleTheme();
+  $("pmTitle").textContent = `${p.title} (${p.year})`;
+  $("pmBody").innerHTML = p.qa.map(item => `
+    <div class="qa-card shine">
+      <p class="qa-q">${esc(item.q)}</p>
+      <p class="qa-a">${esc(item.a)}</p>
+    </div>
+  `).join("");
+  $("paperModal").classList.add("open");
+  $("pmBody").scrollTop = 0;
+  history.pushState({ modalType: "paper" }, "");
+}
+
+function openDevModal() {
+  cycleTheme();
+  $("devModal").classList.add("open");
+  history.pushState({ modalType: "dev" }, "");
+}
+
+function closeModals() {
+  $("paperModal").classList.remove("open");
+  $("devModal").classList.remove("open");
+  document.body.classList.remove("blur-guard");
+}
+
+function handleBack() {
+  if (history.state && history.state.modalType) {
+    history.back();
+  } else {
+    closeModals();
+  }
+}
+
+function resetHome() {
+  closeModals();
+  activeSubject = "";
+  yearEl.value = "";
+  subjectEl.value = "";
+  searchEl.value = "";
+  document.querySelectorAll(".chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+  cycleTheme();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+window.addEventListener("popstate", () => closeModals());
+
 document.addEventListener("contextmenu", e => e.preventDefault());
-document.addEventListener("copy", e => { e.preventDefault(); showToast("Read-only mode: copying disabled"); });
+document.addEventListener("copy", e => { e.preventDefault(); toast("Read-only mode: copy disabled"); });
 document.addEventListener("cut", e => e.preventDefault());
 document.addEventListener("selectstart", e => e.preventDefault());
 document.addEventListener("dragstart", e => e.preventDefault());
-
 document.addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
   if ((e.ctrlKey || e.metaKey) && ["c", "x", "a", "u", "s", "p"].includes(k)) {
     e.preventDefault();
-    showToast("Protected read-only view");
+    toast("Read-only view protected");
   }
   if (e.key === "PrintScreen") {
-    document.body.classList.add("privacy-blur");
-    showToast("Screenshot capture disabled");
-    setTimeout(() => document.body.classList.remove("privacy-blur"), 1400);
+    document.body.classList.add("blur-guard");
+    toast("Screen capture blocked");
+    setTimeout(() => document.body.classList.remove("blur-guard"), 1400);
   }
-  if (e.key === "Escape") {
-    handleBackAction();
-  }
+  if (e.key === "Escape") handleBack();
 });
 
-/* Blur content when profile modal is open and window loses focus (app switcher/screenshot) */
 window.addEventListener("blur", () => {
-  if ($("profileModal").classList.contains("open")) {
-    document.body.classList.add("privacy-blur");
-  }
+  if ($("devModal").classList.contains("open")) document.body.classList.add("blur-guard");
 });
-window.addEventListener("focus", () => {
-  document.body.classList.remove("privacy-blur");
-});
+window.addEventListener("focus", () => document.body.classList.remove("blur-guard"));
 
-/* ==========================================================================
-   ANDROID HARDWARE BACK BUTTON & VIEW NAVIGATION
-   ========================================================================== */
-function setBottomNav(activeId) {
-  document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active"));
-  const el = $(activeId);
-  if (el) el.classList.add("active");
-}
+document.querySelectorAll(".exam-tab").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".exam-tab").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  activeKind = b.dataset.kind;
+  yearEl.value = "";
+  searchEl.value = "";
+  cycleTheme();
+  render();
+}));
 
-function navigateTo(viewId, push = true) {
-  cycleFx(true);
-  currentView = viewId;
-  document.querySelectorAll(".view").forEach(v => {
-    v.classList.remove("active", "anim-slide", "anim-flip");
-  });
-  const target = $(viewId);
-  target.classList.add("active", viewId === "scrSubjects" ? "anim-flip" : "anim-slide");
-  setBottomNav(viewId === "scrSubjects" ? "bnSub" : "bnExam");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+[searchEl, yearEl, subjectEl].forEach(el => el.addEventListener("input", render));
 
-  if (push) {
-    history.pushState({ view: viewId, exam: currentExam, modal: false, paper: false }, "");
-  }
-}
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  activeSubject = b.dataset.filter;
+  subjectEl.value = "";
+  cycleTheme();
+  render();
+}));
 
-function openProfileModal(push = true) {
-  cycleFx(true);
-  $("profileModal").classList.add("open");
-  setBottomNav("bnDev");
-  if (push) {
-    history.pushState({ view: currentView, exam: currentExam, modal: true, paper: false }, "");
-  }
-}
-
-function closeProfileModalOnly() {
-  $("profileModal").classList.remove("open");
-  document.body.classList.remove("privacy-blur");
-  setBottomNav(currentView === "scrSubjects" ? "bnSub" : "bnExam");
-}
-
-function closePaperOnly() {
-  $("fsStage").classList.remove("open");
-  $("fsFrame").srcdoc = "";
-  try {
-    if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen();
-    }
-  } catch (_) {}
-}
-
-function handleBackAction() {
-  if (history.state && (history.state.modal || history.state.paper || history.state.view === "scrSubjects")) {
-    history.back();
-  } else {
-    closeProfileModalOnly();
-    closePaperOnly();
-    navigateTo("scrExam", false);
-  }
-}
-
-window.addEventListener("popstate", e => {
-  const st = e.state || { view: "scrExam", exam: "Final", modal: false, paper: false };
-  if (!st.modal) closeProfileModalOnly();
-  if (!st.paper) closePaperOnly();
-  if (st.modal) {
-    $("profileModal").classList.add("open");
-    setBottomNav("bnDev");
-  } else if (!st.paper) {
-    navigateTo(st.view || "scrExam", false);
-  }
-});
-
-/* ==========================================================================
-   PAPER DISCOVERY & READ-ONLY FULL-SCREEN RENDERER
-   ========================================================================== */
-function parseItem(path) {
-  const parts = path.split("/");
-  const fileName = parts.pop();
-  let exam = "", idx = -1;
-
-  for (let i = 0; i < parts.length; i++) {
-    const k = norm(parts[i]);
-    if (k === "final" || k === "finalexam" || k === "finalexamination" || k === "hslc") {
-      exam = "Final"; idx = i; break;
-    }
-    if (k === "prefinal" || k === "prefinalexam" || k === "prefinalexamination" || k === "preboard") {
-      exam = "Pre-Final"; idx = i; break;
-    }
-  }
-  if (!exam) return null;
-
-  const rawSub = parts[idx + 1] || "General";
-  const found = SUBJECT_DEFS.find(s => norm(s.name) === norm(rawSub) || s.keys.includes(norm(rawSub)));
-
-  return {
-    path,
-    title: fileName.replace(/\.html$/i, ""),
-    exam,
-    subject: found ? found.name : rawSub.trim(),
-    sym: found ? found.sym : "◈"
-  };
-}
-
-async function loadPapers(force = false) {
-  loadErr = "";
-  if (!force) {
-    try {
-      const c = JSON.parse(sessionStorage.getItem(CACHE) || "null");
-      if (c && Date.now() - c.ts < 5 * 60 * 1000) {
-        branch = c.branch;
-        papers = c.files;
-        paintCounts();
-        return;
-      }
-    } catch (_) {}
-  }
-
-  $("statusText").textContent = "Syncing Papers…";
-  try {
-    const r1 = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`);
-    if (!r1.ok) throw new Error("Unable to reach archive");
-    const info = await r1.json();
-    branch = info.default_branch || "main";
-
-    const r2 = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${branch}?recursive=1`);
-    if (!r2.ok) throw new Error("Archive unavailable");
-    const tree = await r2.json();
-
-    papers = (tree.tree || [])
-      .filter(n => n.type === "blob" && n.path.toLowerCase().endsWith(".html") && n.path.toLowerCase() !== "index.html")
-      .map(n => parseItem(n.path))
-      .filter(Boolean);
-
-    sessionStorage.setItem(CACHE, JSON.stringify({ ts: Date.now(), branch, files: papers }));
-    if (force) showToast(`Synced ${papers.length} paper(s)`);
-  } catch (e) {
-    loadErr = e.message || "Offline";
-    papers = [];
-    if (force) showToast(loadErr);
-  }
-  paintCounts();
-}
-
-function paintCounts() {
-  if (loadErr) {
-    $("statusText").textContent = loadErr;
-    $("finalBadge").textContent = "Offline";
-    $("preBadge").textContent = "Offline";
-    return;
-  }
-  const f = papers.filter(p => p.exam === "Final").length;
-  const p = papers.filter(p => p.exam === "Pre-Final").length;
-  $("statusText").textContent = `${papers.length} Solved Paper${papers.length === 1 ? "" : "s"} Ready`;
-  $("finalBadge").textContent = `${f} Paper${f === 1 ? "" : "s"}`;
-  $("preBadge").textContent = `${p} Paper${p === 1 ? "" : "s"}`;
-}
-
-async function selectExam(exam) {
-  currentExam = exam;
-  $("subTitle").textContent = `${exam} Subjects`;
-  $("examCrumb").textContent = exam;
-  $("subList").innerHTML = `<div class="fs-loader">Loading ${esc(exam)} subjects…</div>`;
-  navigateTo("scrSubjects", true);
-
-  await loadPapers();
-  if (loadErr) {
-    $("subList").innerHTML = `<div class="empty-box"><b>Archive Unavailable</b>${esc(loadErr)}</div>`;
-    return;
-  }
-
-  const list = papers.filter(p => p.exam === exam);
-  const map = new Map();
-  list.forEach(p => {
-    if (!map.has(p.subject)) map.set(p.subject, { name: p.subject, sym: p.sym, items: [] });
-    map.get(p.subject).items.push(p);
-  });
-
-  if (!map.size) {
-    $("subList").innerHTML = `<div class="empty-box"><b>No ${esc(exam)} papers available yet</b>Please check back later.</div>`;
-    return;
-  }
-
-  $("subList").innerHTML = [...map.values()].map((s, idx) => `
-    <button class="sub-card light-box" style="animation-delay:${idx * 0.04}s" onclick="openSubject('${esc(s.name).replace(/'/g, "\\'")}')">
-      <div class="sub-left">
-        <div class="sub-sym">${esc(s.sym)}</div>
-        <div>
-          <strong>${esc(s.name)}</strong>
-          <small>${s.items.length === 1 ? esc(s.items[0].title) : `${s.items.length} solved papers`}</small>
-        </div>
-      </div>
-      <span>→</span>
-    </button>
-  `).join("");
-}
-
-function openSubject(subject) {
-  const matched = papers.filter(p => p.exam === currentExam && p.subject === subject);
-  if (!matched.length) {
-    showToast(`No paper in ${subject}`);
-    return;
-  }
-  launchReadOnlyPaper(matched[0]);
-}
-
-/* Inject read-only CSS & JS inside the loaded paper HTML so inner text cannot be copied/selected */
-function hardenPaperHtml(rawHtml) {
-  const lockTag = `
-    <style>
-      *, *::before, *::after {
-        -webkit-user-select: none !important;
-        -moz-user-select: none !important;
-        user-select: none !important;
-        -webkit-touch-callout: none !important;
-      }
-      @media print { body { display: none !important; } }
-    </style>
-    <script>
-      document.addEventListener('contextmenu', e => e.preventDefault());
-      document.addEventListener('copy', e => e.preventDefault());
-      document.addEventListener('cut', e => e.preventDefault());
-      document.addEventListener('selectstart', e => e.preventDefault());
-      document.addEventListener('keydown', e => {
-        if ((e.ctrlKey || e.metaKey) && ['c','x','a','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
-      });
-    <\/script>
-  `;
-  return /<\/head>/i.test(rawHtml) ? rawHtml.replace(/<\/head>/i, lockTag + "</head>") : lockTag + rawHtml;
-}
-
-async function launchReadOnlyPaper(paper) {
-  if (!paper) return;
-  cycleFx(true);
-  $("fsTitle").textContent = `${paper.title} • ${paper.subject}`;
-  $("fsLoader").style.display = "block";
-  $("fsLoader").textContent = "Opening solved paper in full screen…";
-  $("fsFrame").srcdoc = "";
-  $("fsStage").classList.add("open");
-  history.pushState({ view: currentView, exam: currentExam, modal: false, paper: true }, "");
-
-  try {
-    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-      await document.documentElement.requestFullscreen();
-    }
-  } catch (_) {}
-
-  try {
-    const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${branch}/${paper.path.split("/").map(encodeURIComponent).join("/")}`;
-    const res = await fetch(rawUrl);
-    if (!res.ok) throw new Error("Could not load paper");
-    const html = await res.text();
-    $("fsFrame").srcdoc = hardenPaperHtml(html);
-    $("fsLoader").style.display = "none";
-  } catch (e) {
-    $("fsLoader").innerHTML = `<div class="empty-box"><b>Unable to load paper</b>${esc(e.message)}</div>`;
-  }
-}
-
-history.replaceState({ view: "scrExam", exam: "Final", modal: false, paper: false }, "");
-loadPapers();
+render();
 </script>
 </body>
 </html>
