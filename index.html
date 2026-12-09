@@ -11,185 +11,227 @@
   --panel:#101827;
   --panel2:#152136;
   --line:rgba(255,255,255,.09);
-  --line-strong:rgba(139,156,255,.45);
+  --line-hover:rgba(139,156,255,.52);
   --muted:#98a6bc;
   --text:#f3f6fc;
   --accent:#8b9cff;
   --accent2:#64d8c4;
-  --warn:#fbbf24;
-  --shadow:0 24px 70px rgba(0,0,0,.42);
+  --shadow:0 22px 60px rgba(0,0,0,.42);
+  --radius:20px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
   background:
-    radial-gradient(ellipse at 14% -10%,rgba(95,112,255,.20),transparent 38%),
-    radial-gradient(ellipse at 96% 22%,rgba(39,190,171,.11),transparent 34%),
+    radial-gradient(ellipse at 12% -10%,rgba(95,112,255,.20),transparent 38%),
+    radial-gradient(ellipse at 96% 18%,rgba(100,216,196,.11),transparent 34%),
     var(--bg);
   color:var(--text);
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.55;
   min-height:100vh;
 }
 button,input{font:inherit}
-.app{max-width:1180px;margin:auto;padding:0 24px 64px}
+.app{max-width:1160px;margin:0 auto;padding:0 22px 64px}
 
-/* Topbar */
+/* Top Navigation Bar */
 .topbar{
-  height:82px;display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--line);position:relative;z-index:5;gap:12px;
+  position:sticky;top:0;z-index:40;
+  height:76px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(8,12,22,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  margin:0 -22px;padding:0 22px;
 }
-.brand{display:flex;align-items:center;gap:13px;cursor:pointer}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;border:0;background:none;color:var(--text);padding:0;text-align:left}
 .brandmark{
-  width:42px;height:42px;border-radius:14px;
+  width:40px;height:40px;border-radius:13px;
   background:linear-gradient(135deg,#8998ff,#54d4c1);
   display:grid;place-items:center;color:#08101b;font-weight:900;font-size:18px;
-  box-shadow:0 8px 28px rgba(105,123,255,.28);flex:none;
+  box-shadow:0 8px 24px rgba(105,123,255,.28);flex:none;
 }
-.brandname{font-weight:750;letter-spacing:-.4px;font-size:16px}
+.brandname{font-weight:750;letter-spacing:-.35px;font-size:15.5px}
 .brandname small{
-  display:block;color:var(--muted);font-weight:600;font-size:10.5px;
-  letter-spacing:1.7px;text-transform:uppercase;margin-top:2px;
+  display:block;color:var(--muted);font-weight:600;font-size:10px;
+  letter-spacing:1.6px;text-transform:uppercase;margin-top:2px;
 }
-.top-actions{display:flex;align-items:center;gap:10px}
-.sync-btn{
-  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cbd5e1;
-  border-radius:11px;padding:8px 12px;font-size:12px;font-weight:600;
+.top-right{display:flex;align-items:center;gap:10px}
+.pill-btn{
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#d7e0ef;
+  border-radius:11px;padding:8px 12px;font-size:12px;font-weight:650;
   cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;
 }
-.sync-btn:hover{border-color:var(--line-strong);background:rgba(139,156,255,.12);color:#fff}
-.profile{
-  width:42px;height:42px;border-radius:50%;object-fit:cover;
-  border:2px solid rgba(255,255,255,.75);
-  box-shadow:0 0 0 4px rgba(139,156,255,.16);transition:.25s;
-}
-.profile:hover{transform:scale(1.06);box-shadow:0 0 0 6px rgba(139,156,255,.26)}
+.pill-btn:hover{border-color:var(--line-hover);background:rgba(139,156,255,.12);color:#fff}
 
-/* Hero */
-main{padding-top:30px}
-.intro{padding:26px 0 24px;animation:rise .65s both}
+/* Profile Trigger */
+.profile-chip{
+  display:inline-flex;align-items:center;gap:9px;
+  border:1px solid rgba(139,156,255,.28);
+  background:linear-gradient(135deg,rgba(21,33,54,.92),rgba(13,20,33,.95));
+  color:var(--text);border-radius:999px;padding:4px 12px 4px 4px;
+  cursor:pointer;transition:.22s;
+}
+.profile-chip:hover{border-color:var(--accent2);transform:translateY(-1px)}
+.avatar-box{
+  position:relative;width:34px;height:34px;border-radius:50%;overflow:hidden;
+  background:linear-gradient(135deg,#8b9cff,#64d8c4);color:#071018;
+  display:grid;place-items:center;font-weight:850;font-size:12.5px;flex:none;
+}
+.avatar-box img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.profile-label{font-size:12.5px;font-weight:650;white-space:nowrap}
+
+/* Hero Section */
+main{padding-top:26px}
+.hero{
+  background:linear-gradient(145deg,rgba(23,35,56,.96),rgba(12,19,32,.98));
+  border:1px solid var(--line);border-radius:24px;padding:28px 26px;
+  position:relative;overflow:hidden;animation:rise .55s both;
+}
+.hero:after{
+  content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+  right:-70px;top:-85px;background:radial-gradient(circle,rgba(139,156,255,.22),transparent 68%);
+  pointer-events:none;
+}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;color:#b9c4ff;
-  background:rgba(139,156,255,.1);border:1px solid rgba(139,156,255,.22);
-  border-radius:30px;padding:6px 13px;font-size:11px;font-weight:750;
-  letter-spacing:1.3px;text-transform:uppercase;
+  background:rgba(139,156,255,.11);border:1px solid rgba(139,156,255,.24);
+  border-radius:30px;padding:6px 12px;font-size:11px;font-weight:750;
+  letter-spacing:1.2px;text-transform:uppercase;
 }
-.dot{width:7px;height:7px;border-radius:50%;background:#64d8c4;box-shadow:0 0 12px #64d8c4}
-.intro h1{
-  font-size:clamp(32px,5.6vw,58px);letter-spacing:-2.2px;line-height:1.06;
-  margin:18px 0 12px;max-width:760px;
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2)}
+.hero h1{
+  font-size:clamp(28px,5.2vw,52px);letter-spacing:-1.8px;line-height:1.08;
+  margin:14px 0 10px;max-width:740px;
 }
 .gradient{background:linear-gradient(95deg,#aab5ff,#72e3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.intro p{color:var(--muted);font-size:15px;line-height:1.68;max-width:640px;margin:0}
+.hero p{color:var(--muted);font-size:14.5px;max-width:620px;margin:0 0 18px}
 
-/* Global Search Bar */
-.quick-bar{
-  display:flex;align-items:center;gap:10px;margin:22px 0 8px;flex-wrap:wrap;
-}
+.search-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .search{
-  width:100%;max-width:460px;background:var(--panel);border:1px solid var(--line);
-  border-radius:13px;color:var(--text);padding:12px 15px;outline:none;font-size:13.5px;
-  transition:.2s;
+  flex:1 1 280px;max-width:460px;background:#0b111e;border:1px solid var(--line);
+  border-radius:13px;color:var(--text);padding:12px 15px;font-size:13.5px;outline:none;transition:.2s;
 }
-.search:focus{border-color:#8797ff;box-shadow:0 0 0 3px rgba(139,156,255,.14)}
-.repo-pill{
-  font-size:12px;color:var(--muted);background:rgba(255,255,255,.03);
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,156,255,.16)}
+.status-pill{
+  font-size:12px;color:var(--muted);background:rgba(255,255,255,.035);
   border:1px solid var(--line);padding:10px 14px;border-radius:12px;
 }
-.repo-pill strong{color:var(--accent2)}
+.status-pill strong{color:var(--accent2)}
 
-/* Section Headers & Cards */
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:26px 0 16px}
-.section-head h2{font-size:18px;letter-spacing:-.3px;margin:0}
-.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+/* Resume Last Paper Banner */
+.resume-bar{
+  margin-top:14px;padding:12px 16px;border-radius:15px;
+  background:rgba(100,216,196,.08);border:1px solid rgba(100,216,196,.24);
+  display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.resume-bar.show{display:flex}
+.resume-text{font-size:13px;color:#e2e8f0}
+.resume-text strong{color:var(--accent2)}
+.resume-go{
+  border:0;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:750;
+  background:linear-gradient(135deg,#8b9cff,#64d8c4);color:#071018;cursor:pointer;
+}
 
-.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+/* Section Heading */
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 14px}
+.sec-head h2{margin:0;font-size:18px;letter-spacing:-.3px}
+.sec-head p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+
+/* Category Cards */
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .main-card{
-  position:relative;overflow:hidden;text-align:left;min-height:196px;padding:25px;
-  border:1px solid var(--line);border-radius:23px;
-  background:linear-gradient(145deg,rgba(23,35,56,.97),rgba(13,20,33,.98));
-  color:var(--text);cursor:pointer;transition:transform .28s,border-color .28s,box-shadow .28s;
-  animation:rise .65s both;
+  position:relative;overflow:hidden;text-align:left;min-height:184px;padding:24px;
+  border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(145deg,rgba(22,34,55,.97),rgba(12,19,32,.98));
+  color:var(--text);cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;
 }
-.main-card:nth-child(2){animation-delay:.1s}
-.main-card:hover{transform:translateY(-5px);border-color:rgba(139,156,255,.55);box-shadow:var(--shadow)}
-.main-card:before{
-  content:"";position:absolute;width:220px;height:220px;border-radius:50%;
-  right:-65px;top:-90px;background:radial-gradient(circle,rgba(139,156,255,.22),transparent 68%);
-}
-.main-card.pre:before{background:radial-gradient(circle,rgba(100,216,196,.20),transparent 68%)}
-.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.main-card:hover{transform:translateY(-4px);border-color:var(--line-hover);box-shadow:var(--shadow)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .card-icon{
-  width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
-  background:rgba(139,156,255,.13);color:#b7c0ff;font-size:22px;flex:none;
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(139,156,255,.14);color:#c3ccff;font-size:21px;flex:none;
 }
-.pre .card-icon{background:rgba(100,216,196,.12);color:#8ce8d8}
-.count-pill{
+.pre .card-icon{background:rgba(100,216,196,.14);color:#8ce8d8}
+.badge-count{
   font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;
   background:rgba(255,255,255,.06);color:#cbd5e1;border:1px solid var(--line);
 }
-.main-card h3{font-size:22px;margin:0 0 7px;letter-spacing:-.6px}
+.main-card h3{font-size:21px;margin:0 0 6px;letter-spacing:-.5px}
 .main-card p{color:var(--muted);font-size:13px;margin:0}
 .card-foot{
-  display:flex;align-items:center;justify-content:space-between;margin-top:22px;
-  color:#bac5ff;font-size:12px;font-weight:700;letter-spacing:.4px;
+  display:flex;align-items:center;justify-content:space-between;margin-top:20px;
+  color:#bac5ff;font-size:12px;font-weight:750;letter-spacing:.4px;
 }
 .pre .card-foot{color:#8ce8d8}
-.arrow{font-size:19px;transition:transform .2s}
+.arrow{font-size:18px;transition:transform .2s}
 .main-card:hover .arrow{transform:translateX(5px)}
 
-/* Views & Navigation */
-.view{display:none;animation:rise .32s both}
+/* Sub-views & Breadcrumbs */
+.view{display:none;animation:rise .28s both}
 .view.active{display:block}
+.nav-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .back{
-  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#c6d0e1;
-  border-radius:11px;padding:9px 14px;cursor:pointer;font-size:12px;font-weight:600;
-  margin-bottom:20px;transition:.2s;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#d0d9e8;
+  border-radius:11px;padding:9px 14px;cursor:pointer;font-size:12.5px;font-weight:650;transition:.2s;
 }
-.back:hover{background:rgba(255,255,255,.09);transform:translateX(-2px);color:#fff}
-.crumb{font-size:12px;color:var(--muted);margin-bottom:14px}
-.crumb span{color:#c3ccff;font-weight:600}
-.view-title{display:flex;align-items:center;gap:15px;margin-bottom:8px}
-.view-title h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.1px;margin:0}
-.view-sub{color:var(--muted);font-size:13.5px;margin:0 0 22px}
+.back:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateX(-2px)}
+.crumb{font-size:12px;color:var(--muted)}
+.crumb span{color:#c7d2fe;font-weight:650}
+.view-title{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.view-title h1{margin:0;font-size:clamp(24px,4vw,36px);letter-spacing:-1px}
+.view-sub{color:var(--muted);font-size:13.5px;margin:0 0 20px}
 
 /* Subject Grid */
 .subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .subject{
-  border:1px solid var(--line);border-radius:18px;padding:20px;
-  background:linear-gradient(145deg,rgba(20,31,49,.96),rgba(13,20,32,.96));
-  color:var(--text);text-align:left;cursor:pointer;transition:.25s;min-height:118px;
+  border:1px solid var(--line);border-radius:18px;padding:19px;
+  background:linear-gradient(145deg,rgba(20,31,49,.96),rgba(12,19,31,.97));
+  color:var(--text);text-align:left;cursor:pointer;transition:.22s;min-height:114px;
 }
-.subject:hover{transform:translateY(-4px);border-color:rgba(139,156,255,.5);background:var(--panel2);box-shadow:var(--shadow)}
-.subject .subicon{
+.subject:hover{transform:translateY(-3px);border-color:var(--line-hover);background:var(--panel2);box-shadow:var(--shadow)}
+.subicon{
   width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
-  background:rgba(139,156,255,.12);color:#c3ccff;font-size:18px;font-weight:800;margin-bottom:13px;
+  background:rgba(139,156,255,.13);color:#c3ccff;font-size:17px;font-weight:800;margin-bottom:12px;
 }
 .subject strong{display:block;font-size:15px}
-.subject small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.subject small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 
-/* Year & File Rows */
-.year-list,.file-list{display:grid;gap:10px}
-.year-row,.file-row{
-  display:flex;align-items:center;justify-content:space-between;gap:15px;
-  border:1px solid var(--line);border-radius:15px;background:rgba(16,24,39,.85);
-  padding:16px 18px;color:var(--text);text-align:left;cursor:pointer;transition:.22s;width:100%;
+/* Rows */
+.list-stack{display:grid;gap:10px}
+.row-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;
+  border:1px solid var(--line);border-radius:15px;background:rgba(16,24,39,.86);
+  padding:15px 18px;color:var(--text);text-align:left;cursor:pointer;transition:.2s;
 }
-.year-row:hover,.file-row:hover{border-color:rgba(139,156,255,.5);background:#17243a;transform:translateX(3px)}
-.year-left,.file-left{display:flex;align-items:center;gap:13px;min-width:0}
-.year-icon,.file-icon{
-  width:40px;height:40px;display:grid;place-items:center;border-radius:12px;
+.row-btn:hover{border-color:var(--line-hover);background:#17243a;transform:translateX(3px)}
+.row-left{display:flex;align-items:center;gap:13px;min-width:0}
+.row-badge{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
   background:rgba(139,156,255,.13);color:#b8c2ff;font-size:11px;font-weight:800;flex:none;
 }
-.year-left strong,.file-left strong{font-size:14.5px;display:block;overflow-wrap:anywhere}
-.year-left small,.file-left small{font-size:11.5px;color:var(--muted);display:block;margin-top:3px}
-.row-arrow{color:#9ba9c2;font-size:18px}
+.row-left strong{display:block;font-size:14.5px;overflow-wrap:anywhere}
+.row-left small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
 
-/* Empty & Error Box */
+/* Reader */
+.viewer-wrap{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#090e1a;min-height:74vh}
+.viewer-wrap.fullscreen{position:fixed;inset:0;z-index:900;border-radius:0;border:0}
+.viewer-wrap.fullscreen .paper-frame{height:calc(100vh - 54px)}
+.viewer-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#111b2b;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;
+}
+.viewer-head strong{font-size:13.5px;overflow-wrap:anywhere}
+.viewer-actions{display:flex;align-items:center;gap:8px}
+.paper-frame{width:100%;height:80vh;border:0;background:#080c16;display:block}
+.loading{padding:34px;text-align:center;color:var(--muted);font-size:13.5px}
+
 .empty{
   border:1px dashed rgba(255,255,255,.18);border-radius:18px;padding:28px;
-  text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7;
-  background:rgba(16,24,39,.45);
+  text-align:center;color:var(--muted);font-size:13.5px;background:rgba(16,24,39,.45);
 }
 .empty b{display:block;color:#f1f5f9;font-size:15.5px;margin-bottom:6px}
 .empty code{
@@ -197,43 +239,47 @@ main{padding-top:30px}
   background:rgba(0,0,0,.35);color:var(--accent2);font-size:12px;
 }
 
-/* Reader */
-.viewer-wrap{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0b111e;min-height:74vh}
-.viewer-wrap.fullscreen{position:fixed;inset:0;z-index:999;border-radius:0;border:0}
-.viewer-wrap.fullscreen .paper-frame{height:calc(100vh - 54px)}
-.viewer-head{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:#111b2b;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;
+/* Profile Modal */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:1000;background:rgba(4,7,14,.74);
+  backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px;
 }
-.viewer-head strong{font-size:13.5px;overflow-wrap:anywhere}
-.viewer-btns{display:flex;align-items:center;gap:8px}
-.open-new{
-  font-size:11.5px;font-weight:600;color:#c7d2fe;text-decoration:none;
-  border:1px solid rgba(139,156,255,.32);background:rgba(139,156,255,.08);
-  padding:7px 11px;border-radius:9px;white-space:nowrap;cursor:pointer;transition:.2s;
+.modal-backdrop.open{display:flex}
+.modal-card{
+  width:100%;max-width:440px;background:linear-gradient(155deg,#152136,#0e1625);
+  border:1px solid rgba(139,156,255,.32);border-radius:22px;padding:24px;
+  box-shadow:var(--shadow);animation:rise .25s both;
 }
-.open-new:hover{background:rgba(139,156,255,.2);color:#fff}
-.paper-frame{width:100%;height:80vh;border:0;background:#080c16;display:block}
-.loading{padding:36px;text-align:center;color:var(--muted);font-size:13.5px}
+.modal-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.profile-hero{display:flex;align-items:center;gap:14px}
+.profile-hero .avatar-box{width:56px;height:56px;font-size:18px}
+.profile-hero h3{margin:0;font-size:18px}
+.profile-hero p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.info-box{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:12px}
+.info-box small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.info-box strong{display:block;font-size:13.5px;margin-top:3px;color:#f1f5f9}
 
 /* Footer & Toast */
 .footer{
-  border-top:1px solid var(--line);margin-top:55px;padding:22px 0;
+  border-top:1px solid var(--line);margin-top:54px;padding:22px 0;
   color:#728098;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
 .toast{
   position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;
   background:#1c283d;border:1px solid rgba(139,156,255,.35);color:#f3f6fc;
-  padding:11px 16px;border-radius:12px;font-size:12.5px;transition:.3s;z-index:1000;pointer-events:none;
+  padding:10px 16px;border-radius:12px;font-size:12.5px;transition:.28s;z-index:1100;pointer-events:none;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:720px){
-  .app{padding:0 16px 38px}
-  .topbar{height:72px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:740px){
+  .app{padding:0 16px 48px}
+  .topbar{height:70px;margin:0 -16px;padding:0 16px}
+  .profile-label{display:none}
   .home-grid{grid-template-columns:1fr}
   .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hero{padding:22px 18px;border-radius:20px}
   .paper-frame{height:76vh}
 }
 @media(max-width:400px){.subject-grid{grid-template-columns:1fr}}
@@ -241,99 +287,122 @@ main{padding-top:30px}
 </head>
 <body>
 <div class="app">
+
+  <!-- Sticky Topbar -->
   <header class="topbar">
-    <div class="brand" onclick="go('home')">
+    <button class="brand" onclick="go('home')">
       <div class="brandmark">X</div>
       <div class="brandname">CLASS X <small>SOLVED PYQ LIBRARY</small></div>
-    </div>
-    <div class="top-actions">
-      <button class="sync-btn" onclick="refreshRepo()" title="Fetch latest files from GitHub">↻ Sync</button>
-      <img class="profile" src="./profile.jpg" alt="Profile" title="Saidul Laskar" onerror="this.style.display='none'">
+    </button>
+
+    <div class="top-right">
+      <button class="pill-btn" onclick="syncRepo(true)" title="Refresh from GitHub">↻ Sync</button>
+      <button class="profile-chip" onclick="openProfileModal(true)" title="Open Student Profile">
+        <span class="avatar-box">
+          SL
+          <img src="./profile.jpg" alt="Saidul Laskar" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
+        </span>
+        <span class="profile-label">Saidul Laskar</span>
+      </button>
     </div>
   </header>
 
   <main>
     <!-- HOME VIEW -->
     <section id="home" class="view active">
-      <div class="intro">
-        <div class="eyebrow"><span class="dot"></span> SEBA Board • Class 10</div>
-        <h1>Your exam papers.<br><span class="gradient">Solved and organised.</span></h1>
-        <p>Explore interactive, textbook-verified solved question papers for Assam Class X. Select an examination category or search directly across all uploaded papers.</p>
-        <div class="quick-bar">
-          <input id="globalSearch" class="search" type="search" placeholder="Quick search any paper, subject, or year…" oninput="runGlobalSearch()">
-          <div class="repo-pill" id="repoStatus">Connecting to GitHub…</div>
+      <div class="hero">
+        <div class="eyebrow"><span class="dot"></span> SEBA Assam • Class X</div>
+        <h1>Exam papers.<br><span class="gradient">Fast, solved &amp; ready.</span></h1>
+        <p>Instant mobile and PC access to solved Class X question papers. Search directly or pick an exam category below.</p>
+
+        <div class="search-row">
+          <input id="globalSearch" class="search" type="search" placeholder="Search subject, year, or paper (press / to focus)…" oninput="runGlobalSearch()">
+          <div class="status-pill" id="repoStatus">Loading repository…</div>
+        </div>
+
+        <div class="resume-bar" id="resumeBar">
+          <div class="resume-text">Last opened: <strong id="resumeName"></strong></div>
+          <button class="resume-go" onclick="openLastPaper()">Continue Reading →</button>
         </div>
       </div>
 
-      <div id="globalResultsWrap" style="display:none;margin-bottom:28px">
-        <div class="section-head"><div><h2>Matching Solved Papers</h2><p id="globalCount"></p></div></div>
-        <div id="globalResults" class="file-list"></div>
+      <div id="globalResultsWrap" style="display:none">
+        <div class="sec-head"><div><h2>Search Results</h2><p id="globalCount"></p></div></div>
+        <div id="globalResults" class="list-stack"></div>
       </div>
 
-      <div class="section-head">
-        <div><h2>Question Paper Library</h2><p>Select an examination category to browse by subject and year.</p></div>
+      <div class="sec-head">
+        <div><h2>Select Examination</h2><p>Tap a card to browse subjects and years.</p></div>
       </div>
       <div class="home-grid">
         <button class="main-card" onclick="openCategory('Final')">
           <div class="card-top">
             <div class="card-icon">✦</div>
-            <span class="count-pill" id="finalBadge">Checking…</span>
+            <span class="badge-count" id="finalBadge">…</span>
           </div>
           <h3>Final Examination</h3>
           <p>HSLC Final exam solved previous-year question papers.</p>
-          <div class="card-foot"><span>EXPLORE FINAL PAPERS</span><span class="arrow">→</span></div>
+          <div class="card-foot"><span>OPEN FINAL PAPERS</span><span class="arrow">→</span></div>
         </button>
 
         <button class="main-card pre" onclick="openCategory('Pre-Final')">
           <div class="card-top">
             <div class="card-icon">◈</div>
-            <span class="count-pill" id="prefinalBadge">Checking…</span>
+            <span class="badge-count" id="prefinalBadge">…</span>
           </div>
           <h3>Pre-Final Examination</h3>
-          <p>District &amp; school Pre-Final solved question papers by year.</p>
-          <div class="card-foot"><span>EXPLORE PRE-FINAL PAPERS</span><span class="arrow">→</span></div>
+          <p>Pre-Final exam solved question papers organised by year.</p>
+          <div class="card-foot"><span>OPEN PRE-FINAL PAPERS</span><span class="arrow">→</span></div>
         </button>
       </div>
     </section>
 
-    <!-- CATEGORY -> SUBJECTS VIEW -->
+    <!-- SUBJECTS VIEW -->
     <section id="category" class="view">
-      <button class="back" onclick="go('home')">← Back to Home</button>
-      <div class="crumb">Home / <span id="catCrumb"></span></div>
+      <div class="nav-strip">
+        <button class="back" onclick="go('home')">← Home</button>
+        <div class="crumb">Home / <span id="catCrumb"></span></div>
+      </div>
       <div class="view-title"><div class="card-icon" id="catIcon">✦</div><h1 id="catTitle">Final Examination</h1></div>
-      <p class="view-sub">Choose a subject to browse its solved papers by year.</p>
+      <p class="view-sub">Select a subject to view available years.</p>
       <div id="subjectGrid" class="subject-grid"><div class="loading">Loading subjects…</div></div>
     </section>
 
-    <!-- SUBJECT -> YEARS VIEW -->
+    <!-- YEARS VIEW -->
     <section id="years" class="view">
-      <button class="back" onclick="go('category')">← Back to Subjects</button>
-      <div class="crumb" id="yearCrumb"></div>
+      <div class="nav-strip">
+        <button class="back" onclick="go('category')">← Subjects</button>
+        <div class="crumb" id="yearCrumb"></div>
+      </div>
       <div class="view-title"><div class="card-icon">▤</div><h1 id="yearTitle">Subject</h1></div>
-      <p class="view-sub">Select a year to view the solved HTML paper.</p>
-      <div id="yearList" class="year-list"></div>
+      <p class="view-sub">Pick a year to see solved papers.</p>
+      <div id="yearList" class="list-stack"></div>
     </section>
 
-    <!-- YEAR -> FILES VIEW -->
+    <!-- FILES VIEW -->
     <section id="files" class="view">
-      <button class="back" onclick="go('years')">← Back to Years</button>
-      <div class="crumb" id="fileCrumb"></div>
+      <div class="nav-strip">
+        <button class="back" onclick="go('years')">← Years</button>
+        <div class="crumb" id="fileCrumb"></div>
+      </div>
       <div class="view-title"><div class="card-icon">▧</div><h1 id="fileTitle">Solved Papers</h1></div>
-      <p class="view-sub">Tap any paper to open it in the interactive reader.</p>
-      <input id="fileSearch" class="search" type="search" placeholder="Filter by filename…" oninput="filterFiles()">
-      <div id="fileList" class="file-list"></div>
+      <p class="view-sub">Tap any file to open it in the reader.</p>
+      <input id="fileSearch" class="search" type="search" placeholder="Filter filenames…" oninput="filterFiles()" style="margin-bottom:14px">
+      <div id="fileList" class="list-stack"></div>
     </section>
 
     <!-- READER VIEW -->
     <section id="reader" class="view">
-      <button class="back" id="readerBackBtn" onclick="goBackFromReader()">← Back to Files</button>
-      <div class="crumb" id="readerCrumb"></div>
+      <div class="nav-strip">
+        <button class="back" id="readerBackBtn" onclick="goBackFromReader()">← Back</button>
+        <div class="crumb" id="readerCrumb"></div>
+      </div>
       <div class="viewer-wrap" id="viewerWrap">
         <div class="viewer-head">
           <strong id="readerName">Solved Paper</strong>
-          <div class="viewer-btns">
-            <button class="open-new" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-            <a id="openRaw" class="open-new" target="_blank" rel="noopener">GitHub ↗</a>
+          <div class="viewer-actions">
+            <button class="pill-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+            <a id="openRaw" class="pill-btn" style="text-decoration:none" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
         <div id="frameLoading" class="loading">Opening solved paper…</div>
@@ -344,17 +413,47 @@ main{padding-top:30px}
 
   <footer class="footer">
     <span>© <span id="yearNow"></span> Class X Solved PYQ Library • Saidul Laskar</span>
-    <span>SEBA Assam Board Exam Archive</span>
+    <span>Tip: Press <strong>/</strong> to search • <strong>Esc</strong> to exit view</span>
   </footer>
+</div>
+
+<!-- Student Profile Modal -->
+<div class="modal-backdrop" id="profileModal" onclick="if(event.target===this)openProfileModal(false)">
+  <div class="modal-card">
+    <div class="modal-top">
+      <span class="eyebrow"><span class="dot"></span> Student Profile</span>
+      <button class="pill-btn" onclick="openProfileModal(false)">✕ Close</button>
+    </div>
+    <div class="profile-hero">
+      <div class="avatar-box">
+        SL
+        <img src="./profile.jpg" alt="Saidul Laskar" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
+      </div>
+      <div>
+        <h3>Saidul Laskar</h3>
+        <p>Class X • SEBA (Assam) Board Prep</p>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-box"><small>Board</small><strong>SEBA Assam</strong></div>
+      <div class="info-box"><small>Class</small><strong>Class X (HSLC)</strong></div>
+      <div class="info-box"><small>Repository</small><strong>Saidul-s-Question-Bank</strong></div>
+      <div class="info-box"><small>Branch</small><strong id="modalBranch">main</strong></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="resume-go" style="flex:1" onclick="openProfileModal(false);openCategory('Final')">Final Papers</button>
+      <button class="pill-btn" style="flex:1;justify-content:center" onclick="openProfileModal(false);openCategory('Pre-Final')">Pre-Final Papers</button>
+    </div>
+  </div>
 </div>
 
 <div id="toast" class="toast"></div>
 
 <script>
-/* GitHub Repository Configuration */
 const GITHUB_OWNER = "kl733993-cmyk";
 const GITHUB_REPO  = "Saidul-s-Question-Bank";
-const CACHE_KEY    = `pyq_tree_${GITHUB_OWNER}_${GITHUB_REPO}_v2`;
+const CACHE_KEY    = `pyq_cache_${GITHUB_OWNER}_${GITHUB_REPO}_v3`;
+const LAST_KEY     = `pyq_last_${GITHUB_OWNER}_${GITHUB_REPO}`;
 
 const SUBJECT_META = [
   {name:"English", icon:"A", aliases:["english","eng"]},
@@ -382,8 +481,8 @@ function toast(msg){
   const t = $("toast");
   t.textContent = msg;
   t.classList.add("show");
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
 function go(id){
@@ -408,12 +507,6 @@ function webUrl(path){
   return `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/blob/${activeBranch}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
-/* Parse any folder structure flexibly:
-   Supports:
-   - Question Paper/Final/Social Science/2020/file.html
-   - Final/Social Science/2020 Solved Paper.html
-   - Pre-Final/Maths/file.html
-*/
 function parsePaperPath(path){
   const parts = path.split("/");
   const fileName = parts[parts.length - 1];
@@ -439,8 +532,7 @@ function parsePaperPath(path){
   const icon = matched ? matched.icon : "◈";
 
   let year = "Other";
-  const searchPool = [...dirs.slice(catIdx + 2), fileName];
-  for(const item of searchPool){
+  for(const item of [...dirs.slice(catIdx + 2), fileName]){
     const m = item.match(/\b(20\d{2})\b/);
     if(m){ year = m[1]; break; }
   }
@@ -448,37 +540,35 @@ function parsePaperPath(path){
   return {path, fileName, category, subject, icon, year};
 }
 
-async function loadRepo(forceRefresh = false){
+async function loadRepo(force = false){
   lastErrorMsg = "";
-  if(!forceRefresh){
+  if(!force){
     try{
       const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
       if(cached && Date.now() - cached.time < 5 * 60 * 1000){
         activeBranch = cached.branch;
         treeFiles = cached.files;
-        updateHomeStats();
+        updateHomeUI();
         return true;
       }
     }catch(_){}
   }
 
   try{
-    // 1. Detect the repository's actual default branch (main or master)
-    const repoRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`, {
+    const metaRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`, {
       headers:{Accept:"application/vnd.github+json"}
     });
-    if(repoRes.status === 404) throw new Error("Repository not found or is set to Private.");
-    if(repoRes.status === 403) throw new Error("GitHub API rate limit reached. Try again in a few minutes.");
-    if(!repoRes.ok) throw new Error(`GitHub error (${repoRes.status})`);
+    if(metaRes.status === 404) throw new Error("Repository not found or is Private");
+    if(metaRes.status === 403) throw new Error("GitHub API limit reached — retry shortly");
+    if(!metaRes.ok) throw new Error(`GitHub error (${metaRes.status})`);
 
-    const repoInfo = await repoRes.json();
-    activeBranch = repoInfo.default_branch || "main";
+    const meta = await metaRes.json();
+    activeBranch = meta.default_branch || "main";
 
-    // 2. Fetch full recursive file tree
     const treeRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${activeBranch}?recursive=1`, {
       headers:{Accept:"application/vnd.github+json"}
     });
-    if(!treeRes.ok) throw new Error(`Could not read branch "${activeBranch}" (${treeRes.status})`);
+    if(!treeRes.ok) throw new Error(`Branch "${activeBranch}" read error`);
 
     const data = await treeRes.json();
     treeFiles = (data.tree || [])
@@ -486,52 +576,49 @@ async function loadRepo(forceRefresh = false){
       .map(x => parsePaperPath(x.path))
       .filter(Boolean);
 
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify({
-      time: Date.now(),
-      branch: activeBranch,
-      files: treeFiles
-    }));
-
-    updateHomeStats();
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({time:Date.now(), branch:activeBranch, files:treeFiles}));
+    updateHomeUI();
     return true;
-  }catch(e){
-    console.error(e);
-    lastErrorMsg = e.message || "Network error";
+  }catch(err){
+    lastErrorMsg = err.message || "Connection failed";
     treeFiles = [];
-    updateHomeStats(true);
+    updateHomeUI(true);
     return false;
   }
 }
 
-function updateHomeStats(hasError = false){
-  if(hasError){
-    $("repoStatus").innerHTML = `<span style="color:#fb7185">Offline: ${esc(lastErrorMsg)}</span>`;
-    $("finalBadge").textContent = "Unavailable";
-    $("prefinalBadge").textContent = "Unavailable";
+function updateHomeUI(err = false){
+  $("modalBranch").textContent = activeBranch;
+  if(err){
+    $("repoStatus").innerHTML = `<span style="color:#fb7185">${esc(lastErrorMsg)}</span>`;
+    $("finalBadge").textContent = "Offline";
+    $("prefinalBadge").textContent = "Offline";
     return;
   }
-  const finalCount = treeFiles.filter(f => f.category === "Final").length;
-  const preCount = treeFiles.filter(f => f.category === "Pre-Final").length;
-  $("repoStatus").innerHTML = `Synced (<strong>${treeFiles.length}</strong> solved papers • <strong>${esc(activeBranch)}</strong>)`;
-  $("finalBadge").textContent = `${finalCount} Paper${finalCount===1?"":"s"}`;
-  $("prefinalBadge").textContent = `${preCount} Paper${preCount===1?"":"s"}`;
+  const fCount = treeFiles.filter(x => x.category === "Final").length;
+  const pCount = treeFiles.filter(x => x.category === "Pre-Final").length;
+  $("repoStatus").innerHTML = `<strong>${treeFiles.length}</strong> paper${treeFiles.length===1?"":"s"} ready • <strong>${esc(activeBranch)}</strong>`;
+  $("finalBadge").textContent = `${fCount} Paper${fCount===1?"":"s"}`;
+  $("prefinalBadge").textContent = `${pCount} Paper${pCount===1?"":"s"}`;
+
+  try{
+    const last = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+    if(last && last.path){
+      $("resumeName").textContent = `${last.fileName.replace(/\.html$/i,"")} (${last.category})`;
+      $("resumeBar").classList.add("show");
+    }
+  }catch(_){}
 }
 
-async function refreshRepo(){
-  toast("Syncing with GitHub…");
+async function syncRepo(showMsg = false){
+  if(showMsg) toast("Syncing with GitHub…");
   await loadRepo(true);
-  if(!lastErrorMsg) toast(`Synced ${treeFiles.length} paper(s) from ${activeBranch}`);
-  else toast(lastErrorMsg);
+  if(showMsg) toast(lastErrorMsg || `Synced ${treeFiles.length} paper(s)`);
 }
 
-/* Global Search on Home */
 function runGlobalSearch(){
   const q = $("globalSearch").value.trim().toLowerCase();
-  const wrap = $("globalResultsWrap");
-  if(!q){
-    wrap.style.display = "none";
-    return;
-  }
+  if(!q){ $("globalResultsWrap").style.display = "none"; return; }
   const matches = treeFiles.filter(f =>
     f.fileName.toLowerCase().includes(q) ||
     f.subject.toLowerCase().includes(q) ||
@@ -539,40 +626,38 @@ function runGlobalSearch(){
     f.year.includes(q)
   );
   displayedFiles = matches;
-  wrap.style.display = "block";
-  $("globalCount").textContent = `${matches.length} matching solved paper(s)`;
+  $("globalResultsWrap").style.display = "block";
+  $("globalCount").textContent = `${matches.length} result(s) for "${q}"`;
   $("globalResults").innerHTML = matches.length
     ? matches.map((f, i) => `
-        <button class="file-row" onclick="openPaper(${i}, 'home')">
-          <div class="file-left">
-            <div class="file-icon">HTML</div>
+        <button class="row-btn" onclick="openPaperObj(displayedFiles[${i}], 'home')">
+          <div class="row-left">
+            <div class="row-badge">HTML</div>
             <div>
               <strong>${esc(f.fileName.replace(/\.html$/i,""))}</strong>
               <small>${esc(f.category)} • ${esc(f.subject)} • ${esc(f.year)}</small>
             </div>
           </div>
-          <span class="row-arrow">↗</span>
+          <span class="arrow">↗</span>
         </button>`).join("")
-    : `<div class="empty"><b>No matching solved papers</b>Try searching another subject or year.</div>`;
+    : `<div class="empty"><b>No matching papers</b>Try another keyword or year.</div>`;
 }
 
 async function openCategory(cat){
   currentCategory = cat;
   $("catTitle").textContent = cat === "Final" ? "Final Examination" : "Pre-Final Examination";
-  $("catCrumb").textContent = cat + " Examination";
+  $("catCrumb").textContent = cat;
   $("catIcon").textContent = cat === "Final" ? "✦" : "◈";
   go("category");
-  $("subjectGrid").innerHTML = '<div class="loading">Loading solved papers from GitHub…</div>';
+  $("subjectGrid").innerHTML = '<div class="loading">Loading subjects…</div>';
 
   await loadRepo();
-  const catFiles = treeFiles.filter(f => f.category === currentCategory);
-
   if(lastErrorMsg){
-    $("subjectGrid").innerHTML = `<div class="empty" style="grid-column:1/-1"><b>Could not load repository</b>${esc(lastErrorMsg)}<code>https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}</code></div>`;
+    $("subjectGrid").innerHTML = `<div class="empty" style="grid-column:1/-1"><b>Unable to load papers</b>${esc(lastErrorMsg)}<code>github.com/${GITHUB_OWNER}/${GITHUB_REPO}</code></div>`;
     return;
   }
 
-  // Group dynamically by subject while preserving standard order
+  const catFiles = treeFiles.filter(f => f.category === currentCategory);
   const subMap = new Map();
   catFiles.forEach(f => {
     if(!subMap.has(f.subject)) subMap.set(f.subject, {name:f.subject, icon:f.icon, count:0});
@@ -580,9 +665,7 @@ async function openCategory(cat){
   });
 
   const ordered = [];
-  SUBJECT_META.forEach(m => {
-    if(subMap.has(m.name)){ ordered.push(subMap.get(m.name)); subMap.delete(m.name); }
-  });
+  SUBJECT_META.forEach(m => { if(subMap.has(m.name)){ ordered.push(subMap.get(m.name)); subMap.delete(m.name); } });
   subMap.forEach(v => ordered.push(v));
 
   $("subjectGrid").innerHTML = ordered.length
@@ -590,13 +673,9 @@ async function openCategory(cat){
         <button class="subject" onclick="openSubject('${esc(s.name).replace(/'/g,"\\'")}')">
           <div class="subicon">${esc(s.icon)}</div>
           <strong>${esc(s.name)}</strong>
-          <small>${s.count} solved HTML paper${s.count===1?"":"s"}</small>
+          <small>${s.count} solved paper${s.count===1?"":"s"}</small>
         </button>`).join("")
-    : `<div class="empty" style="grid-column:1/-1">
-        <b>No ${esc(cat)} papers found yet</b>
-        Upload your solved <code>.html</code> files inside:
-        <code>Question Paper/${esc(cat)}/Social Science/2020/2020 Solved Paper.html</code>
-      </div>`;
+    : `<div class="empty" style="grid-column:1/-1"><b>No ${esc(cat)} papers uploaded yet</b>Add .html files under:<code>Question Paper/${esc(cat)}/Social Science/2020/file.html</code></div>`;
 }
 
 function filesForSubject(){
@@ -614,24 +693,22 @@ function openSubject(subject){
   files.forEach(f => (groups[f.year] ??= []).push(f));
   const years = Object.keys(groups).sort((a,b) => a==="Other"?1 : b==="Other"?-1 : b.localeCompare(a));
 
-  $("yearList").innerHTML = years.length
-    ? years.map(y => `
-        <button class="year-row" onclick="openYear('${esc(y)}')">
-          <div class="year-left">
-            <div class="year-icon">◷</div>
-            <div>
-              <strong>${esc(y==="Other" ? "General / Practice Papers" : `Year ${y}`)}</strong>
-              <small>${groups[y].length} solved HTML file${groups[y].length===1?"":"s"}</small>
-            </div>
-          </div>
-          <span class="row-arrow">→</span>
-        </button>`).join("")
-    : `<div class="empty"><b>No files found for ${esc(subject)}</b></div>`;
+  $("yearList").innerHTML = years.map(y => `
+    <button class="row-btn" onclick="openYear('${esc(y)}')">
+      <div class="row-left">
+        <div class="row-badge">◷</div>
+        <div>
+          <strong>${esc(y==="Other" ? "Other Papers" : y)}</strong>
+          <small>${groups[y].length} solved paper${groups[y].length===1?"":"s"}</small>
+        </div>
+      </div>
+      <span class="arrow">→</span>
+    </button>`).join("");
 }
 
 function openYear(year){
   currentYear = year;
-  $("fileTitle").textContent = year === "Other" ? "General / Practice Papers" : `${currentSubject} • ${year}`;
+  $("fileTitle").textContent = year === "Other" ? "Other Papers" : `${currentSubject} (${year})`;
   $("fileCrumb").innerHTML = `Home / ${esc(currentCategory)} / ${esc(currentSubject)} / <span>${esc(year)}</span>`;
   go("files");
   $("fileSearch").value = "";
@@ -643,17 +720,17 @@ function renderFiles(files){
   displayedFiles = files;
   $("fileList").innerHTML = files.length
     ? files.map((f, i) => `
-        <button class="file-row" onclick="openPaper(${i}, 'files')">
-          <div class="file-left">
-            <div class="file-icon">HTML</div>
+        <button class="row-btn" onclick="openPaperObj(displayedFiles[${i}], 'files')">
+          <div class="row-left">
+            <div class="row-badge">HTML</div>
             <div>
               <strong>${esc(f.fileName.replace(/\.html$/i,""))}</strong>
               <small>${esc(f.path)}</small>
             </div>
           </div>
-          <span class="row-arrow">↗</span>
+          <span class="arrow">↗</span>
         </button>`).join("")
-    : `<div class="empty"><b>No matching file</b>Try another search keyword.</div>`;
+    : `<div class="empty"><b>No matching file</b>Try another filename.</div>`;
 }
 
 function filterFiles(){
@@ -661,11 +738,10 @@ function filterFiles(){
   renderFiles(visibleFiles.filter(f => f.fileName.toLowerCase().includes(q)));
 }
 
-async function openPaper(index, fromView = "files"){
-  const f = displayedFiles[index];
+async function openPaperObj(f, fromView = "files"){
   if(!f) return;
   readerReturnView = fromView;
-  $("readerBackBtn").textContent = fromView === "home" ? "← Back to Home" : "← Back to Files";
+  $("readerBackBtn").textContent = fromView === "home" ? "← Home" : "← Files";
   $("readerName").textContent = f.fileName.replace(/\.html$/i, "");
   $("readerCrumb").innerHTML = `Home / ${esc(f.category)} / ${esc(f.subject)} / ${esc(f.year)} / <span>${esc(f.fileName)}</span>`;
   $("openRaw").href = webUrl(f.path);
@@ -674,15 +750,23 @@ async function openPaper(index, fromView = "files"){
   $("paperFrame").srcdoc = "";
   go("reader");
 
+  try{ localStorage.setItem(LAST_KEY, JSON.stringify(f)); updateHomeUI(); }catch(_){}
+
   try{
-    const response = await fetch(rawUrl(f.path));
-    if(!response.ok) throw new Error(`HTTP ${response.status}`);
-    const source = await response.text();
-    $("paperFrame").srcdoc = source;
+    const res = await fetch(rawUrl(f.path));
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    $("paperFrame").srcdoc = await res.text();
     $("frameLoading").style.display = "none";
   }catch(e){
-    $("frameLoading").innerHTML = `Could not render preview (${esc(e.message)}). <a style="color:#aab6ff" target="_blank" rel="noopener" href="${webUrl(f.path)}">Open directly on GitHub ↗</a>`;
+    $("frameLoading").innerHTML = `Preview blocked (${esc(e.message)}). <a style="color:#aab6ff" target="_blank" rel="noopener" href="${webUrl(f.path)}">Open on GitHub ↗</a>`;
   }
+}
+
+function openLastPaper(){
+  try{
+    const last = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+    if(last && last.path) openPaperObj(last, "home");
+  }catch(_){}
 }
 
 function goBackFromReader(){
@@ -693,6 +777,21 @@ function goBackFromReader(){
 function toggleFullscreen(){
   $("viewerWrap").classList.toggle("fullscreen");
 }
+
+function openProfileModal(show){
+  $("profileModal").classList.toggle("open", !!show);
+}
+
+document.addEventListener("keydown", e => {
+  if(e.key === "/" && document.activeElement.tagName !== "INPUT"){
+    e.preventDefault();
+    go("home");
+    setTimeout(() => $("globalSearch").focus(), 60);
+  } else if(e.key === "Escape"){
+    openProfileModal(false);
+    $("viewerWrap").classList.remove("fullscreen");
+  }
+});
 
 $("yearNow").textContent = new Date().getFullYear();
 loadRepo();
