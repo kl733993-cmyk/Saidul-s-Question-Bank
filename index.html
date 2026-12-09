@@ -2,752 +2,439 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#070b14">
-<title>Saidul Laskar • HSLC Solved Paper Portal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>HSLC Original Question Paper Library | Assam Class X</title>
 <style>
-:root {
-  --bg: #070b14;
-  --panel: #0e1626;
-  --panel-2: #152238;
-  --line: rgba(255, 255, 255, .10);
-  --line-hi: rgba(139, 156, 255, .58);
-  --text: #f3f6fc;
-  --muted: #98a6bc;
-  --c1: #8b9cff;
-  --c2: #64d8c4;
-  --beam: rgba(139, 156, 255, .24);
-  --ease: cubic-bezier(.22, 1, .36, 1);
-  --spring: cubic-bezier(.34, 1.56, .64, 1);
+:root{
+  --bg:#0b1220;
+  --bg-grad:radial-gradient(ellipse at 80% -10%,#26365e 0,transparent 45%),radial-gradient(ellipse at 10% 100%,rgba(104,217,168,.08),transparent 40%);
+  --panel:#111c2e;
+  --panel-2:#17253d;
+  --line:#26364d;
+  --text:#edf4ff;
+  --muted:#9aabc2;
+  --accent:#9ba9ff;
+  --accent-ink:#0d1424;
+  --mint:#68d9a8;
+  --warn:#fbbf24;
+  --err:#fb7185;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
 }
 
-body[data-theme="aurora"]  { --c1: #8b9cff; --c2: #64d8c4; --beam: rgba(139, 156, 255, .24); }
-body[data-theme="prism"]   { --c1: #38bdf8; --c2: #a78bfa; --beam: rgba(56, 189, 248, .24); }
-body[data-theme="emerald"] { --c1: #34d399; --c2: #2dd4bf; --beam: rgba(52, 211, 153, .24); }
-body[data-theme="rose"]    { --c1: #f472b6; --c2: #818cf8; --beam: rgba(244, 114, 182, .22); }
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  -webkit-user-select: none !important;
-  -moz-user-select: none !important;
-  user-select: none !important;
-  -webkit-touch-callout: none !important;
+body[data-theme="light"]{
+  --bg:#f4f7fb;
+  --bg-grad:radial-gradient(ellipse at 85% -10%,rgba(79,70,229,.12),transparent 45%),radial-gradient(ellipse at 10% 100%,rgba(15,118,110,.08),transparent 40%);
+  --panel:#ffffff;
+  --panel-2:#eef3f9;
+  --line:#d7e0ec;
+  --text:#0f172a;
+  --muted:#526075;
+  --accent:#4338ca;
+  --accent-ink:#ffffff;
+  --mint:#0f766e;
+  --warn:#b45309;
+  --err:#be123c;
 }
 
-html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100dvh;
-  background:
-    radial-gradient(ellipse at 15% -10%, color-mix(in srgb, var(--c1) 24%, transparent), transparent 42%),
-    radial-gradient(ellipse at 92% 18%, color-mix(in srgb, var(--c2) 15%, transparent), transparent 38%),
-    var(--bg);
-  color: var(--text);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.55;
-  overflow-x: hidden;
-  transition: background .55s ease;
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100dvh;
+  background:var(--bg-grad),var(--bg);
+  color:var(--text);
+  font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  transition:background .35s var(--ease),color .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(10px) scale(.99)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
 
-@media print { body { display: none !important; } }
+.wrap{max-width:1120px;margin:0 auto;padding:22px 18px 64px}
 
-button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; border: 0; background: none; }
+/* Sticky App Header */
+.top{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;margin:0 -16px 22px;
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;gap:11px;align-items:center;min-width:0}
+.mark{
+  width:40px;height:40px;border-radius:12px;flex:none;
+  background:linear-gradient(135deg,var(--accent),var(--mint));
+  display:grid;place-items:center;color:#09101d;font-weight:900;font-size:17px;
+  box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 28%,transparent);
+}
+.brand-title{font-weight:800;font-size:15px;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11px;color:var(--muted);display:block}
 
-body.blur-guard .app, body.blur-guard .paper-modal {
-  filter: blur(18px);
-  pointer-events: none;
+.top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.theme-btn{
+  border:1px solid var(--line);background:var(--panel);border-radius:11px;
+  padding:8px 12px;font-size:12px;font-weight:700;
+  transition:transform .22s var(--spring),border-color .2s,background .2s;
 }
+.theme-btn:hover{border-color:var(--accent);background:var(--panel-2)}
+.theme-btn:active{transform:scale(.96)}
 
-/* ==========================================================================
-   MOVING TEXT & MOVING LIGHT ANIMATIONS
-   ========================================================================== */
-@keyframes lightSweep {
-  0%   { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
-  20%  { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+/* Centered Circular Profile Photo */
+.dev-chip{
+  display:inline-flex;align-items:center;gap:9px;
+  border:1px solid var(--line);background:var(--panel);border-radius:999px;
+  padding:3px 12px 3px 3px;transition:transform .22s var(--spring),border-color .2s;
 }
+.dev-chip:hover{border-color:var(--mint);transform:translateY(-1px)}
+.avatar-ring{
+  position:relative;width:34px;height:34px;border-radius:50%;overflow:hidden;
+  background:linear-gradient(135deg,var(--accent),var(--mint));
+  color:#09101d;font-weight:900;font-size:11.5px;
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.avatar-ring img{
+  position:absolute;top:50%;left:50%;width:100%;height:100%;
+  transform:translate(-50%,-50%);object-fit:cover;object-position:50% 20%;display:block;
+}
+.dev-chip span{font-size:12px;font-weight:700;white-space:nowrap}
 
-@keyframes textSlide {
-  0%   { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+/* Hero */
+.hero{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--panel-2) 85%,var(--panel)),var(--panel));
+  border:1px solid var(--line);border-radius:22px;padding:26px 22px;
+  animation:riseIn .45s var(--ease) both;
 }
+.eyebrow{
+  display:inline-block;color:var(--accent);font-size:11.5px;font-weight:800;
+  letter-spacing:1.4px;text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(28px,5vw,46px);line-height:1.08;
+  letter-spacing:-1.4px;margin:10px 0 10px;
+}
+.grad{
+  background:linear-gradient(95deg,var(--accent),var(--mint));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);max-width:740px;margin:0;font-size:14.5px}
 
-@keyframes textWave {
-  0%, 100% { letter-spacing: -.4px; transform: translateX(0); }
-  50%      { letter-spacing: .5px; transform: translateX(4px); }
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stat{
+  background:var(--bg);border:1px solid var(--line);
+  padding:10px 14px;border-radius:13px;color:var(--muted);font-size:12.5px;
 }
+.stat b{color:var(--text);font-size:16px;margin-right:5px}
 
-@keyframes cardRise {
-  from { opacity: 0; transform: translateY(16px) scale(.985); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+/* Final / Pre-Final Tabs */
+.exam-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 14px}
+.exam-tab{
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:16px;border-radius:16px;text-align:left;
+  transition:transform .26s var(--spring),border-color .2s,background .2s,box-shadow .2s;
 }
-
-.shine {
-  position: relative;
-  overflow: hidden;
+.exam-tab:hover{transform:translateY(-2px);border-color:var(--accent)}
+.exam-tab:active{transform:scale(.98)}
+.exam-tab strong{display:block;color:var(--text);font-size:16px}
+.exam-tab span{font-size:12px}
+.exam-tab.active[data-kind="Final"]{
+  border-color:var(--accent);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 18%,var(--panel)),var(--panel-2));
+  box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 18%,transparent);
 }
-.shine::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, var(--beam), transparent);
-  animation: lightSweep 3.6s var(--ease) infinite;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Moving Text Ticker Ribbon */
-.ticker {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(14, 22, 38, .85);
-  padding: 7px 0;
-  margin-bottom: 16px;
-}
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: textSlide 18s linear infinite;
-}
-.ticker-track:hover { animation-play-state: paused; }
-.ticker-item {
-  white-space: nowrap;
-  padding: 0 22px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--c2);
-}
-
-/* ==========================================================================
-   HEADER & CENTERED PROFILE PICTURE
-   ========================================================================== */
-.app {
-  width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 16px 82px;
-}
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  height: 68px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: rgba(7, 11, 20, .88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
-  margin: 0 -16px;
-  padding: 0 16px;
+.exam-tab.active[data-kind="Pre-Final"]{
+  border-color:var(--mint);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 18%,var(--panel)),var(--panel-2));
+  box-shadow:0 10px 26px color-mix(in srgb,var(--mint) 18%,transparent);
 }
 
-.brand { display: flex; align-items: center; gap: 11px; text-align: left; padding: 0; }
-.mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--c1), var(--c2));
-  color: #061018;
-  font-weight: 900;
-  font-size: 17px;
-  display: grid;
-  place-items: center;
-  flex: none;
+/* Search & Dropdown Filters */
+.controls{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:14px 0}
+input,select{
+  width:100%;background:var(--panel);color:var(--text);
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;
+  transition:border-color .2s,box-shadow .2s;
 }
-.brand strong { display: block; font-size: 15px; letter-spacing: -.3px; }
-.brand small {
-  display: block;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--muted);
+input:focus,select:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);
 }
 
-.top-actions { display: flex; align-items: center; gap: 8px; }
-.pill-btn {
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, .04);
-  border-radius: 11px;
-  padding: 8px 12px;
-  font-size: 12px;
-  font-weight: 650;
-  transition: transform .2s var(--ease), border-color .2s, background .2s;
+/* Six Subject Filter Cards / Chips */
+.subjects{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.chip{
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:10px 10px;border-radius:14px;font-size:12.5px;font-weight:700;
+  text-align:center;transition:transform .24s var(--spring),background .2s,color .2s,border-color .2s;
 }
-.pill-btn:hover { border-color: var(--line-hi); background: rgba(139, 156, 255, .14); }
-.pill-btn:active { transform: scale(.96); }
-
-.profile-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid rgba(139, 156, 255, .36);
-  background: var(--panel);
-  border-radius: 999px;
-  padding: 4px 13px 4px 4px;
-  transition: transform .25s var(--spring), border-color .25s;
-}
-.profile-btn:hover { border-color: var(--c2); transform: translateY(-1px); }
-
-.avatar {
-  position: relative;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--c1), var(--c2));
-  color: #061018;
-  font-weight: 900;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.avatar img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  height: 100%;
-  transform: translate(-50%, -50%);
-  object-fit: cover;
-  object-position: 50% 20%;
-  pointer-events: none;
-}
-.profile-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-
-/* ==========================================================================
-   HERO, EXAM TABS, FILTERS & SOLVED PAPER CARDS
-   ========================================================================== */
-.hero {
-  margin-top: 18px;
-  padding: 24px 20px;
-  border-radius: 22px;
-  background: linear-gradient(145deg, rgba(21, 34, 56, .95), rgba(11, 18, 30, .98));
-  border: 1px solid var(--line);
-  animation: cardRise .45s var(--ease) both;
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-  color: var(--c1);
-}
-.hero h1 {
-  margin: 10px 0 8px;
-  font-size: clamp(27px, 5vw, 44px);
-  line-height: 1.08;
-  letter-spacing: -1.4px;
-  animation: textWave 5s ease-in-out infinite;
-}
-.grad {
-  background: linear-gradient(95deg, var(--c1), var(--c2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.hero p { margin: 0; color: var(--muted); font-size: 14px; max-width: 680px; }
-
-.portal-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-.ext-chip {
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 700;
-  color: #dbeafe;
-  background: rgba(139, 156, 255, .12);
-  border: 1px solid rgba(139, 156, 255, .28);
-  padding: 6px 12px;
-  border-radius: 999px;
-  transition: transform .2s var(--ease), background .2s;
-}
-.ext-chip:hover { transform: translateY(-2px); background: rgba(139, 156, 255, .22); }
-
-.exam-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 18px 0 14px;
-}
-.exam-tab {
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--muted);
-  padding: 15px;
-  border-radius: 16px;
-  text-align: left;
-  transition: transform .28s var(--spring), border-color .25s, background .25s;
-}
-.exam-tab:hover { transform: translateY(-2px); border-color: var(--line-hi); }
-.exam-tab strong { display: block; color: var(--text); font-size: 15.5px; }
-.exam-tab span { font-size: 12px; }
-.exam-tab.active {
-  border-color: var(--c1);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--c1) 24%, var(--panel)), var(--panel-2));
+.chip:hover{transform:translateY(-2px);color:var(--text);border-color:var(--accent)}
+.chip:active{transform:scale(.96)}
+.chip.active{
+  background:linear-gradient(135deg,var(--accent),var(--mint));
+  color:#08101c;border-color:transparent;
 }
 
-.controls {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 10px;
-  margin: 14px 0;
+/* Section Header & Status Banner */
+.sectionhead{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin:18px 0 12px;color:var(--muted);font-size:13px;flex-wrap:wrap;
 }
-input, select {
-  width: 100%;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px 14px;
-  outline: none;
-  transition: border-color .2s;
+.status-banner{
+  display:none;margin-bottom:14px;padding:13px 16px;border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);
+  background:color-mix(in srgb,var(--warn) 10%,var(--panel));
+  font-size:13px;
 }
-input:focus, select:focus { border-color: var(--c1); }
-
-.subjects { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 16px; }
-.chip {
-  border: 1px solid var(--line);
-  background: rgba(17, 28, 46, .6);
-  color: var(--muted);
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 600;
-  transition: transform .24s var(--spring), background .2s, color .2s;
-}
-.chip:hover { transform: translateY(-2px); color: var(--text); }
-.chip.active {
-  background: linear-gradient(135deg, var(--c1), var(--c2));
-  color: #061018;
-  font-weight: 800;
+.status-banner.show{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.status-banner.error{
+  border-color:color-mix(in srgb,var(--err) 50%,transparent);
+  background:color-mix(in srgb,var(--err) 11%,var(--panel));
 }
 
-.sectionhead {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 18px 0 12px;
-  color: var(--muted);
-  font-size: 13px;
+/* Paper Cards */
+.list{display:grid;gap:10px}
+.item{
+  display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;
+  gap:14px;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:14px 16px;
+  transition:transform .26s var(--spring),border-color .2s,box-shadow .2s;
+  animation:cardIn .34s var(--ease) both;
+}
+.item:hover{
+  transform:translateY(-2px);border-color:var(--accent);
+  box-shadow:0 12px 28px rgba(0,0,0,.18);
+}
+.year{
+  font-size:19px;font-weight:900;
+  background:linear-gradient(135deg,var(--accent),var(--mint));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.meta{min-width:0}
+.name{font-weight:750;font-size:15px}
+.sub{color:var(--muted);font-size:12px;margin-top:2px}
+.filename{font-size:12px;color:var(--text);opacity:.85;margin-top:4px;overflow-wrap:anywhere}
+.item-state{font-size:11.5px;margin-top:5px;color:var(--muted)}
+.item-state.err{color:var(--err);font-weight:650}
+.item-state.ok{color:var(--mint);font-weight:650}
+
+.btn-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dl-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--accent);color:var(--accent-ink);
+  font-weight:800;padding:9px 13px;border-radius:10px;font-size:12px;
+  white-space:nowrap;transition:transform .22s var(--spring),opacity .2s;
+}
+.dl-btn:hover:not(:disabled){transform:translateY(-1px) scale(1.02)}
+.dl-btn:active:not(:disabled){transform:scale(.96)}
+.dl-btn:disabled{opacity:.6;cursor:wait}
+
+.open-link{
+  display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+  border:1px solid var(--line);background:var(--bg);color:var(--text);
+  font-weight:700;padding:9px 12px;border-radius:10px;font-size:12px;
+  white-space:nowrap;transition:border-color .2s,background .2s;
+}
+.open-link:hover{border-color:var(--accent);background:var(--panel-2)}
+
+.retry-btn{
+  border:1px solid var(--line);background:var(--bg);border-radius:8px;
+  padding:4px 9px;font-size:11px;font-weight:700;margin-left:6px;
+}
+.retry-btn:hover{border-color:var(--accent)}
+
+.empty{
+  padding:36px 20px;text-align:center;color:var(--muted);
+  border:1px dashed var(--line);border-radius:16px;background:var(--panel);
 }
 
-.list { display: grid; gap: 10px; }
-.item {
-  display: grid;
-  grid-template-columns: 74px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  background: linear-gradient(110deg, var(--panel), #0f192b);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 14px 16px;
-  transition: transform .28s var(--spring), border-color .25s, box-shadow .25s;
-  animation: cardRise .38s var(--ease) both;
+/* Info & Credit Notes */
+.note{
+  margin-top:18px;background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;padding:15px 16px;color:var(--muted);font-size:13px;
 }
-.item:hover {
-  transform: translateY(-3px) translateX(2px);
-  border-color: var(--line-hi);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
+.note b{color:var(--text)}
+.credit-bar{
+  margin-top:26px;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  color:var(--muted);font-size:12.5px;text-align:center;
 }
-.year {
-  font-size: 19px;
-  font-weight: 900;
-  background: linear-gradient(135deg, var(--c1), var(--c2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.title-line { font-weight: 750; font-size: 15px; }
-.sub-line { color: var(--muted); font-size: 12px; margin-top: 3px; }
-.open-btn {
-  background: linear-gradient(135deg, var(--c1), var(--c2));
-  color: #061018;
-  font-weight: 850;
-  font-size: 12px;
-  padding: 10px 14px;
-  border-radius: 11px;
-  white-space: nowrap;
-  transition: transform .25s var(--spring);
-}
-.open-btn:hover { transform: scale(1.04); }
-.open-btn:active { transform: scale(.96); }
+.credit-bar .avatar-ring{width:38px;height:38px}
 
-/* ==========================================================================
-   FULL-SCREEN SOLVED PAPER READER MODAL
-   ========================================================================== */
-.paper-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  background: rgba(5, 8, 16, .92);
-  backdrop-filter: blur(10px);
-  flex-direction: column;
+@media(max-width:920px){
+  .subjects{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-.paper-modal.open { display: flex; animation: cardRise .28s var(--ease) both; }
-
-.pm-bar {
-  height: 56px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 0 14px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
-}
-.pm-title { font-size: 13.5px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pm-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 20px 16px 60px;
-  max-width: 880px;
-  width: 100%;
-  margin: 0 auto;
-}
-.qa-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 12px;
-}
-.qa-q { font-weight: 750; font-size: 14.5px; margin: 0 0 8px; color: #f8fafc; }
-.qa-a { margin: 0; font-size: 13.5px; color: #cbd5e1; }
-
-/* ==========================================================================
-   DEVELOPER PROFILE MODAL & ANDROID BOTTOM NAV
-   ========================================================================== */
-.modal-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(4, 7, 14, .78);
-  backdrop-filter: blur(8px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.modal-bg.open { display: flex; }
-
-.modal-card {
-  width: 100%;
-  max-width: 410px;
-  background: linear-gradient(155deg, var(--panel-2), var(--panel));
-  border: 1px solid var(--line-hi);
-  border-radius: 22px;
-  padding: 22px;
-  animation: cardRise .28s var(--spring) both;
-}
-.dev-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.dev-photo {
-  position: relative;
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid var(--c2);
-  background: linear-gradient(135deg, var(--c1), var(--c2));
-  color: #061018;
-  font-weight: 900;
-  font-size: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.dev-photo img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  height: 100%;
-  transform: translate(-50%, -50%);
-  object-fit: cover;
-  object-position: 50% 20%;
-  pointer-events: none;
-}
-.dev-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-}
-.dev-top h3 { margin: 0; font-size: 18px; }
-.dev-top p { margin: 3px 0 0; font-size: 12px; color: var(--c2); font-weight: 700; }
-.dev-note {
-  background: rgba(7, 11, 20, .65);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px 14px;
-  font-size: 13px;
-  color: #d8e2f0;
-  margin-bottom: 12px;
-}
-.lock-banner {
-  padding: 9px 12px;
-  border-radius: 11px;
-  background: rgba(251, 113, 133, .12);
-  border: 1px solid rgba(251, 113, 133, .3);
-  color: #fecdd3;
-  font-size: 11.5px;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  height: 60px;
-  z-index: 45;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: rgba(11, 17, 30, .95);
-  backdrop-filter: blur(14px);
-  border-top: 1px solid var(--line);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-.bnav { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: var(--muted); }
-.bnav.active { color: var(--c1); }
-
-.toast {
-  position: fixed;
-  bottom: 74px;
-  left: 50%;
-  transform: translate(-50%, 12px);
-  opacity: 0;
-  background: var(--panel-2);
-  border: 1px solid var(--line-hi);
-  padding: 9px 15px;
-  border-radius: 12px;
-  font-size: 12px;
-  transition: transform .24s var(--ease), opacity .24s;
-  z-index: 1200;
-  pointer-events: none;
-}
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-@media (max-width: 650px) {
-  .profile-name { display: none; }
-  .controls { grid-template-columns: 1fr 1fr; }
-  .controls input { grid-column: 1 / -1; }
-  .item { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
-  .open-btn { grid-column: 2; justify-self: start; }
-}
-@media (min-width: 760px) {
-  .bottom-nav { display: none; }
+@media(max-width:650px){
+  .wrap{padding:14px 12px 48px}
+  .top{margin:0 -12px 16px;padding:10px 12px}
+  .dev-chip span{display:none}
+  .exam-tabs{grid-template-columns:1fr}
+  .controls{grid-template-columns:1fr 1fr}
+  .controls input{grid-column:1/-1}
+  .subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .item{grid-template-columns:56px minmax(0,1fr);gap:10px;padding:13px}
+  .btn-group{grid-column:1/-1;justify-content:flex-start}
+  .year{font-size:17px}
 }
 </style>
 </head>
-<body data-theme="aurora" oncontextmenu="return false" onselectstart="return false" ondragstart="return false">
-
-<div class="app">
-  <header class="topbar">
-    <button class="brand" onclick="resetHome()">
-      <div class="mark">S</div>
+<body data-theme="dark">
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="mark">H</div>
       <div>
-        <strong>SAIDUL'S HSLC LIBRARY</strong>
-        <small>Read-Only Study Edition</small>
+        <div class="brand-title">HSLC QUESTION PAPER LIBRARY</div>
+        <span class="brand-sub">Assam · Class X Original Papers</span>
       </div>
-    </button>
-
+    </div>
     <div class="top-actions">
-      <button class="pill-btn" onclick="cycleTheme()">✦ Light FX</button>
-      <button class="profile-btn" onclick="openDevModal()">
-        <span class="avatar">
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme">☀ Light</button>
+      <a class="dev-chip" href="#developer-credit" title="Designed & Developed by Saidul Laskar" style="text-decoration:none">
+        <span class="avatar-ring">
           SL
-          <img src="./profile.jpg" alt="Saidul Laskar" draggable="false" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
+          <img src="./profile.jpg" alt="Saidul Laskar" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
         </span>
-        <span class="profile-name">Saidul Laskar</span>
-      </button>
+        <span>Saidul Laskar</span>
+      </a>
     </div>
   </header>
 
-  <!-- Moving Text Ticker -->
-  <div class="ticker shine">
-    <div class="ticker-track">
-      <span class="ticker-item">✦ Class X HSLC Solved Question Papers • Read-Only Mode</span>
-      <span class="ticker-item">◈ English · Maths · Bengali · Science · Social Science · Computer Science</span>
-      <span class="ticker-item">✦ Built by Saidul Laskar • Smooth Android &amp; PC Study Experience</span>
-      <span class="ticker-item">◈ Class X HSLC Solved Question Papers • Read-Only Mode</span>
-      <span class="ticker-item">✦ English · Maths · Bengali · Science · Social Science · Computer Science</span>
-      <span class="ticker-item">◈ Built by Saidul Laskar • Smooth Android &amp; PC Study Experience</span>
-    </div>
-  </div>
-
-  <section class="hero shine">
-    <div class="eyebrow"><span class="dot"></span> HSLC Study Archive • Saidul Laskar</div>
-    <h1>Choose your exam.<br><span class="grad">Read solved papers.</span></h1>
-    <p>Direct read-only solved question papers for your six selected subjects—organized cleanly for Final and Pre-Final preparation without external server 403 errors.</p>
-    <div class="portal-links">
-      <a class="ext-chip" href="https://sebaonline.org" target="_blank" rel="noopener">SEBA Official Portal ↗</a>
-      <a class="ext-chip" href="https://diksha.gov.in" target="_blank" rel="noopener">DIKSHA E-Resources ↗</a>
+  <section class="hero">
+    <div class="eyebrow">Assam HSLC Original Question Papers</div>
+    <h1>Choose your exam.<br><span class="grad">Download original papers.</span></h1>
+    <p>Original question paper archive for your six selected subjects across Final and Pre-Final examinations, with year filters, instant search, and clean PDF filenames.</p>
+    <div class="stats">
+      <div class="stat"><b id="total">0</b> listed PDFs</div>
+      <div class="stat"><b>6</b> selected subjects</div>
+      <div class="stat"><b id="yearRange">2013–2026</b> archive span</div>
     </div>
   </section>
 
-  <div class="exam-tabs">
-    <button class="exam-tab active shine" data-kind="Final">
-      <strong>Final Exam Papers</strong>
-      <span>Annual board examination</span>
+  <div class="exam-tabs" role="tablist" aria-label="Examination Section">
+    <button class="exam-tab active" role="tab" aria-selected="true" data-kind="Final">
+      <strong>Final Examination</strong>
+      <span id="finalTabCount">Calculating…</span>
     </button>
-    <button class="exam-tab shine" data-kind="Pre-Final">
-      <strong>Pre-Final Papers</strong>
-      <span>Pre-board &amp; revision papers</span>
+    <button class="exam-tab" role="tab" aria-selected="false" data-kind="Pre-Final">
+      <strong>Pre-Final Examination</strong>
+      <span id="prefinalTabCount">Calculating…</span>
     </button>
   </div>
 
   <div class="controls">
-    <input id="search" type="search" placeholder="Search subject, year, topic…" aria-label="Search papers">
-    <select id="year"><option value="">All years</option></select>
-    <select id="subject"><option value="">All six subjects</option></select>
+    <input id="search" type="search" placeholder="Search subject, year, set, date, or filename…" aria-label="Search papers">
+    <select id="year" aria-label="Filter by year"><option value="">All years</option></select>
+    <select id="subject" aria-label="Filter by subject"><option value="">All six subjects</option></select>
   </div>
 
-  <div class="subjects" id="quick">
-    <button class="chip active" data-filter="">All six subjects</button>
-    <button class="chip" data-filter="English">English</button>
-    <button class="chip" data-filter="Maths">Maths</button>
+  <div class="subjects" id="quick" aria-label="Subject filters">
+    <button class="chip active" data-filter="">All Six</button>
+    <button class="chip" data-filter="English C1">English C1</button>
+    <button class="chip" data-filter="General Mathematics">General Mathematics</button>
     <button class="chip" data-filter="Bengali">Bengali</button>
-    <button class="chip" data-filter="Science">Science</button>
+    <button class="chip" data-filter="General Science">General Science</button>
     <button class="chip" data-filter="Social Science">Social Science</button>
     <button class="chip" data-filter="Computer Science">Computer Science</button>
   </div>
 
-  <div class="sectionhead"><span id="resultLabel">Final Exam Papers</span><span id="count"></span></div>
-  <div class="list" id="list"></div>
-</div>
-
-<!-- Android Bottom Bar -->
-<nav class="bottom-nav">
-  <button class="bnav active" id="bnPapers" onclick="resetHome()">
-    <span>☰</span>
-    <span>Papers</span>
-  </button>
-  <button class="bnav" id="bnFx" onclick="cycleTheme()">
-    <span>✦</span>
-    <span>Light FX</span>
-  </button>
-  <button class="bnav" id="bnProfile" onclick="openDevModal()">
-    <span>◉</span>
-    <span>Developer</span>
-  </button>
-</nav>
-
-<!-- Full-Screen Read-Only Solved Paper Viewer -->
-<div class="paper-modal" id="paperModal" role="dialog" aria-modal="true">
-  <div class="pm-bar shine">
-    <div style="display:flex;align-items:center;gap:10px;min-width:0">
-      <button class="pill-btn" onclick="handleBack()">← Back</button>
-      <div class="pm-title" id="pmTitle">Solved Paper</div>
-    </div>
-    <span class="pill-btn" style="color:var(--c2);border-color:rgba(100,216,196,.3)">Read-Only</span>
+  <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+    <span id="statusMessage"></span>
+    <button class="theme-btn" onclick="dismissBanner()">Dismiss</button>
   </div>
-  <div class="pm-body" id="pmBody"></div>
-</div>
 
-<!-- Developer Profile Modal -->
-<div class="modal-bg" id="devModal" onclick="if(event.target===this)handleBack()">
-  <div class="modal-card shine">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <span class="eyebrow"><span class="dot"></span> Developer Profile</span>
-      <button class="pill-btn" onclick="handleBack()">✕ Close</button>
-    </div>
-
-    <div class="dev-top">
-      <div class="dev-photo" oncontextmenu="return false">
-        SL
-        <img src="./profile.jpg" alt="Saidul Laskar" draggable="false" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
-      </div>
-      <div>
-        <h3>Saidul Laskar</h3>
-        <p>Developer • Academic Study Platform</p>
-      </div>
-    </div>
-
-    <div class="dev-note">
-      Created by <strong>Saidul Laskar</strong> as a clean, responsive study portal for Class X students and teachers across English, Maths, Bengali, Science, Social Science, and Computer Science.
-    </div>
-
-    <div class="lock-banner">
-      Read-Only Protection Active • Copy &amp; Print Blocked (OS hardware screenshot controls vary by device)
-    </div>
-
-    <button class="open-btn" style="width:100%;text-align:center" onclick="handleBack()">Back to Study Portal</button>
+  <div class="sectionhead">
+    <span id="resultLabel">Final Examination Papers</span>
+    <span id="count"></span>
   </div>
-</div>
 
-<div class="toast" id="toast"></div>
+  <div class="list" id="list">
+    <div class="empty">Loading question paper archive…</div>
+  </div>
+
+  <div class="note">
+    <b>File naming &amp; download behavior:</b> Filenames follow patterns such as <em>English C1 Final 2025 Set A.pdf</em>, <em>General Mathematics Pre-Final 2024 (24 Feb).pdf</em>, and <em>Bengali Final 2026.pdf</em>. Some external servers or mobile browsers restrict direct cross-origin downloads (such as returning <strong>HTTP 403 Forbidden</strong> on LiteSpeed servers); when direct download is blocked, use <strong>Open PDF</strong> to open the original link directly in a new tab.
+  </div>
+
+  <div class="note">
+    <b>Source notice:</b> Question paper entries and URLs reference <em>assamboard.com</em> (which states it is not an official ASSEB website). Pre-Board and Revisionary records are grouped under <strong>Pre-Final Examination</strong>. Always verify the exam label, year, and set on the PDF cover.
+  </div>
+
+  <footer class="credit-bar" id="developer-credit">
+    <span class="avatar-ring">
+      SL
+      <img src="./profile.jpg" alt="Saidul Laskar" onload="this.style.opacity='1'" onerror="this.style.opacity='0'">
+    </span>
+    <span>Designed &amp; Developed by <strong>Saidul Laskar</strong> · English C1 · General Mathematics · Bengali · General Science · Social Science · Computer Science</span>
+  </footer>
+</div>
 
 <script>
-const THEMES = ["aurora", "prism", "emerald", "rose"];
-let themeIdx = 0;
+// Normalize raw subject labels from the dataset to the six canonical subjects
+function normalizeSubject(raw) {
+  const map = {
+    "English C1": "English C1",
+    "Maths": "General Mathematics",
+    "General Mathematics": "General Mathematics",
+    "Bengali": "Bengali",
+    "Science": "General Science",
+    "General Science": "General Science",
+    "Social Science": "Social Science",
+    "Computer Science": "Computer Science"
+  };
+  return map[raw] || raw;
+}
 
-const SUBJECT_NAMES = ["English", "Maths", "Bengali", "Science", "Social Science", "Computer Science"];
-
-const papers = [
-  { section: "Final", year: "2020", subject: "Social Science", title: "Social Science Solved Paper (C4 • B20-SS)", detail: "History, Geography, Political Science & Economics", qa: [
-    { q: "1(a). When did the Chauri-Chaura violence take place?", a: "5th February, 1922 in Gorakhpur district, leading Mahatma Gandhi to suspend the Non-Cooperation Movement." },
-    { q: "1(b). Who was hanged along with Maniram Dewan?", a: "Piyali Barua (both were hanged at Jorhat on 26th February, 1858)." },
-    { q: "1(c). Who formed the Assam Association in 1903?", a: "Manik Chandra Baruah." },
-    { q: "1(e). Which one is a man-made resource?", a: "Irrigation Canal." },
-    { q: "1(f). What is the proportion of carbon-dioxide in atmosphere?", a: "0.035%." },
-    { q: "1(g). Which sea separates Asia from Africa?", a: "Red Sea." },
-    { q: "1(h). Which word was added to the Preamble by the 42nd Amendment (1976)?", a: "Socialist (along with Secular and Integrity)." }
-  ]},
-  { section: "Final", year: "2026", subject: "English", title: "English Final Solved Paper (Set A)", detail: "Prose, Poetry, Supplementary & Grammar", qa: [
-    { q: "Reading & Textual Comprehension", a: "Structured answers covering character sketches, central themes, and context-based questions." },
-    { q: "Grammar & Composition", a: "Tense forms, narration, voice change, prepositions, synthesis, and formal writing formats." }
-  ]},
-  { section: "Final", year: "2026", subject: "Maths", title: "General Mathematics Final Solved Paper (Set A)", detail: "Algebra, Geometry, Trigonometry & Statistics", qa: [
-    { q: "Quadratic Equations & Arithmetic Progressions", a: "Step-by-step solutions using factorization, quadratic formula, and nth-term / sum formulas." },
-    { q: "Trigonometry & Mensuration", a: "Exact trigonometric ratios, identities, heights & distances, and surface area / volume steps." }
-  ]},
-  { section: "Final", year: "2026", subject: "Bengali", title: "Bengali Final Solved Paper", detail: "Prose, Poetry, Rapid Reader & Grammar", qa: [
-    { q: "সাহিত্য ও ব্যাকরণ সমাধান", a: "পাঠ্য গদ্য, পদ্য, সহায়ক পাঠ এবং সমাস, কারক, সন্ধি ও রচনাংশের নির্ভুল উত্তর।" }
-  ]},
-  { section: "Final", year: "2026", subject: "Science", title: "General Science Final Solved Paper (Set A)", detail: "Physics, Chemistry & Biology", qa: [
-    { q: "Chemical Reactions, Electricity & Life Processes", a: "Balanced equations, circuit & lens numericals, and diagram-backed biological explanations." }
-  ]},
-  { section: "Final", year: "2026", subject: "Computer Science", title: "Computer Science Final Solved Paper", detail: "C Programming, HTML, MySQL & Networking", qa: [
-    { q: "C & SQL / HTML Concepts", a: "Pointers, arrays, dynamic allocation (malloc), SQL queries, HTML tags, and network topologies." }
-  ]},
-  { section: "Pre-Final", year: "2026", subject: "Social Science", title: "Social Science Pre-Final Solved Paper", detail: "Full-Syllabus Pre-Board Practice", qa: [
-    { q: "Assam History, Geography & Civics/Economics", a: "Complete short and long answers aligned with Class X syllabus key points." }
-  ]},
-  { section: "Pre-Final", year: "2026", subject: "Maths", title: "General Mathematics Pre-Final Solved Paper", detail: "Pre-Board Practice Set", qa: [
-    { q: "Board-Pattern Problem Set", a: "Detailed step-by-step solutions for 1-mark, 2-mark, 3-mark, and 4-mark problems." }
-  ]},
-  { section: "Pre-Final", year: "2026", subject: "Science", title: "General Science Pre-Final Solved Paper", detail: "Pre-Board Practice Set", qa: [
-    { q: "Concept & Numerical Review", a: "Clear explanations of laws, chemical properties, and physiological processes." }
-  ]},
-  { section: "Pre-Final", year: "2026", subject: "English", title: "English Pre-Final Solved Paper", detail: "Pre-Board Practice Set", qa: [
-    { q: "Comprehension & Writing Practice", a: "Model answers for textual questions, letter/report writing, and grammar rules." }
-  ]},
-  { section: "Pre-Final", year: "2026", subject: "Bengali", title: "Bengali Pre-Final Solved Paper", detail: "Pre-Board Practice Set", qa: [
-    { q: "গদ্য, পদ্য ও ব্যাকরণ", a: "পরীক্ষোপযোগী সংক্ষিপ্ত ও রচনাধর্মী প্রশ্নের সুসংগঠিত উত্তর।" }
-  ]},
-  { section: "Pre-Final", year: "2026", subject: "Computer Science", title: "Computer Science Pre-Final Solved Paper", detail: "Revision & Pre-Board Set", qa: [
-    { q: "Code Output, HTML & Database", a: "Dry-run outputs, SQL command practice, and core computer fundamentals." }
-  ]}
+const SIX_SUBJECTS = [
+  "English C1",
+  "General Mathematics",
+  "Bengali",
+  "General Science",
+  "Social Science",
+  "Computer Science"
 ];
+
+const rawPapers = [{"section": "Final", "year": "2026", "subject": "English C1", "slug": "class-10-english-c1-1060-set-a-2026", "detail": "Set A", "set": "Set A", "date": ""}, {"section": "Final", "year": "2026", "subject": "English C1", "slug": "class-10-english-c1-1060-set-b-2026", "detail": "Set B", "set": "Set B", "date": ""}, {"section": "Final", "year": "2026", "subject": "English C1", "slug": "class-10-english-c1-1060-set-c-2026", "detail": "Set C", "set": "Set C", "date": ""}, {"section": "Final", "year": "2026", "subject": "English C1", "slug": "class-10-english-c1-1060-set-d-2026", "detail": "Set D", "set": "Set D", "date": ""}, {"section": "Final", "year": "2026", "subject": "Maths", "slug": "class-10-genneral-mathematics-c2-1036-set-a-2026", "detail": "Set A", "set": "Set A", "date": ""}, {"section": "Final", "year": "2026", "subject": "Maths", "slug": "class-10-genneral-mathematics-c2-1036-set-b-2026", "detail": "Set B", "set": "Set B", "date": ""}, {"section": "Final", "year": "2026", "subject": "Maths", "slug": "class-10-genneral-mathematics-c2-1036-set-c-2026", "detail": "Set C", "set": "Set C", "date": ""}, {"section": "Final", "year": "2026", "subject": "Maths", "slug": "class-10-genneral-mathematics-c2-1036-set-d-2026", "detail": "Set D", "set": "Set D", "date": ""}, {"section": "Final", "year": "2026", "subject": "Science", "slug": "class-10-general-science-c3-1056-set-a-2026", "detail": "Set A", "set": "Set A", "date": ""}, {"section": "Final", "year": "2026", "subject": "Science", "slug": "class-10-general-science-c3-1056-set-b-2026", "detail": "Set B", "set": "Set B", "date": ""}, {"section": "Final", "year": "2026", "subject": "Science", "slug": "class-10-general-science-c3-1056-set-d-2026", "detail": "Set D", "set": "Set D", "date": ""}, {"section": "Final", "year": "2026", "subject": "Social Science", "slug": "class-10-social-science-b26-c4-1058-set-b-2026", "detail": "Set B", "set": "Set B", "date": ""}, {"section": "Final", "year": "2026", "subject": "Social Science", "slug": "class-10-social-science-b26-c4-1058-set-c-2026", "detail": "Set C", "set": "Set C", "date": ""}, {"section": "Final", "year": "2026", "subject": "Social Science", "slug": "class-10-social-science-b26-c4-1058-set-d-2026", "detail": "Set D", "set": "Set D", "date": ""}, {"section": "Final", "year": "2026", "subject": "Bengali", "slug": "class-10-bengali-modern-indian-language-02-bn-1003-2026", "detail": "Bengali MIL", "set": "", "date": ""}, {"section": "Final", "year": "2026", "subject": "Computer Science", "slug": "class-10-computer-science-34-1049-2026", "detail": "Elective paper", "set": "", "date": ""}, {"section": "Final", "year": "2025", "subject": "English C1", "slug": "class-10-english-c1-2025", "detail": "C1 paper", "set": "", "date": ""}, {"section": "Final", "year": "2025", "subject": "English C1", "slug": "class-10-english-c1-set-a-2025", "detail": "Set A", "set": "Set A", "date": ""}, {"section": "Final", "year": "2025", "subject": "English C1", "slug": "class-10-english-c1-set-c-2025", "detail": "Set C", "set": "Set C", "date": ""}, {"section": "Final", "year": "2025", "subject": "English C1", "slug": "class-10-english-c1-set-d-2025", "detail": "Set D", "set": "Set D", "date": ""}, {"section": "Final", "year": "2025", "subject": "English C1", "slug": "class-10-english-c1-set-m-2025", "detail": "Set M", "set": "Set M", "date": ""}, {"section": "Final", "year": "2025", "subject": "Maths", "slug": "class-10-general-mathematics-c2-set-a-2025", "detail": "Set A", "set": "Set A", "date": ""}, {"section": "Final", "year": "2025", "subject": "Maths", "slug": "class-10-general-mathematics-c2-set-b-2025", "detail": "Set B", "set": "Set B", "date": ""}, {"section": "Final", "year": "2025", "subject": "Maths", "slug": "class-10-general-mathematics-c2-set-c-2025", "detail": "Set C", "set": "Set C", "date": ""}, {"section": "Final", "year": "2025", "subject": "Science", "slug": "class-10-general-science-c3-set-c-2025", "detail": "Set C", "set": "Set C", "date": ""}, {"section": "Final", "year": "2025", "subject": "Social Science", "slug": "class-10-social-science-c4-set-a-2025", "detail": "Set A", "set": "Set A", "date": ""}, {"section": "Final", "year": "2025", "subject": "Social Science", "slug": "class-10-social-science-c4-set-c-2025", "detail": "Set C", "set": "Set C", "date": ""}, {"section": "Final", "year": "2025", "subject": "Bengali", "slug": "class-10-bengali-modern-indian-language-02-2025", "detail": "Bengali MIL", "set": "", "date": ""}, {"section": "Final", "year": "2024", "subject": "English C1", "slug": "class-10-english-c1-2024", "detail": "C1", "set": "", "date": ""}, {"section": "Final", "year": "2024", "subject": "Maths", "slug": "class-10-general-mathematics-c2-2024", "detail": "C2", "set": "", "date": ""}, {"section": "Final", "year": "2024", "subject": "Science", "slug": "class-10-general-science-c3-2024", "detail": "C3", "set": "", "date": ""}, {"section": "Final", "year": "2024", "subject": "Social Science", "slug": "class-10-social-science-c4-2024", "detail": "C4", "set": "", "date": ""}, {"section": "Final", "year": "2024", "subject": "Bengali", "slug": "class-10-bengali-modern-indian-language-02-2024", "detail": "Bengali MIL", "set": "", "date": ""}, {"section": "Final", "year": "2024", "subject": "Computer Science", "slug": "class-10-computer-science-34-2024", "detail": "Elective paper", "set": "", "date": ""}, {"section": "Final", "year": "2023", "subject": "English C1", "slug": "class-10-english-3045-2023", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2023", "subject": "Maths", "slug": "class-10-general-mathematics-3047-2023", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2023", "subject": "Science", "slug": "class-10-general-science-3050-2023", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2023", "subject": "Social Science", "slug": "class-10-social-science-3051-2023", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2023", "subject": "Bengali", "slug": "class-10-bengali-modern-indian-language-1003-2023", "detail": "Bengali MIL", "set": "", "date": ""}, {"section": "Final", "year": "2021", "subject": "English C1", "slug": "class-10-english-c1-2021", "detail": "C1 paper", "set": "", "date": ""}, {"section": "Final", "year": "2021", "subject": "Maths", "slug": "class-10-general-mathematics-c2-2021", "detail": "C2 paper", "set": "", "date": ""}, {"section": "Final", "year": "2021", "subject": "Science", "slug": "class-10-general-science-2021", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2021", "subject": "Social Science", "slug": "class-10-social-science-2021", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2020", "subject": "English C1", "slug": "class-10-english-b20-en-2020", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2020", "subject": "Maths", "slug": "class-10-general-mathematics-b20-gm-2020", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2020", "subject": "Science", "slug": "class-10-general-science-b20-gs-2020", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2020", "subject": "Social Science", "slug": "class-10-social-science-b20-ss-2020", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2020", "subject": "Bengali", "slug": "class-10-bengali-modern-indian-language-b20-bn-2020", "detail": "Bengali MIL", "set": "", "date": ""}, {"section": "Final", "year": "2019", "subject": "English C1", "slug": "class-10-english-b19-en-2019", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2019", "subject": "Maths", "slug": "class-10-general-mathematics-b19-gm-2019", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2019", "subject": "Science", "slug": "class-10-general-science-b19-gs-2019", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2019", "subject": "Social Science", "slug": "class-10-social-science-b19-ss-2019", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2018", "subject": "English C1", "slug": "class-10-english-b18-en-2018", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2018", "subject": "Maths", "slug": "class-10-general-mathematics-b18-gm-2018", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2018", "subject": "Science", "slug": "class-10-general-science-b18-gs-2018", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2018", "subject": "Social Science", "slug": "class-10-social-science-b18-ss-2018", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2018", "subject": "Computer Science", "slug": "class-10-computer-science-e-b18-cs-e-th-2018", "detail": "Elective paper", "set": "", "date": ""}, {"section": "Final", "year": "2017", "subject": "English C1", "slug": "class-10-english-b17-en-2017", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2017", "subject": "Maths", "slug": "class-10-general-mathematics-b17-gm-2017", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2017", "subject": "Science", "slug": "class-10-general-science-b17-gs-2017", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2017", "subject": "Social Science", "slug": "class-10-social-science-b17-ss-2017", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2016", "subject": "English C1", "slug": "class-10-english-b16-en-2016", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2016", "subject": "Maths", "slug": "class-10-general-mathematics-b16-gm-2016", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2016", "subject": "Science", "slug": "class-10-general-science-b16-gs-2016", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2016", "subject": "Social Science", "slug": "class-10-social-science-b16-ss-2016", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2016", "subject": "Computer Science", "slug": "class-10-computer-science-e-b16-cs-th-2016", "detail": "Elective paper", "set": "", "date": ""}, {"section": "Final", "year": "2015", "subject": "English C1", "slug": "class-10-english-b15-eng-2015", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2015", "subject": "Maths", "slug": "class-10-general-mathematics-b15-gm-2015", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2015", "subject": "Science", "slug": "class-10-general-science-b15-gsc-2015", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2015", "subject": "Social Science", "slug": "class-10-social-science-b15-ssc-2015", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2014", "subject": "English C1", "slug": "class-10-english-b14-eng-2014", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2014", "subject": "Maths", "slug": "class-10-general-mathematics-b14-gm-2014", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2014", "subject": "Science", "slug": "class-10-general-science-b14-gsc-2014", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2013", "subject": "English C1", "slug": "class-10-english-b13-eng-2013", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2013", "subject": "Maths", "slug": "class-10-general-mathematics-b13-gm-2013", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2013", "subject": "Science", "slug": "class-10-general-science-b13-gsc-2013", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Final", "year": "2013", "subject": "Social Science", "slug": "class-10-social-science-b13-ssc-2013", "detail": "Annual paper", "set": "", "date": ""}, {"section": "Pre-Final", "year": "2026", "subject": "English C1", "slug": "class-10-pre-board-english-c1-190126-2026", "detail": "Pre-Board C1", "set": "", "date": "19 Jan"}, {"section": "Pre-Final", "year": "2026", "subject": "English C1", "slug": "class-10-pre-final-english-130426-2026", "detail": "Pre-Final", "set": "", "date": "13 Apr"}, {"section": "Pre-Final", "year": "2026", "subject": "Maths", "slug": "class-10-pre-board-general-mathematics-c2-190126-2026", "detail": "Pre-Board C2", "set": "", "date": "19 Jan"}, {"section": "Pre-Final", "year": "2026", "subject": "Maths", "slug": "class-10-pre-final-general-mathematics-130426-2026", "detail": "Pre-Final", "set": "", "date": "13 Apr"}, {"section": "Pre-Final", "year": "2026", "subject": "Science", "slug": "class-10-pre-board-general-science-c3-190126-2026", "detail": "Pre-Board C3", "set": "", "date": "19 Jan"}, {"section": "Pre-Final", "year": "2026", "subject": "Science", "slug": "class-10-pre-final-general-science-c3-130426-2026", "detail": "Pre-Final C3", "set": "", "date": "13 Apr"}, {"section": "Pre-Final", "year": "2026", "subject": "Social Science", "slug": "class-10-pre-board-social-science-c4-190126-2026", "detail": "Pre-Board C4", "set": "", "date": "19 Jan"}, {"section": "Pre-Final", "year": "2026", "subject": "Social Science", "slug": "class-10-pre-final-social-science-c4-130426-2026", "detail": "Pre-Final C4", "set": "", "date": "13 Apr"}, {"section": "Pre-Final", "year": "2026", "subject": "Bengali", "slug": "class-10-pre-board-bengali-modern-indian-language-02-190126-2026", "detail": "Pre-Board Bengali MIL", "set": "", "date": "19 Jan"}, {"section": "Pre-Final", "year": "2026", "subject": "Bengali", "slug": "class-10-pre-final-bengali-mil-02-130426-2026", "detail": "Pre-Final Bengali MIL", "set": "", "date": "13 Apr"}, {"section": "Pre-Final", "year": "2026", "subject": "Computer Science", "slug": "class-10-revisionary-computer-science-130426-2026", "detail": "Revisionary paper", "set": "", "date": "13 Apr"}, {"section": "Pre-Final", "year": "2025", "subject": "English C1", "slug": "class-10-pre-board-english-c1-050126-2025", "detail": "Pre-Board C1", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "English C1", "slug": "class-10-pre-final-english-010126-2025", "detail": "Pre-Final", "set": "", "date": "01 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "English C1", "slug": "class-10-pre-final-english-020126-2025", "detail": "Pre-Final", "set": "", "date": "02 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "English C1", "slug": "class-10-pre-final-english-030126-2025", "detail": "Pre-Final", "set": "", "date": "03 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "English C1", "slug": "class-10-pre-final-english-040126-2025", "detail": "Pre-Final", "set": "", "date": "04 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "English C1", "slug": "class-10-pre-final-english-050126-2025", "detail": "Pre-Final", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "English C1", "slug": "class-10-pre-final-english-100726-2025", "detail": "Pre-Final", "set": "", "date": "10 Jul"}, {"section": "Pre-Final", "year": "2025", "subject": "Maths", "slug": "class-10-pre-board-general-mathematics-010126-2025", "detail": "Pre-Board", "set": "", "date": "01 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Maths", "slug": "class-10-pre-board-general-mathematics-020126-2025", "detail": "Pre-Board", "set": "", "date": "02 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Maths", "slug": "class-10-pre-board-general-mathematics-030126-2025", "detail": "Pre-Board", "set": "", "date": "03 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Maths", "slug": "class-10-pre-board-general-mathematics-040126-2025", "detail": "Pre-Board", "set": "", "date": "04 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Maths", "slug": "class-10-pre-board-general-mathematics-050126-2025", "detail": "Pre-Board", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Maths", "slug": "class-10-pre-board-general-mathematics-060126-2025", "detail": "Pre-Board", "set": "", "date": "06 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Maths", "slug": "class-10-pre-final-general-mathematics-020126-2025", "detail": "Pre-Final", "set": "", "date": "02 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Maths", "slug": "class-10-pre-final-general-mathematics-030126-2025", "detail": "Pre-Final", "set": "", "date": "03 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Maths", "slug": "class-10-pre-final-general-mathematics-040126-2025", "detail": "Pre-Final", "set": "", "date": "04 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Maths", "slug": "class-10-pre-final-general-mathematics-050126-2025", "detail": "Pre-Final", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Science", "slug": "class-10-pre-board-general-science-010126-2025", "detail": "Pre-Board", "set": "", "date": "01 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Science", "slug": "class-10-pre-board-general-science-030126-2025", "detail": "Pre-Board", "set": "", "date": "03 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Science", "slug": "class-10-pre-board-general-science-040126-2025", "detail": "Pre-Board", "set": "", "date": "04 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Science", "slug": "class-10-pre-board-general-science-050126-2025", "detail": "Pre-Board", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Science", "slug": "class-10-pre-board-general-science-c3-040126-2025", "detail": "Pre-Board C3", "set": "", "date": "04 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Science", "slug": "class-10-pre-board-general-science-c3-050126-2025", "detail": "Pre-Board C3", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Science", "slug": "class-10-pre-final-general-science-050126-2025", "detail": "Pre-Final", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Social Science", "slug": "class-10-pre-board-social-science-010126-2025", "detail": "Pre-Board", "set": "", "date": "01 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Social Science", "slug": "class-10-pre-board-social-science-020126-2025", "detail": "Pre-Board", "set": "", "date": "02 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Social Science", "slug": "class-10-pre-board-social-science-030126-2025", "detail": "Pre-Board", "set": "", "date": "03 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Social Science", "slug": "class-10-pre-board-social-science-040126-2025", "detail": "Pre-Board", "set": "", "date": "04 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Social Science", "slug": "class-10-pre-board-social-science-060126-2025", "detail": "Pre-Board", "set": "", "date": "06 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Social Science", "slug": "class-10-pre-board-social-science-c4-050126-2025", "detail": "Pre-Board C4", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Social Science", "slug": "class-10-pre-final-social-science-030126-2025", "detail": "Pre-Final", "set": "", "date": "03 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Social Science", "slug": "class-10-pre-final-social-science-040126-2025", "detail": "Pre-Final", "set": "", "date": "04 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Social Science", "slug": "class-10-pre-final-social-science-050126-2025", "detail": "Pre-Final", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Bengali", "slug": "class-10-pre-board-bengali-mil-050126-2025", "detail": "Pre-Board Bengali MIL", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2025", "subject": "Bengali", "slug": "class-10-pre-final-bengali-mil-050126-2025", "detail": "Pre-Final Bengali MIL", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "English C1", "slug": "class-10-pre-board-english-c1-050126-2024", "detail": "Pre-Board C1", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "English C1", "slug": "class-10-pre-final-english-010126-2024", "detail": "Pre-Final", "set": "", "date": "01 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "English C1", "slug": "class-10-pre-final-english-020126-2024", "detail": "Pre-Final", "set": "", "date": "02 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "English C1", "slug": "class-10-pre-final-english-030126-2024", "detail": "Pre-Final", "set": "", "date": "03 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "English C1", "slug": "class-10-pre-final-english-040126-2024", "detail": "Pre-Final", "set": "", "date": "04 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "English C1", "slug": "class-10-pre-final-english-050126-2024", "detail": "Pre-Final", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "English C1", "slug": "class-10-pre-final-english-240224-2024", "detail": "Pre-Final", "set": "", "date": "24 Feb"}, {"section": "Pre-Final", "year": "2024", "subject": "Maths", "slug": "class-10-pre-board-general-mathematics-040126-2024", "detail": "Pre-Board", "set": "", "date": "04 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "Maths", "slug": "class-10-pre-board-general-mathematics-050126-2024", "detail": "Pre-Board", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "Maths", "slug": "class-10-pre-final-general-mathematics-040126-2024", "detail": "Pre-Final", "set": "", "date": "04 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "Maths", "slug": "class-10-pre-final-general-mathematics-050126-2024", "detail": "Pre-Final", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "Maths", "slug": "class-10-pre-final-general-mathematics-240224-2024", "detail": "Pre-Final", "set": "", "date": "24 Feb"}, {"section": "Pre-Final", "year": "2024", "subject": "Science", "slug": "class-10-pre-final-general-science-030126-2024", "detail": "Pre-Final", "set": "", "date": "03 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "Science", "slug": "class-10-pre-final-general-science-040126-2024", "detail": "Pre-Final", "set": "", "date": "04 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "Science", "slug": "class-10-pre-final-general-science-050126-2024", "detail": "Pre-Final", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "Social Science", "slug": "class-10-pre-board-social-science-050126-2024", "detail": "Pre-Board", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "Social Science", "slug": "class-10-pre-final-social-science-050126-2024", "detail": "Pre-Final", "set": "", "date": "05 Jan"}, {"section": "Pre-Final", "year": "2024", "subject": "Social Science", "slug": "class-10-pre-final-social-science-240224-2024", "detail": "Pre-Final", "set": "", "date": "24 Feb"}, {"section": "Pre-Final", "year": "2023", "subject": "English C1", "slug": "class-10-pb-english-c1-101024-2023", "detail": "Pre-Board C1", "set": "", "date": "10 Oct"}, {"section": "Pre-Final", "year": "2023", "subject": "English C1", "slug": "class-10-pb-english-c1-111024-2023", "detail": "Pre-Board C1", "set": "", "date": "11 Oct"}, {"section": "Pre-Final", "year": "2023", "subject": "English C1", "slug": "class-10-pb-english-011024-2023", "detail": "Pre-Board", "set": "", "date": "01 Oct"}, {"section": "Pre-Final", "year": "2023", "subject": "English C1", "slug": "class-10-pb-english-051024-2023", "detail": "Pre-Board", "set": "", "date": "05 Oct"}, {"section": "Pre-Final", "year": "2023", "subject": "English C1", "slug": "class-10-pb-english-111024-2023", "detail": "Pre-Board", "set": "", "date": "11 Oct"}, {"section": "Pre-Final", "year": "2023", "subject": "English C1", "slug": "class-10-pb-english-150924-2023", "detail": "Pre-Board", "set": "", "date": "15 Sep"}, {"section": "Pre-Final", "year": "2023", "subject": "English C1", "slug": "class-10-pb-english-161024-2023", "detail": "Pre-Board", "set": "", "date": "16 Oct"}, {"section": "Pre-Final", "year": "2023", "subject": "English C1", "slug": "class-10-pb-english-211024-2023", "detail": "Pre-Board", "set": "", "date": "21 Oct"}, {"section": "Pre-Final", "year": "2023", "subject": "English C1", "slug": "class-10-pb-english-250924-2023", "detail": "Pre-Board", "set": "", "date": "25 Sep"}, {"section": "Pre-Final", "year": "2023", "subject": "Science", "slug": "class-10-pb-general-science-101024-2023", "detail": "Pre-Board", "set": "", "date": "10 Oct"}, {"section": "Pre-Final", "year": "2023", "subject": "Science", "slug": "class-10-pb-general-science-c3-101024-2023", "detail": "Pre-Board C3", "set": "", "date": "10 Oct"}, {"section": "Pre-Final", "year": "2023", "subject": "Bengali", "slug": "class-10-pb-bengali-modern-indian-language-02-101024-2023", "detail": "Pre-Board Bengali MIL", "set": "", "date": "10 Oct"}];
+
+const BASE_URL = "https://www.assamboard.com/papers/";
+
+const papers = rawPapers
+  .map((p, idx) => {
+    const canonSubject = normalizeSubject(p.subject);
+    const cleanSlug = String(p.slug || "").trim().replace(/^\/+|\/+$/g, "");
+    const pdfUrl = `${BASE_URL}${encodeURIComponent(cleanSlug)}.pdf`;
+    let filename = `${canonSubject} ${p.section} ${p.year}`;
+    if (p.set) filename += ` ${p.set}`;
+    if (p.date) filename += ` (${p.date})`;
+    filename += ".pdf";
+    return {
+      id: idx,
+      section: p.section,
+      year: String(p.year),
+      rawSubject: p.subject,
+      subject: canonSubject,
+      slug: cleanSlug,
+      pdfUrl,
+      filename,
+      detail: p.detail || "",
+      set: p.set || "",
+      date: p.date || ""
+    };
+  })
+  .filter(p => SIX_SUBJECTS.includes(p.subject));
 
 let activeKind = "Final";
 let activeSubject = "";
+const itemStatus = new Map(); // id -> { type: "ok" | "err", text: string }
 
 const $ = id => document.getElementById(id);
 const listEl = $("list");
@@ -755,152 +442,219 @@ const searchEl = $("search");
 const yearEl = $("year");
 const subjectEl = $("subject");
 
-[...new Set(papers.map(p => p.year))].sort((a, b) => b - a).forEach(y => yearEl.add(new Option(y, y)));
-SUBJECT_NAMES.forEach(s => subjectEl.add(new Option(s, s)));
-
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+function safe(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
 }
 
-function toast(msg) {
-  const t = $("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.classList.remove("show"), 2000);
+function showBanner(msg, isError = false) {
+  const b = $("statusBanner");
+  $("statusMessage").innerHTML = msg;
+  b.classList.toggle("error", !!isError);
+  b.classList.add("show");
 }
 
-function cycleTheme() {
-  themeIdx = (themeIdx + 1) % THEMES.length;
-  document.body.setAttribute("data-theme", THEMES[themeIdx]);
-  toast(`Light Theme: ${THEMES[themeIdx].toUpperCase()}`);
+function dismissBanner() {
+  $("statusBanner").classList.remove("show");
+}
+
+function toggleTheme() {
+  const next = document.body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.body.setAttribute("data-theme", next);
+  $("themeBtn").textContent = next === "dark" ? "☀ Light" : "☾ Dark";
+}
+
+function initMeta() {
+  $("total").textContent = papers.length;
+  const years = [...new Set(papers.map(p => p.year))].sort((a, b) => Number(b) - Number(a));
+  if (years.length) {
+    const minY = years[years.length - 1];
+    const maxY = years[0];
+    $("yearRange").textContent = minY === maxY ? minY : `${minY}–${maxY}`;
+  }
+  years.forEach(y => yearEl.add(new Option(y, y)));
+  SIX_SUBJECTS.forEach(s => subjectEl.add(new Option(s, s)));
+
+  const finalN = papers.filter(p => p.section === "Final").length;
+  const preN = papers.filter(p => p.section === "Pre-Final").length;
+  $("finalTabCount").textContent = `${finalN} original question paper${finalN === 1 ? "" : "s"}`;
+  $("prefinalTabCount").textContent = `${preN} original question paper${preN === 1 ? "" : "s"}`;
+}
+
+// Attempt genuine download when permitted; report honest status when server/CORS blocks
+async function handleDownload(paperId, btnEl) {
+  const paper = papers.find(p => p.id === paperId);
+  if (!paper) return;
+
+  btnEl.disabled = true;
+  const origLabel = btnEl.textContent;
+  btnEl.textContent = "Checking…";
+
+  try {
+    const resp = await fetch(paper.pdfUrl, { mode: "cors", credentials: "omit" });
+    if (resp.status === 403) {
+      itemStatus.set(paper.id, {
+        type: "err",
+        text: "HTTP 403 Forbidden: Source server denied direct access. Use Open PDF to try in a new tab."
+      });
+      showBanner(
+        `<strong>HTTP 403 Forbidden</strong> on <em>${safe(paper.filename)}</em>: the source LiteSpeed server denied direct access. Use <strong>Open PDF</strong> to open the original link directly.`,
+        true
+      );
+      render();
+      return;
+    }
+    if (!resp.ok) {
+      itemStatus.set(paper.id, {
+        type: "err",
+        text: `Server responded with HTTP ${resp.status}. Use Open PDF to view directly.`
+      });
+      showBanner(`Request returned <strong>HTTP ${resp.status}</strong> for <em>${safe(paper.filename)}</em>. You can still try <strong>Open PDF</strong>.`, true);
+      render();
+      return;
+    }
+
+    const blob = await resp.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = paper.filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+
+    itemStatus.set(paper.id, {
+      type: "ok",
+      text: `Downloaded: ${paper.filename}`
+    });
+    render();
+  } catch (_) {
+    // Cross-origin CORS or server blocks direct programmatic blob fetch; trigger browser link fallback honestly
+    const a = document.createElement("a");
+    a.href = paper.pdfUrl;
+    a.download = paper.filename;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    itemStatus.set(paper.id, {
+      type: "err",
+      text: "Direct cross-origin download could not be verified (possible 403/CORS restriction on source host). Use Open PDF if needed."
+    });
+    showBanner(
+      `Direct download for <em>${safe(paper.filename)}</em> could not be verified due to cross-origin or source-server (403) restrictions. Use <strong>Open PDF</strong> to open the original file.`,
+      false
+    );
+    render();
+  } finally {
+    if (btnEl && document.body.contains(btnEl)) {
+      btnEl.disabled = false;
+      btnEl.textContent = origLabel;
+    }
+  }
+}
+
+function retryDownload(paperId) {
+  itemStatus.delete(paperId);
+  const btn = document.querySelector(`[data-dl-id="${paperId}"]`);
+  if (btn) handleDownload(paperId, btn);
+  else render();
 }
 
 function render() {
   const q = searchEl.value.trim().toLowerCase();
   const y = yearEl.value;
-  const s = subjectEl.value;
+  const s = subjectEl.value || activeSubject;
 
   const rows = papers.filter(p =>
     p.section === activeKind &&
     (!y || p.year === y) &&
     (!s || p.subject === s) &&
-    (!activeSubject || p.subject === activeSubject) &&
-    (!q || [p.year, p.subject, p.title, p.detail, ...p.qa.map(x => x.q + x.a)].join(" ").toLowerCase().includes(q))
+    (!q || [
+      p.year, p.subject, p.rawSubject, p.detail, p.set, p.date, p.filename, p.pdfUrl
+    ].join(" ").toLowerCase().includes(q))
   );
 
-  $("count").textContent = `${rows.length} solved paper${rows.length === 1 ? "" : "s"}`;
-  $("resultLabel").textContent = activeKind === "Final" ? "Final Exam Solved Papers" : "Pre-Final Exam Solved Papers";
+  $("count").textContent = `${rows.length} paper${rows.length === 1 ? "" : "s"}`;
+  $("resultLabel").textContent = activeKind === "Final"
+    ? (s ? `Final Examination · ${s}` : "Final Examination Papers")
+    : (s ? `Pre-Final Examination · ${s}` : "Pre-Final Examination Papers");
 
-  listEl.innerHTML = rows.length
-    ? rows.map((p, i) => `
-      <article class="item shine" style="animation-delay:${Math.min(i, 10) * 0.03}s">
-        <div class="year">${esc(p.year)}</div>
-        <div>
-          <div class="title-line">${esc(p.title)}</div>
-          <div class="sub-line">${esc(p.subject)} · ${esc(p.detail)}</div>
+  if (!rows.length) {
+    listEl.innerHTML = `
+      <div class="empty">
+        <div style="font-weight:750;font-size:15px;margin-bottom:6px">No original question papers match your filter</div>
+        <div>Try clearing the search box, selecting another year, or choosing "All Six" subjects.</div>
+      </div>`;
+    return;
+  }
+
+  listEl.innerHTML = rows.map((p, idx) => {
+    const st = itemStatus.get(p.id);
+    const metaLine = [p.detail, p.date ? `Date: ${p.date}` : ""].filter(Boolean).join(" · ");
+    const stateHtml = st
+      ? `<div class="item-state ${st.type === "err" ? "err" : "ok"}">${safe(st.text)}${
+          st.type === "err" ? `<button class="retry-btn" onclick="retryDownload(${p.id})">Retry</button>` : ""
+        }</div>`
+      : "";
+
+    return `
+      <article class="item" style="animation-delay:${Math.min(idx, 12) * 0.022}s">
+        <div class="year">${safe(p.year)}</div>
+        <div class="meta">
+          <div class="name">${safe(p.subject)}</div>
+          ${metaLine ? `<div class="sub">${safe(metaLine)}</div>` : ""}
+          <div class="filename">${safe(p.filename)}</div>
+          ${stateHtml}
         </div>
-        <button class="open-btn" onclick="openPaper(${papers.indexOf(p)})">Read Paper →</button>
-      </article>
-    `).join("")
-    : `<div class="empty-box"><b>No matching solved papers</b>Try clearing a filter or search keyword.</div>`;
+        <div class="btn-group">
+          <button class="dl-btn" data-dl-id="${p.id}" onclick="handleDownload(${p.id}, this)">↓ Download PDF</button>
+          <a class="open-link" href="${safe(p.pdfUrl)}" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+        </div>
+      </article>`;
+  }).join("");
 }
 
-function openPaper(idx) {
-  const p = papers[idx];
-  if (!p) return;
-  cycleTheme();
-  $("pmTitle").textContent = `${p.title} (${p.year})`;
-  $("pmBody").innerHTML = p.qa.map(item => `
-    <div class="qa-card shine">
-      <p class="qa-q">${esc(item.q)}</p>
-      <p class="qa-a">${esc(item.a)}</p>
-    </div>
-  `).join("");
-  $("paperModal").classList.add("open");
-  $("pmBody").scrollTop = 0;
-  history.pushState({ modalType: "paper" }, "");
-}
-
-function openDevModal() {
-  cycleTheme();
-  $("devModal").classList.add("open");
-  history.pushState({ modalType: "dev" }, "");
-}
-
-function closeModals() {
-  $("paperModal").classList.remove("open");
-  $("devModal").classList.remove("open");
-  document.body.classList.remove("blur-guard");
-}
-
-function handleBack() {
-  if (history.state && history.state.modalType) {
-    history.back();
-  } else {
-    closeModals();
-  }
-}
-
-function resetHome() {
-  closeModals();
-  activeSubject = "";
-  yearEl.value = "";
-  subjectEl.value = "";
-  searchEl.value = "";
-  document.querySelectorAll(".chip").forEach((c, i) => c.classList.toggle("active", i === 0));
-  cycleTheme();
-  render();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-window.addEventListener("popstate", () => closeModals());
-
-document.addEventListener("contextmenu", e => e.preventDefault());
-document.addEventListener("copy", e => { e.preventDefault(); toast("Read-only mode: copy disabled"); });
-document.addEventListener("cut", e => e.preventDefault());
-document.addEventListener("selectstart", e => e.preventDefault());
-document.addEventListener("dragstart", e => e.preventDefault());
-document.addEventListener("keydown", e => {
-  const k = e.key.toLowerCase();
-  if ((e.ctrlKey || e.metaKey) && ["c", "x", "a", "u", "s", "p"].includes(k)) {
-    e.preventDefault();
-    toast("Read-only view protected");
-  }
-  if (e.key === "PrintScreen") {
-    document.body.classList.add("blur-guard");
-    toast("Screen capture blocked");
-    setTimeout(() => document.body.classList.remove("blur-guard"), 1400);
-  }
-  if (e.key === "Escape") handleBack();
+document.querySelectorAll(".exam-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".exam-tab").forEach(t => {
+      t.classList.remove("active");
+      t.setAttribute("aria-selected", "false");
+    });
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+    activeKind = tab.dataset.kind;
+    yearEl.value = "";
+    searchEl.value = "";
+    render();
+  });
 });
 
-window.addEventListener("blur", () => {
-  if ($("devModal").classList.contains("open")) document.body.classList.add("blur-guard");
+[searchEl, yearEl].forEach(el => el.addEventListener("input", render));
+
+subjectEl.addEventListener("change", () => {
+  activeSubject = subjectEl.value;
+  document.querySelectorAll(".chip").forEach(c => {
+    c.classList.toggle("active", c.dataset.filter === activeSubject);
+  });
+  render();
 });
-window.addEventListener("focus", () => document.body.classList.remove("blur-guard"));
 
-document.querySelectorAll(".exam-tab").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".exam-tab").forEach(x => x.classList.remove("active"));
-  b.classList.add("active");
-  activeKind = b.dataset.kind;
-  yearEl.value = "";
-  searchEl.value = "";
-  cycleTheme();
-  render();
-}));
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    activeSubject = chip.dataset.filter;
+    subjectEl.value = activeSubject;
+    render();
+  });
+});
 
-[searchEl, yearEl, subjectEl].forEach(el => el.addEventListener("input", render));
-
-document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
-  b.classList.add("active");
-  activeSubject = b.dataset.filter;
-  subjectEl.value = "";
-  cycleTheme();
-  render();
-}));
-
+initMeta();
 render();
 </script>
 </body>
