@@ -228,4 +228,474 @@ main{padding-top:30px}
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){
+  .app{padding:0 16px 38px}
+  .topbar{height:72px}
+  .home-grid{grid-template-columns:1fr}
+  .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .paper-frame{height:76vh}
+}
+@media(max-width:400px){.subject-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand" onclick="go('home')">
+      <div class="brandmark">X</div>
+      <div class="brandname">CLASS X <small>SOLVED PYQ LIBRARY</small></div>
+    </div>
+    <div class="top-actions">
+      <button class="sync-btn" onclick="refreshRepo()" title="Fetch latest files from GitHub">↻ Sync</button>
+      <img class="profile" src="./profile.jpg" alt="Profile" title="Saidul Laskar" onerror="this.style.display='none'">
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME VIEW -->
+    <section id="home" class="view active">
+      <div class="intro">
+        <div class="eyebrow"><span class="dot"></span> SEBA Board • Class 10</div>
+        <h1>Your exam papers.<br><span class="gradient">Solved and organised.</span></h1>
+        <p>Explore interactive, textbook-verified solved question papers for Assam Class X. Select an examination category or search directly across all uploaded papers.</p>
+        <div class="quick-bar">
+          <input id="globalSearch" class="search" type="search" placeholder="Quick search any paper, subject, or year…" oninput="runGlobalSearch()">
+          <div class="repo-pill" id="repoStatus">Connecting to GitHub…</div>
+        </div>
+      </div>
+
+      <div id="globalResultsWrap" style="display:none;margin-bottom:28px">
+        <div class="section-head"><div><h2>Matching Solved Papers</h2><p id="globalCount"></p></div></div>
+        <div id="globalResults" class="file-list"></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Question Paper Library</h2><p>Select an examination category to browse by subject and year.</p></div>
+      </div>
+      <div class="home-grid">
+        <button class="main-card" onclick="openCategory('Final')">
+          <div class="card-top">
+            <div class="card-icon">✦</div>
+            <span class="count-pill" id="finalBadge">Checking…</span>
+          </div>
+          <h3>Final Examination</h3>
+          <p>HSLC Final exam solved previous-year question papers.</p>
+          <div class="card-foot"><span>EXPLORE FINAL PAPERS</span><span class="arrow">→</span></div>
+        </button>
+
+        <button class="main-card pre" onclick="openCategory('Pre-Final')">
+          <div class="card-top">
+            <div class="card-icon">◈</div>
+            <span class="count-pill" id="prefinalBadge">Checking…</span>
+          </div>
+          <h3>Pre-Final Examination</h3>
+          <p>District &amp; school Pre-Final solved question papers by year.</p>
+          <div class="card-foot"><span>EXPLORE PRE-FINAL PAPERS</span><span class="arrow">→</span></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- CATEGORY -> SUBJECTS VIEW -->
+    <section id="category" class="view">
+      <button class="back" onclick="go('home')">← Back to Home</button>
+      <div class="crumb">Home / <span id="catCrumb"></span></div>
+      <div class="view-title"><div class="card-icon" id="catIcon">✦</div><h1 id="catTitle">Final Examination</h1></div>
+      <p class="view-sub">Choose a subject to browse its solved papers by year.</p>
+      <div id="subjectGrid" class="subject-grid"><div class="loading">Loading subjects…</div></div>
+    </section>
+
+    <!-- SUBJECT -> YEARS VIEW -->
+    <section id="years" class="view">
+      <button class="back" onclick="go('category')">← Back to Subjects</button>
+      <div class="crumb" id="yearCrumb"></div>
+      <div class="view-title"><div class="card-icon">▤</div><h1 id="yearTitle">Subject</h1></div>
+      <p class="view-sub">Select a year to view the solved HTML paper.</p>
+      <div id="yearList" class="year-list"></div>
+    </section>
+
+    <!-- YEAR -> FILES VIEW -->
+    <section id="files" class="view">
+      <button class="back" onclick="go('years')">← Back to Years</button>
+      <div class="crumb" id="fileCrumb"></div>
+      <div class="view-title"><div class="card-icon">▧</div><h1 id="fileTitle">Solved Papers</h1></div>
+      <p class="view-sub">Tap any paper to open it in the interactive reader.</p>
+      <input id="fileSearch" class="search" type="search" placeholder="Filter by filename…" oninput="filterFiles()">
+      <div id="fileList" class="file-list"></div>
+    </section>
+
+    <!-- READER VIEW -->
+    <section id="reader" class="view">
+      <button class="back" id="readerBackBtn" onclick="goBackFromReader()">← Back to Files</button>
+      <div class="crumb" id="readerCrumb"></div>
+      <div class="viewer-wrap" id="viewerWrap">
+        <div class="viewer-head">
+          <strong id="readerName">Solved Paper</strong>
+          <div class="viewer-btns">
+            <button class="open-new" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+            <a id="openRaw" class="open-new" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+        <div id="frameLoading" class="loading">Opening solved paper…</div>
+        <iframe id="paperFrame" class="paper-frame" title="Solved question paper" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="yearNow"></span> Class X Solved PYQ Library • Saidul Laskar</span>
+    <span>SEBA Assam Board Exam Archive</span>
+  </footer>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* GitHub Repository Configuration */
+const GITHUB_OWNER = "kl733993-cmyk";
+const GITHUB_REPO  = "Saidul-s-Question-Bank";
+const CACHE_KEY    = `pyq_tree_${GITHUB_OWNER}_${GITHUB_REPO}_v2`;
+
+const SUBJECT_META = [
+  {name:"English", icon:"A", aliases:["english","eng"]},
+  {name:"General Mathematics", icon:"∑", aliases:["generalmathematics","mathematics","maths","math","gmaths"]},
+  {name:"Bengali", icon:"অ", aliases:["bengali","bangla","milbengali"]},
+  {name:"Assamese", icon:"অ", aliases:["assamese","asomiya","milassamese"]},
+  {name:"General Science", icon:"⚛", aliases:["generalscience","science","gscience"]},
+  {name:"Social Science", icon:"◎", aliases:["socialscience","socialstudies","sst","ss"]},
+  {name:"Computer Science", icon:"⌘", aliases:["computerscience","computer","cs","it"]}
+];
+
+let activeBranch = "main";
+let treeFiles = [];
+let currentCategory = "Final";
+let currentSubject = "";
+let currentYear = "";
+let visibleFiles = [];
+let displayedFiles = [];
+let readerReturnView = "files";
+let lastErrorMsg = "";
+
+const $ = id => document.getElementById(id);
+
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+}
+
+function go(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function normKey(s){
+  return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function rawUrl(path){
+  return `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${activeBranch}/${path.split("/").map(encodeURIComponent).join("/")}`;
+}
+
+function webUrl(path){
+  return `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/blob/${activeBranch}/${path.split("/").map(encodeURIComponent).join("/")}`;
+}
+
+/* Parse any folder structure flexibly:
+   Supports:
+   - Question Paper/Final/Social Science/2020/file.html
+   - Final/Social Science/2020 Solved Paper.html
+   - Pre-Final/Maths/file.html
+*/
+function parsePaperPath(path){
+  const parts = path.split("/");
+  const fileName = parts[parts.length - 1];
+  const dirs = parts.slice(0, -1);
+
+  let category = "";
+  let catIdx = -1;
+  for(let i = 0; i < dirs.length; i++){
+    const k = normKey(dirs[i]);
+    if(k === "final" || k === "finalexam" || k === "finalexamination" || k === "hslc"){
+      category = "Final"; catIdx = i; break;
+    }
+    if(k === "prefinal" || k === "prefinalexam" || k === "prefinalexamination" || k === "preboard"){
+      category = "Pre-Final"; catIdx = i; break;
+    }
+  }
+  if(!category) return null;
+
+  const rawSub = dirs[catIdx + 1] || "General";
+  const subKey = normKey(rawSub);
+  const matched = SUBJECT_META.find(s => normKey(s.name) === subKey || s.aliases.includes(subKey));
+  const subject = matched ? matched.name : rawSub.trim();
+  const icon = matched ? matched.icon : "◈";
+
+  let year = "Other";
+  const searchPool = [...dirs.slice(catIdx + 2), fileName];
+  for(const item of searchPool){
+    const m = item.match(/\b(20\d{2})\b/);
+    if(m){ year = m[1]; break; }
+  }
+
+  return {path, fileName, category, subject, icon, year};
+}
+
+async function loadRepo(forceRefresh = false){
+  lastErrorMsg = "";
+  if(!forceRefresh){
+    try{
+      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+      if(cached && Date.now() - cached.time < 5 * 60 * 1000){
+        activeBranch = cached.branch;
+        treeFiles = cached.files;
+        updateHomeStats();
+        return true;
+      }
+    }catch(_){}
+  }
+
+  try{
+    // 1. Detect the repository's actual default branch (main or master)
+    const repoRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`, {
+      headers:{Accept:"application/vnd.github+json"}
+    });
+    if(repoRes.status === 404) throw new Error("Repository not found or is set to Private.");
+    if(repoRes.status === 403) throw new Error("GitHub API rate limit reached. Try again in a few minutes.");
+    if(!repoRes.ok) throw new Error(`GitHub error (${repoRes.status})`);
+
+    const repoInfo = await repoRes.json();
+    activeBranch = repoInfo.default_branch || "main";
+
+    // 2. Fetch full recursive file tree
+    const treeRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${activeBranch}?recursive=1`, {
+      headers:{Accept:"application/vnd.github+json"}
+    });
+    if(!treeRes.ok) throw new Error(`Could not read branch "${activeBranch}" (${treeRes.status})`);
+
+    const data = await treeRes.json();
+    treeFiles = (data.tree || [])
+      .filter(x => x.type === "blob" && x.path.toLowerCase().endsWith(".html") && x.path.toLowerCase() !== "index.html")
+      .map(x => parsePaperPath(x.path))
+      .filter(Boolean);
+
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+      time: Date.now(),
+      branch: activeBranch,
+      files: treeFiles
+    }));
+
+    updateHomeStats();
+    return true;
+  }catch(e){
+    console.error(e);
+    lastErrorMsg = e.message || "Network error";
+    treeFiles = [];
+    updateHomeStats(true);
+    return false;
+  }
+}
+
+function updateHomeStats(hasError = false){
+  if(hasError){
+    $("repoStatus").innerHTML = `<span style="color:#fb7185">Offline: ${esc(lastErrorMsg)}</span>`;
+    $("finalBadge").textContent = "Unavailable";
+    $("prefinalBadge").textContent = "Unavailable";
+    return;
+  }
+  const finalCount = treeFiles.filter(f => f.category === "Final").length;
+  const preCount = treeFiles.filter(f => f.category === "Pre-Final").length;
+  $("repoStatus").innerHTML = `Synced (<strong>${treeFiles.length}</strong> solved papers • <strong>${esc(activeBranch)}</strong>)`;
+  $("finalBadge").textContent = `${finalCount} Paper${finalCount===1?"":"s"}`;
+  $("prefinalBadge").textContent = `${preCount} Paper${preCount===1?"":"s"}`;
+}
+
+async function refreshRepo(){
+  toast("Syncing with GitHub…");
+  await loadRepo(true);
+  if(!lastErrorMsg) toast(`Synced ${treeFiles.length} paper(s) from ${activeBranch}`);
+  else toast(lastErrorMsg);
+}
+
+/* Global Search on Home */
+function runGlobalSearch(){
+  const q = $("globalSearch").value.trim().toLowerCase();
+  const wrap = $("globalResultsWrap");
+  if(!q){
+    wrap.style.display = "none";
+    return;
+  }
+  const matches = treeFiles.filter(f =>
+    f.fileName.toLowerCase().includes(q) ||
+    f.subject.toLowerCase().includes(q) ||
+    f.category.toLowerCase().includes(q) ||
+    f.year.includes(q)
+  );
+  displayedFiles = matches;
+  wrap.style.display = "block";
+  $("globalCount").textContent = `${matches.length} matching solved paper(s)`;
+  $("globalResults").innerHTML = matches.length
+    ? matches.map((f, i) => `
+        <button class="file-row" onclick="openPaper(${i}, 'home')">
+          <div class="file-left">
+            <div class="file-icon">HTML</div>
+            <div>
+              <strong>${esc(f.fileName.replace(/\.html$/i,""))}</strong>
+              <small>${esc(f.category)} • ${esc(f.subject)} • ${esc(f.year)}</small>
+            </div>
+          </div>
+          <span class="row-arrow">↗</span>
+        </button>`).join("")
+    : `<div class="empty"><b>No matching solved papers</b>Try searching another subject or year.</div>`;
+}
+
+async function openCategory(cat){
+  currentCategory = cat;
+  $("catTitle").textContent = cat === "Final" ? "Final Examination" : "Pre-Final Examination";
+  $("catCrumb").textContent = cat + " Examination";
+  $("catIcon").textContent = cat === "Final" ? "✦" : "◈";
+  go("category");
+  $("subjectGrid").innerHTML = '<div class="loading">Loading solved papers from GitHub…</div>';
+
+  await loadRepo();
+  const catFiles = treeFiles.filter(f => f.category === currentCategory);
+
+  if(lastErrorMsg){
+    $("subjectGrid").innerHTML = `<div class="empty" style="grid-column:1/-1"><b>Could not load repository</b>${esc(lastErrorMsg)}<code>https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}</code></div>`;
+    return;
+  }
+
+  // Group dynamically by subject while preserving standard order
+  const subMap = new Map();
+  catFiles.forEach(f => {
+    if(!subMap.has(f.subject)) subMap.set(f.subject, {name:f.subject, icon:f.icon, count:0});
+    subMap.get(f.subject).count++;
+  });
+
+  const ordered = [];
+  SUBJECT_META.forEach(m => {
+    if(subMap.has(m.name)){ ordered.push(subMap.get(m.name)); subMap.delete(m.name); }
+  });
+  subMap.forEach(v => ordered.push(v));
+
+  $("subjectGrid").innerHTML = ordered.length
+    ? ordered.map(s => `
+        <button class="subject" onclick="openSubject('${esc(s.name).replace(/'/g,"\\'")}')">
+          <div class="subicon">${esc(s.icon)}</div>
+          <strong>${esc(s.name)}</strong>
+          <small>${s.count} solved HTML paper${s.count===1?"":"s"}</small>
+        </button>`).join("")
+    : `<div class="empty" style="grid-column:1/-1">
+        <b>No ${esc(cat)} papers found yet</b>
+        Upload your solved <code>.html</code> files inside:
+        <code>Question Paper/${esc(cat)}/Social Science/2020/2020 Solved Paper.html</code>
+      </div>`;
+}
+
+function filesForSubject(){
+  return treeFiles.filter(f => f.category === currentCategory && f.subject === currentSubject);
+}
+
+function openSubject(subject){
+  currentSubject = subject;
+  $("yearTitle").textContent = subject;
+  $("yearCrumb").innerHTML = `Home / ${esc(currentCategory)} / <span>${esc(subject)}</span>`;
+  go("years");
+
+  const files = filesForSubject();
+  const groups = {};
+  files.forEach(f => (groups[f.year] ??= []).push(f));
+  const years = Object.keys(groups).sort((a,b) => a==="Other"?1 : b==="Other"?-1 : b.localeCompare(a));
+
+  $("yearList").innerHTML = years.length
+    ? years.map(y => `
+        <button class="year-row" onclick="openYear('${esc(y)}')">
+          <div class="year-left">
+            <div class="year-icon">◷</div>
+            <div>
+              <strong>${esc(y==="Other" ? "General / Practice Papers" : `Year ${y}`)}</strong>
+              <small>${groups[y].length} solved HTML file${groups[y].length===1?"":"s"}</small>
+            </div>
+          </div>
+          <span class="row-arrow">→</span>
+        </button>`).join("")
+    : `<div class="empty"><b>No files found for ${esc(subject)}</b></div>`;
+}
+
+function openYear(year){
+  currentYear = year;
+  $("fileTitle").textContent = year === "Other" ? "General / Practice Papers" : `${currentSubject} • ${year}`;
+  $("fileCrumb").innerHTML = `Home / ${esc(currentCategory)} / ${esc(currentSubject)} / <span>${esc(year)}</span>`;
+  go("files");
+  $("fileSearch").value = "";
+  visibleFiles = filesForSubject().filter(f => f.year === year);
+  renderFiles(visibleFiles);
+}
+
+function renderFiles(files){
+  displayedFiles = files;
+  $("fileList").innerHTML = files.length
+    ? files.map((f, i) => `
+        <button class="file-row" onclick="openPaper(${i}, 'files')">
+          <div class="file-left">
+            <div class="file-icon">HTML</div>
+            <div>
+              <strong>${esc(f.fileName.replace(/\.html$/i,""))}</strong>
+              <small>${esc(f.path)}</small>
+            </div>
+          </div>
+          <span class="row-arrow">↗</span>
+        </button>`).join("")
+    : `<div class="empty"><b>No matching file</b>Try another search keyword.</div>`;
+}
+
+function filterFiles(){
+  const q = $("fileSearch").value.toLowerCase();
+  renderFiles(visibleFiles.filter(f => f.fileName.toLowerCase().includes(q)));
+}
+
+async function openPaper(index, fromView = "files"){
+  const f = displayedFiles[index];
+  if(!f) return;
+  readerReturnView = fromView;
+  $("readerBackBtn").textContent = fromView === "home" ? "← Back to Home" : "← Back to Files";
+  $("readerName").textContent = f.fileName.replace(/\.html$/i, "");
+  $("readerCrumb").innerHTML = `Home / ${esc(f.category)} / ${esc(f.subject)} / ${esc(f.year)} / <span>${esc(f.fileName)}</span>`;
+  $("openRaw").href = webUrl(f.path);
+  $("frameLoading").style.display = "block";
+  $("frameLoading").textContent = "Opening solved paper…";
+  $("paperFrame").srcdoc = "";
+  go("reader");
+
+  try{
+    const response = await fetch(rawUrl(f.path));
+    if(!response.ok) throw new Error(`HTTP ${response.status}`);
+    const source = await response.text();
+    $("paperFrame").srcdoc = source;
+    $("frameLoading").style.display = "none";
+  }catch(e){
+    $("frameLoading").innerHTML = `Could not render preview (${esc(e.message)}). <a style="color:#aab6ff" target="_blank" rel="noopener" href="${webUrl(f.path)}">Open directly on GitHub ↗</a>`;
+  }
+}
+
+function goBackFromReader(){
+  $("viewerWrap").classList.remove("fullscreen");
+  go(readerReturnView);
+}
+
+function toggleFullscreen(){
+  $("viewerWrap").classList.toggle("fullscreen");
+}
+
+$("yearNow").textContent = new Date().getFullYear();
+loadRepo();
+</script>
+</body>
+</html>
